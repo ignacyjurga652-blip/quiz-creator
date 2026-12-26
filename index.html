@@ -151,35 +151,6 @@ header p{font-size:15px;color:var(--text-dim);font-weight:300;letter-spacing:.02
 /* ═══════════════════════════════════════════════════
    SOLAR SYSTEM EXPLORER
 ═══════════════════════════════════════════════════ */
-.solar-section{margin-bottom:80px;position:relative;z-index:1;}
-.solar-box{background:var(--card);border:1px solid var(--card-border);border-radius:20px;overflow:hidden;position:relative;}
-.solar-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#4c7bc9,#8a6cc9,#c9a84c);}
-.solar-controls{padding:24px 28px 0;display:flex;flex-direction:column;gap:14px;}
-.solar-date-display{font-family:var(--serif);font-size:1.5rem;font-weight:300;color:var(--text);letter-spacing:.02em;}
-.solar-date-sub{font-family:var(--mono);font-size:9px;color:var(--text-dim);letter-spacing:.2em;margin-top:2px;}
-.solar-slider-row{display:flex;align-items:center;gap:12px;}
-.solar-slider-label{font-family:var(--mono);font-size:10px;color:var(--text-dim);}
-.solar-slider{flex:1;-webkit-appearance:none;height:3px;border-radius:99px;background:rgba(255,255,255,.08);outline:none;cursor:pointer;}
-.solar-slider::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--gold);cursor:pointer;box-shadow:0 0 8px rgba(201,168,76,.5);}
-.solar-slider::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--gold);cursor:pointer;border:none;}
-.solar-btn-row{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:20px;}
-.solar-btn{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--text-dim);
-  padding:8px 16px;border-radius:8px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;cursor:pointer;transition:all .2s;}
-.solar-btn:hover{border-color:var(--gold);color:var(--gold);}
-.solar-btn.active{background:var(--gold-dim);border-color:var(--gold);color:var(--gold);}
-.solar-btn.play-btn{background:rgba(76,201,122,.1);border-color:rgba(76,201,122,.3);color:var(--green);}
-.solar-btn.play-btn:hover,.solar-btn.play-btn.active{background:rgba(76,201,122,.2);border-color:var(--green);}
-.solar-speed-wrap{display:flex;align-items:center;gap:8px;margin-left:auto;}
-.solar-speed-wrap label{font-family:var(--mono);font-size:9px;color:var(--text-dim);letter-spacing:.1em;}
-.solar-speed-wrap select{background:#111520;border:1px solid rgba(255,255,255,.1);border-radius:6px;color:var(--text);
-  font-family:var(--mono);font-size:10px;padding:5px 8px;outline:none;cursor:pointer;}
-.solar-canvas-wrap{position:relative;padding:0 28px 28px;}
-#solarCanvas{display:block;width:100%;border-radius:12px;cursor:crosshair;}
-.solar-tooltip{position:absolute;background:rgba(8,10,16,.9);border:1px solid var(--card-border);border-radius:8px;
-  padding:6px 12px;font-family:var(--mono);font-size:11px;color:var(--text);pointer-events:none;display:none;z-index:10;white-space:nowrap;}
-.solar-legend{display:flex;flex-wrap:wrap;gap:8px;padding:0 28px 24px;}
-.solar-leg-item{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;color:var(--text-dim);letter-spacing:.1em;}
-.solar-leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
 
 /* ═══════════════════════════════════════════════════
    LIFE CALCULATOR
@@ -279,8 +250,7 @@ footer{text-align:center;padding:40px 24px 60px;font-family:var(--mono);font-siz
   .year-hero{grid-template-columns:1fr;}.arc-wrap{display:flex;justify-content:center;}
   .form-grid{grid-template-columns:1fr;}.form-field.full{grid-column:1;}
   .digit-val{font-size:1.4rem;min-width:34px;}header h1{font-size:3.5rem;}
-  .add-form,.life-box{padding:22px;}.solar-controls{padding:18px 18px 0;}
-  .solar-canvas-wrap{padding:0 12px 18px;}.solar-legend{padding:0 12px 18px;}
+  .add-form,.life-box{padding:22px;}
   .moon-row{flex-direction:column;align-items:flex-start;}
 }
 
@@ -379,8 +349,6 @@ footer{text-align:center;padding:40px 24px 60px;font-family:var(--mono);font-siz
 .sun-location-btn{background:rgba(76,123,201,.12);border:1px solid rgba(76,123,201,.25);color:#a0c8ff;
   padding:7px 14px;border-radius:8px;font-family:var(--mono);font-size:9px;letter-spacing:.15em;cursor:pointer;transition:all .2s;white-space:nowrap;}
 .sun-location-btn:hover{background:rgba(76,123,201,.25);}
-.sun-arc-wrap{padding:24px 28px 0;position:relative;}
-.sun-canvas{display:block;width:100%;border-radius:12px 12px 0 0;}
 .sun-times{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));border-top:1px solid rgba(255,255,255,.05);}
 .sun-time-tile{padding:16px 20px;border-right:1px solid rgba(255,255,255,.05);}
 .sun-time-icon{font-size:18px;margin-bottom:4px;}
@@ -546,6 +514,11 @@ footer{text-align:center;padding:40px 24px 60px;font-family:var(--mono);font-siz
 .tab-nav-inner {
   max-width: 1200px; margin: 0 auto; padding: 0 24px;
   display: flex; align-items: center; gap: 4px;
+}
+/* wąski ekran: pasek przewija się sam, zamiast rozpychać całą stronę */
+@media (max-width: 899px) {
+  .tab-nav-inner { overflow-x: auto; scrollbar-width: none; }
+  .tab-nav-inner::-webkit-scrollbar { display: none; }
 }
 .tab-btn {
   padding: 16px 24px;
@@ -1157,10 +1130,10 @@ footer{text-align:center;padding:40px 24px 60px;font-family:var(--mono);font-siz
 .ss-ctrl-btn:hover { border-color:var(--gold); color:var(--gold); }
 .ss-ctrl-btn.active { background:var(--gold-dim); border-color:var(--gold); color:var(--gold); }
 .ss-speed-sel { background:#111520; border:1px solid rgba(255,255,255,.1); border-radius:6px; color:var(--text); font-family:var(--mono); font-size:10px; padding:5px 8px; outline:none; cursor:pointer; }
-#ssCanvas { display:block; width:100%; cursor:crosshair; }
 .ss-tip { position:absolute; background:rgba(6,8,24,.95); border:1px solid rgba(201,168,76,.3); border-radius:8px; padding:8px 14px; font-family:var(--mono); font-size:11px; color:var(--text); pointer-events:none; display:none; z-index:10; white-space:nowrap; box-shadow:0 4px 16px rgba(0,0,0,.5); }
 .ss-legend { display:flex; flex-wrap:wrap; gap:10px; padding:12px 24px 20px; }
-.ss-leg { display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:9px; color:var(--text-dim); letter-spacing:.08em; }
+.ss-leg { background:none; border:1px solid rgba(255,255,255,.08); border-radius:999px; padding:5px 11px; cursor:pointer; transition:all .2s; display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:9px; color:var(--text-dim); letter-spacing:.08em; }
+.ss-leg:hover,.ss-leg.on { color:var(--text); border-color:rgba(201,168,76,.55); background:var(--gold-dim); }
 .ss-leg-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
 
 .ss-planets-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; margin-bottom:32px; }
@@ -1516,7 +1489,6 @@ html.is-mobile .moon-big-box .moon-layout { grid-template-columns: 1fr; }
 html.is-mobile .moon-canvas-col { border-right: none; border-bottom: 1px solid var(--card-border); }
 
 html.is-mobile .ss-hero { grid-template-columns: repeat(2, 1fr); }
-html.is-mobile #ssCanvas { height: 220px !important; }
 html.is-mobile .ss-planets-grid { grid-template-columns: 1fr; }
 
 html.is-mobile .iss-hero { grid-template-columns: repeat(2, 1fr); }
@@ -2284,7 +2256,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
 
 /* ── Karty: szkło, fazowana krawędź, światło podążające za kursorem ── */
-.card,.year-hero,.add-form,.solar-box,.life-box,.clock-card,.bio-clock-box,.sun-box,.fact-card,.time-machine-card,
+.card,.year-hero,.add-form,.life-box,.clock-card,.bio-clock-box,.sun-box,.fact-card,.time-machine-card,
 .wc-card,.nature-card,.day-length-bar,.featured-box,.record-card,.threat-card,.wonders-wrap,.moon-big-box,.volcano-card,
 .quake-box,.aqi-box,.dna-box,.med-card,.body-card,.disc-wrap,.sci-live-card,.ss-hero-card,.ss-planet-card,.ss-fact-card,
 .iss-hero-card,.iss-pass-box,.iss-crew-card,.iss-fact,.about-stat-card,.about-feature,.sim-info-card,.hist-card,.iss-map-box{
@@ -2306,7 +2278,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
              0 0 0 1px color-mix(in srgb,var(--glow) 22%,transparent);
 }
 /* fazowana krawędź (1 px pierścień, maska): światło z góry + błysk pod kursorem */
-.card::after,.year-hero::after,.add-form::after,.solar-box::after,.life-box::after,.clock-card::after,.bio-clock-box::after,
+.card::after,.year-hero::after,.add-form::after,.life-box::after,.clock-card::after,.bio-clock-box::after,
 .sun-box::after,.fact-card::after,.time-machine-card::after,.wc-card::after,.nature-card::after,.day-length-bar::after,
 .featured-box::after,.record-card::after,.threat-card::after,.wonders-wrap::after,.moon-big-box::after,.volcano-card::after,
 .quake-box::after,.aqi-box::after,.dna-box::after,.med-card::after,.body-card::after,.disc-wrap::after,.sci-live-card::after,
@@ -2325,7 +2297,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   transition:none;
 }
 /* kolorowe paski akcentu świecą do wnętrza karty jak listwa LED */
-.card::before,.year-hero::before,.solar-box::before,.life-box::before,.clock-card::before,.bio-clock-box::before,.sun-box::before,
+.card::before,.year-hero::before,.life-box::before,.clock-card::before,.bio-clock-box::before,.sun-box::before,
 .fact-card::before,.time-machine-card::before,.wc-card::before,.nature-card::before,.featured-box::before,.record-card::before,
 .threat-card::before,.wonders-wrap::before,.moon-big-box::before,.volcano-card::before,.quake-box::before,.aqi-box::before,
 .dna-box::before,.med-card::before,.body-card::before,.disc-wrap::before,.sci-live-card::before,.ss-hero-card::before,
@@ -2341,7 +2313,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .fact-card{--glow:var(--fc,#c9a84c);}     .ss-fact-card,.iss-fact,.about-feature{--glow:var(--fc,#4c7bc9);}
 .hist-card{--glow:var(--hc,#c9a84c);}     .clock-card{--glow:#c9a84c;}             .iss-pass-box,.iss-map-box{--glow:#4cc97a;}
 .moon-big-box{--glow:#8fa6d8;} .sun-box{--glow:#e0a440;} .quake-box{--glow:#c9774c;} .dna-box,.disc-wrap{--glow:#8a6cc9;}
-.solar-box,.year-hero,.life-box,.time-machine-card{--glow:#6d8fe0;}
+.year-hero,.life-box,.time-machine-card{--glow:#6d8fe0;}
 
 /* ── Świecące liczby ─────────────────────────────────────── */
 .digit-val{text-shadow:0 2px 10px rgba(0,0,0,.6),0 0 22px rgba(201,168,76,.18);
@@ -2370,6 +2342,41 @@ img{image-rendering:auto;}
 
 @media (prefers-reduced-motion: reduce){ body::before{animation:none;} }
 @media (max-width:680px){ body::before{inset:-25%;} }
+</style>
+<style id="chronos-3d-css">
+/* ── Widoki 3D: Układ Słoneczny i Słońce nad horyzontem (js/chronos-3d.js) ── */
+.c3-view{position:relative;overflow:hidden;background:#020510;user-select:none;-webkit-user-select:none;}
+.c3-view canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;outline:none;}
+.c3-view.drag canvas{cursor:grabbing;}
+.c3-view.hit canvas{cursor:pointer;}
+.c3-solar{height:600px;margin-top:18px;}
+.c3-sun{height:520px;}
+.c3-sun::after{content:'';position:absolute;left:0;right:0;top:0;height:120px;pointer-events:none;z-index:1;background:linear-gradient(rgba(3,6,20,.4),rgba(3,6,20,0));}
+.c3-sun .fx-g-hud{color:rgba(255,255,255,.82);} .c3-sun .fx-g-hud em{color:rgba(255,255,255,.75);}
+.c3-labels{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;}
+.c3-l{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform;font-family:var(--mono);font-size:10px;
+  letter-spacing:.08em;line-height:1.35;text-align:center;color:#fff;text-shadow:0 1px 5px #000,0 0 2px #000;transition:opacity .25s;}
+.c3-l.off{opacity:0;}
+.c3-l.pl{font-size:11px;}
+.c3-l.pl.on{color:#fff !important;font-weight:700;}
+.c3-l.dir{font-size:10px;letter-spacing:.22em;color:rgba(255,255,255,.72);}
+.c3-l.pt{font-size:11px;color:#ffe2a6;}
+.c3-l.pt small{display:block;font-size:8px;letter-spacing:.14em;color:rgba(255,255,255,.72);}
+.c3-l.now{font-size:11px;font-weight:700;color:#ffd97a;}
+.c3-l.dim{font-size:8px;color:rgba(255,255,255,.5);}
+.c3-info{max-width:min(340px,62%);}
+.c3-info strong{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:400;letter-spacing:.01em;line-height:1.2;color:#fff;}
+.c3-info span{display:block;}
+.c3-info:empty{display:none;}
+.c3-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;z-index:3;
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;line-height:1.9;color:rgba(255,255,255,.55);background:#020510;transition:opacity .7s;}
+.c3-msg.gone{opacity:0;pointer-events:none;}
+@media(max-width:680px){
+  .c3-solar{height:480px;} .c3-sun{height:430px;}
+  .c3-info{bottom:54px !important;max-width:80%;}
+  .c3-info strong{font-size:1.25rem;}
+  .c3-l.pl{font-size:9px;letter-spacing:0;} .c3-l.pt,.c3-l.now{font-size:9px;} .c3-l.dir{font-size:8px;letter-spacing:.1em;}
+}
 </style>
 <style id="chronos-roll-css">
 /* ── Przewijane cyfry: nowa wjeżdża z góry, stara zjeżdża w dół ───────────
@@ -2817,49 +2824,6 @@ html.rl-on .digit-val.tick{transform:none;}
   </section>
 
   <!-- ═══════════════════════════════════════════
-       SOLAR SYSTEM EXPLORER
-  ═══════════════════════════════════════════ -->
-  <section class="solar-section">
-    <div class="section-head">
-      <h2 class="section-title">Układ Słoneczny</h2>
-      <p class="section-sub">// Pozycje planet w dowolnym momencie historii</p>
-    </div>
-    <div class="solar-box">
-      <div class="solar-controls">
-        <div>
-          <div class="solar-date-display" id="solarDateDisp">—</div>
-          <div class="solar-date-sub" id="solarDateSub">Przesuń suwak, aby zmienić datę</div>
-        </div>
-        <div class="solar-slider-row">
-          <span class="solar-slider-label">1950</span>
-          <input type="range" class="solar-slider" id="solarSlider" min="0" max="36524" value="0" step="1" oninput="onSlider()">
-          <span class="solar-slider-label">2050</span>
-        </div>
-        <div class="solar-btn-row">
-          <button class="solar-btn play-btn" id="playBtn" onclick="togglePlay()">▶ Animuj</button>
-          <button class="solar-btn" onclick="solarJump('today')">Dziś</button>
-          <button class="solar-btn" id="birthBtn" onclick="solarJump('birth')" style="display:none">🎂 Urodziny</button>
-          <div class="solar-speed-wrap">
-            <label>PRĘDKOŚĆ:</label>
-            <select id="solarSpeed">
-              <option value="7">1 tydzień/s</option>
-              <option value="30" selected>1 miesiąc/s</option>
-              <option value="182">pół roku/s</option>
-              <option value="365">1 rok/s</option>
-              <option value="1825">5 lat/s</option>
-            </select>
-          </div>
-        </div>
-      </div>
-      <div class="solar-canvas-wrap">
-        <canvas id="solarCanvas"></canvas>
-        <div class="solar-tooltip" id="solarTip"></div>
-      </div>
-      <div class="solar-legend" id="solarLegend"></div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════
        LIFE CALCULATOR
   ═══════════════════════════════════════════ -->
   <section class="life-section">
@@ -3061,40 +3025,6 @@ html.rl-on .digit-val.tick{transform:none;}
   </section>
 
   <!-- ══════════════════════════════════════
-       SUNRISE / SUNSET
-  ══════════════════════════════════════ -->
-  <section class="sun-section">
-    <div class="section-head">
-      <h2 class="section-title">Słońce nad horyzontem</h2>
-      <p class="section-sub">// Wschód, zachód i złota godzina dla Twojej lokalizacji</p>
-    </div>
-    <div class="sun-box">
-      <div class="sun-top">
-        <span style="font-size:22px">📍</span>
-        <div>
-          <div class="sun-location" id="sunLocLabel">Kliknij aby pobrać lokalizację</div>
-          <div style="font-family:var(--mono);font-size:9px;color:var(--text-dim);letter-spacing:.1em;margin-top:2px;" id="sunCoords">—</div>
-        </div>
-        <button class="sun-location-btn" onclick="requestSunLocation()">📍 Moja lokalizacja</button>
-        <div class="golden-badge" id="goldenBadge" style="display:none">
-          <span class="live-dot"></span> ZŁOTA GODZINA
-        </div>
-      </div>
-      <div class="sun-arc-wrap">
-        <canvas id="sunCanvas" height="200"></canvas>
-      </div>
-      <div class="sun-times" id="sunTimes">
-        <div class="sun-time-tile"><div class="sun-time-icon">🌅</div><div class="sun-time-label">Świt (nautyczny)</div><div class="sun-time-val" id="st_dawn">—</div></div>
-        <div class="sun-time-tile"><div class="sun-time-icon">🌄</div><div class="sun-time-label">Wschód słońca</div><div class="sun-time-val" id="st_rise">—</div><div class="sun-time-sub" id="st_rise_in">—</div></div>
-        <div class="sun-time-tile"><div class="sun-time-icon">📷</div><div class="sun-time-label">Złota godzina</div><div class="sun-time-val" id="st_golden">—</div></div>
-        <div class="sun-time-tile"><div class="sun-time-icon">☀️</div><div class="sun-time-label">Południe słoneczne</div><div class="sun-time-val" id="st_noon">—</div></div>
-        <div class="sun-time-tile"><div class="sun-time-icon">🌇</div><div class="sun-time-label">Zachód słońca</div><div class="sun-time-val" id="st_set">—</div><div class="sun-time-sub" id="st_set_in">—</div></div>
-        <div class="sun-time-tile"><div class="sun-time-icon">🌃</div><div class="sun-time-label">Długość dnia</div><div class="sun-time-val" id="st_daylen">—</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════════
        FACTS + TIME MACHINE
   ══════════════════════════════════════ -->
   <section class="facts-section">
@@ -3153,6 +3083,50 @@ html.rl-on .digit-val.tick{transform:none;}
         <div class="earth-hero-stat"><div class="earth-hero-val" id="wh_food">—</div><div class="earth-hero-label">Ton żywności dziś</div></div>
       </div>
     </div>
+
+  <!-- ══════════════════════════════════════
+       SUNRISE / SUNSET
+  ══════════════════════════════════════ -->
+  <section class="sun-section">
+    <div class="section-head">
+      <h2 class="section-title">Słońce nad horyzontem</h2>
+      <p class="section-sub">// Wschód, zachód i złota godzina dla Twojej lokalizacji</p>
+    </div>
+    <div class="sun-box">
+      <div class="sun-top">
+        <span style="font-size:22px">📍</span>
+        <div>
+          <div class="sun-location" id="sunLocLabel">Kliknij aby pobrać lokalizację</div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--text-dim);letter-spacing:.1em;margin-top:2px;" id="sunCoords">—</div>
+        </div>
+        <button class="sun-location-btn" onclick="requestSunLocation()">📍 Moja lokalizacja</button>
+        <div class="golden-badge" id="goldenBadge" style="display:none">
+          <span class="live-dot"></span> ZŁOTA GODZINA
+        </div>
+      </div>
+      <div class="c3-view c3-sun" id="c3Sun">
+        <canvas id="sunCanvas" data-nohd aria-label="Trójwymiarowa droga Słońca po niebie nad Twoją okolicą"></canvas>
+        <div class="c3-labels" id="c3SunLabels"></div>
+        <div class="fx-g-hud tl"><span class="fx-live"></span><span id="c3SunMode">SŁOŃCE NA ŻYWO</span> <em id="c3SunClock"></em></div>
+        <div class="fx-g-hud tr" id="c3SunHud"></div>
+        <div class="fx-g-ctrl">
+          <button type="button" id="c3SunDay">▶ Cały dzień</button>
+          <button type="button" id="c3SunHome">🎯 Widok</button>
+          <button type="button" id="c3SunOut" aria-label="Oddal">－</button>
+          <button type="button" id="c3SunIn" aria-label="Przybliż">＋</button>
+        </div>
+        <div class="c3-msg" id="c3SunMsg">Ładowanie widoku 3D…</div>
+      </div>
+      <div class="sun-times" id="sunTimes">
+        <div class="sun-time-tile"><div class="sun-time-icon">🌅</div><div class="sun-time-label">Świt (cywilny)</div><div class="sun-time-val" id="st_dawn">—</div></div>
+        <div class="sun-time-tile"><div class="sun-time-icon">🌄</div><div class="sun-time-label">Wschód słońca</div><div class="sun-time-val" id="st_rise">—</div><div class="sun-time-sub" id="st_rise_in">—</div></div>
+        <div class="sun-time-tile"><div class="sun-time-icon">📷</div><div class="sun-time-label">Złota godzina</div><div class="sun-time-val" id="st_golden">—</div></div>
+        <div class="sun-time-tile"><div class="sun-time-icon">☀️</div><div class="sun-time-label">Południe słoneczne</div><div class="sun-time-val" id="st_noon">—</div></div>
+        <div class="sun-time-tile"><div class="sun-time-icon">🌇</div><div class="sun-time-label">Zachód słońca</div><div class="sun-time-val" id="st_set">—</div><div class="sun-time-sub" id="st_set_in">—</div></div>
+        <div class="sun-time-tile"><div class="sun-time-icon">🌃</div><div class="sun-time-label">Długość dnia</div><div class="sun-time-val" id="st_daylen">—</div></div>
+      </div>
+    </div>
+  </section>
 
     <!-- INTERNET COUNTERS -->
     <div class="wc-section">
@@ -3960,7 +3934,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <!-- LIVE SOLAR SYSTEM MAP -->
     <div class="section-head">
       <h2 class="section-title">Mapa Układu Słonecznego</h2>
-      <p class="section-sub">// Pozycje planet na żywo — animowane w czasie rzeczywistym</p>
+      <p class="section-sub">// Model 3D · prawdziwe pozycje planet na żywo · odległości i rozmiary ściśnięte, żeby wszystko było widać</p>
     </div>
     <div class="ss-map-box">
       <div class="ss-map-top">
@@ -3980,9 +3954,19 @@ html.rl-on .digit-val.tick{transform:none;}
           </select>
         </div>
       </div>
-      <div style="padding:0 16px;position:relative;">
-        <canvas id="ssCanvas" height="400"></canvas>
+      <div class="c3-view c3-solar" id="c3Solar">
+        <canvas id="ssCanvas" data-nohd aria-label="Trójwymiarowa mapa Układu Słonecznego z aktualnymi pozycjami planet"></canvas>
+        <div class="c3-labels" id="c3SolarLabels"></div>
+        <div class="fx-g-hud bl c3-info" id="c3SolarInfo"></div>
+        <div class="fx-g-ctrl">
+          <button type="button" id="c3SolarHome" class="on">🌌 Cały układ</button>
+          <button type="button" id="c3SolarNames" class="on">🏷️ Nazwy</button>
+          <button type="button" id="c3SolarOut" aria-label="Oddal">－</button>
+          <button type="button" id="c3SolarIn" aria-label="Przybliż">＋</button>
+        </div>
+        <div class="fx-g-hint" id="c3SolarHint">PRZECIĄGNIJ = OBRÓT · SCROLL = ZOOM · KLIKNIJ PLANETĘ</div>
         <div class="ss-tip" id="ssTip"></div>
+        <div class="c3-msg" id="c3SolarMsg">Ładowanie widoku 3D…</div>
       </div>
       <div class="ss-legend" id="ssLegend"></div>
     </div>
@@ -4373,6 +4357,9 @@ html.rl-on .digit-val.tick{transform:none;}
       <div class="about-api-badge"><span class="dot"></span> OpenStreetMap / Leaflet.js</div>
       <div class="about-api-badge"><span class="dot"></span> Algorytm Meeusa (1991)</div>
       <div class="about-api-badge"><span class="dot"></span> Równania Keplera (1619)</div>
+      <div class="about-api-badge"><span class="dot"></span> Orbity planet: NASA JPL</div>
+      <div class="about-api-badge"><span class="dot"></span> Widoki 3D: three.js</div>
+      <div class="about-api-badge"><span class="dot"></span> Tekstury: NASA · Solar System Scope · NestaEric · Shady Tex (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>)</div>
     </div>
 
     <!-- WIADOMOŚĆ OD CLAUDE -->
@@ -4393,7 +4380,7 @@ html.rl-on .digit-val.tick{transform:none;}
       <strong>© 2026 CHRONOS</strong><br>
       Zbudowany z pasji do czasu, kosmosu i danych na żywo.<br>
       Wszystkie dane astronomiczne mają charakter edukacyjny i rozrywkowy.<br>
-      Hosting: GitHub Pages · Silnik: vanilla HTML/CSS/JS · Zero trackerów · Zero reklam
+      Hosting: GitHub Pages · Silnik: vanilla HTML/CSS/JS + three.js · Zero trackerów · Zero reklam
     </div>
 
 
@@ -4537,28 +4524,6 @@ const SPACE_HISTORY=[
 ];
 
 // ═══════════════════════════════════════════════════════════
-//  PLANETS — orbital elements at J2000.0
-// ═══════════════════════════════════════════════════════════
-const J2000 = 946728000000; // Jan 1.5, 2000 UTC
-const BASE_PLANETS=[
-  {name:'Merkury',color:'#a0a0b0',baseR:40,period:87.97,  lon0:252.25,baseSize:4,  info:'0.39 AU od Słońca'},
-  {name:'Wenus',  color:'#e8c860',baseR:65,period:224.70, lon0:181.98,baseSize:5.5,info:'0.72 AU od Słońca'},
-  {name:'Ziemia', color:'#4890f0',baseR:90,period:365.25, lon0:100.46,baseSize:6.5,info:'1.00 AU od Słońca'},
-  {name:'Mars',   color:'#e05030',baseR:118,period:686.97,lon0:355.43,baseSize:5,  info:'1.52 AU od Słońca'},
-  {name:'Jowisz', color:'#c89060',baseR:162,period:4332.59,lon0:34.40,baseSize:13, info:'5.20 AU od Słońca'},
-  {name:'Saturn', color:'#d4b870',baseR:203,period:10759.22,lon0:50.08,baseSize:11,info:'9.58 AU od Słońca'},
-  {name:'Uran',   color:'#70d0d8',baseR:238,period:30688.5,lon0:314.05,baseSize:8, info:'19.2 AU od Słońca'},
-  {name:'Neptun', color:'#4060d8',baseR:270,period:60182, lon0:304.35,baseSize:7.5,info:'30.1 AU od Słońca'},
-];
-
-// Pre-generate solar stars
-const SOLAR_STARS=(function(){
-  const s=[];
-  for(let i=0;i<200;i++) s.push({x:Math.random(),y:Math.random(),r:Math.random()*0.8+0.1,o:Math.random()*0.6+0.1});
-  return s;
-})();
-
-// ═══════════════════════════════════════════════════════════
 //  STATE
 // ═══════════════════════════════════════════════════════════
 const COLORS=['#c9a84c','#4c7bc9','#c94c7a','#4cc97a','#c9774c','#8a6cc9','#c94c4c','#4cc9c9'];
@@ -4569,12 +4534,6 @@ let favSet=new Set(JSON.parse(localStorage.getItem('ch_favs')||'[]'));
 let customList=JSON.parse(localStorage.getItem('ch_v3')||localStorage.getItem('ch_v2')||localStorage.getItem('chronos_v1')||'[]');
 let allTimers=[];
 let birthDateVal=null;
-
-// Solar state
-const SOLAR_EPOCH_MS=new Date('1950-01-01T00:00:00Z').getTime();
-let solarDate=new Date();
-let solarPlaying=false,solarRaf=null,solarLastTs=null;
-let solarPosCache=[];
 
 // Build pickers
 ['colorRow','emojiRow'].forEach(rid=>{
@@ -5054,185 +5013,6 @@ function removeCustom(lid,domId){
   if(el){el.style.opacity='0';el.style.transform='scale(0.9)';el.style.transition='all .3s';setTimeout(()=>renderCustom(),300);}
 }
 
-// ═══════════════════════════════════════════════════════════
-//  SOLAR SYSTEM SIMULATOR
-// ═══════════════════════════════════════════════════════════
-function initSolar(){
-  const canvas=document.getElementById('solarCanvas');
-  const wrap=canvas.parentElement;
-  function resize(){
-    const w=Math.min(wrap.clientWidth-0, 600);
-    canvas.width=canvas.height=w;
-    drawSolar(solarDate);
-    buildLegend();
-  }
-  window.addEventListener('resize',resize);
-
-  // Hover / touch tooltip
-  const tip=document.getElementById('solarTip');
-  function handleMove(ex,ey){
-    const rect=canvas.getBoundingClientRect();
-    const mx=(ex-rect.left)*(canvas.width/rect.width);
-    const my=(ey-rect.top)*(canvas.height/rect.height);
-    let found=null;
-    for(const pos of solarPosCache){
-      const dx=mx-pos.x,dy=my-pos.y;
-      if(Math.sqrt(dx*dx+dy*dy)<=pos.r+10){found=pos;break;}
-    }
-    if(found){
-      tip.style.display='block';
-      const rx=(found.x/canvas.width)*rect.width+rect.left-wrap.getBoundingClientRect().left;
-      const ry=(found.y/canvas.height)*rect.height+rect.top-wrap.getBoundingClientRect().top;
-      tip.style.left=(rx+14)+'px';tip.style.top=(ry-10)+'px';
-      tip.textContent=found.name+' — '+found.info;
-    } else {tip.style.display='none';}
-  }
-  canvas.addEventListener('mousemove',e=>handleMove(e.clientX,e.clientY));
-  canvas.addEventListener('mouseleave',()=>tip.style.display='none');
-  canvas.addEventListener('touchmove',e=>{e.preventDefault();const t=e.touches[0];handleMove(t.clientX,t.clientY);},{passive:false});
-
-  // Init slider to today
-  solarDate=new Date();
-  solarJump('today');
-  resize();
-}
-
-function solarDayVal(d){return Math.floor((d.getTime()-SOLAR_EPOCH_MS)/86400000);}
-function solarValDate(v){return new Date(SOLAR_EPOCH_MS+v*86400000);}
-
-function onSlider(){
-  const v=parseInt(document.getElementById('solarSlider').value);
-  solarDate=solarValDate(v);
-  drawSolar(solarDate);
-  updateSolarLabel();
-}
-function solarJump(what){
-  let d=new Date();
-  if(what==='birth'&&birthDateVal) d=new Date(birthDateVal+'T12:00:00');
-  solarDate=d;
-  const v=solarDayVal(d);
-  document.getElementById('solarSlider').value=v;
-  drawSolar(d);
-  updateSolarLabel();
-}
-function updateSolarLabel(){
-  const d=solarDate;
-  document.getElementById('solarDateDisp').textContent=d.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  // How far is today?
-  const now=Date.now();
-  const diff=d.getTime()-now;
-  const absDiff=Math.abs(diff);
-  const days=Math.floor(absDiff/86400000);
-  let sub='';
-  if(days===0)sub='Dziś';
-  else if(diff<0)sub=`${days} dni temu`;
-  else sub=`Za ${days} dni`;
-  document.getElementById('solarDateSub').textContent=sub;
-}
-
-function togglePlay(){
-  solarPlaying=!solarPlaying;
-  const btn=document.getElementById('playBtn');
-  btn.textContent=solarPlaying?'⏸ Zatrzymaj':'▶ Animuj';
-  btn.classList.toggle('active',solarPlaying);
-  if(solarPlaying){solarLastTs=null;solarRaf=requestAnimationFrame(solarLoop);}
-  else if(solarRaf){cancelAnimationFrame(solarRaf);solarRaf=null;}
-}
-function solarLoop(ts){
-  if(!solarPlaying)return;
-  if(solarLastTs){
-    const el=(ts-solarLastTs)/1000;
-    const speed=parseInt(document.getElementById('solarSpeed').value)||30;
-    solarDate=new Date(solarDate.getTime()+el*speed*86400000);
-    const maxV=36524;
-    const v=Math.min(maxV,solarDayVal(solarDate));
-    if(v>=maxV){solarDate=solarValDate(maxV);togglePlay();}
-    document.getElementById('solarSlider').value=v;
-    drawSolar(solarDate);
-    updateSolarLabel();
-  }
-  solarLastTs=ts;
-  solarRaf=requestAnimationFrame(solarLoop);
-}
-
-function drawSolar(date){
-  const canvas=document.getElementById('solarCanvas');
-  const ctx=canvas.getContext('2d');
-  const W=canvas.width,H=canvas.height;
-  if(!W)return;
-  const cx=W/2,cy=H/2;
-  const scale=W/580;
-
-  // BG
-  ctx.fillStyle='#050810';ctx.fillRect(0,0,W,H);
-
-  // Stars
-  SOLAR_STARS.forEach(s=>{
-    ctx.fillStyle=`rgba(255,255,255,${s.o})`;
-    ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r*scale,0,Math.PI*2);ctx.fill();
-  });
-
-  // Orbit rings
-  BASE_PLANETS.forEach(p=>{
-    ctx.beginPath();ctx.arc(cx,cy,p.baseR*scale,0,Math.PI*2);
-    ctx.strokeStyle='rgba(255,255,255,0.05)';ctx.lineWidth=1;ctx.stroke();
-  });
-
-  // Sun glow
-  const sg=ctx.createRadialGradient(cx,cy,0,cx,cy,55*scale);
-  sg.addColorStop(0,'rgba(255,220,80,0.35)');sg.addColorStop(1,'rgba(255,140,0,0)');
-  ctx.fillStyle=sg;ctx.beginPath();ctx.arc(cx,cy,55*scale,0,Math.PI*2);ctx.fill();
-  // Sun
-  const sun=ctx.createRadialGradient(cx-4*scale,cy-4*scale,0,cx,cy,14*scale);
-  sun.addColorStop(0,'#fff8d0');sun.addColorStop(.5,'#ffcc40');sun.addColorStop(1,'#ff8810');
-  ctx.fillStyle=sun;ctx.beginPath();ctx.arc(cx,cy,14*scale,0,Math.PI*2);ctx.fill();
-
-  // Days since J2000
-  const days=(date.getTime()-J2000)/86400000;
-
-  solarPosCache=[];
-  BASE_PLANETS.forEach(p=>{
-    const r=p.baseR*scale,sz=p.baseSize*scale;
-    const angle=((p.lon0+360*days/p.period)%360)*Math.PI/180;
-    const px=cx+r*Math.cos(angle),py=cy+r*Math.sin(angle);
-
-    solarPosCache.push({x:px,y:py,r:sz,name:p.name,info:p.info});
-
-    // Planet glow
-    const grd=ctx.createRadialGradient(px,py,0,px,py,sz*3);
-    grd.addColorStop(0,p.color+'60');grd.addColorStop(1,p.color+'00');
-    ctx.fillStyle=grd;ctx.beginPath();ctx.arc(px,py,sz*3,0,Math.PI*2);ctx.fill();
-
-    // Saturn rings (behind planet)
-    if(p.name==='Saturn'){
-      ctx.save();ctx.translate(px,py);ctx.rotate(-0.35);
-      ctx.strokeStyle='rgba(210,185,120,0.55)';ctx.lineWidth=3*scale;
-      ctx.beginPath();ctx.ellipse(0,0,sz*2.4,sz*0.65,0,0,Math.PI*2);ctx.stroke();
-      ctx.strokeStyle='rgba(210,185,120,0.3)';ctx.lineWidth=1.5*scale;
-      ctx.beginPath();ctx.ellipse(0,0,sz*2.9,sz*0.8,0,0,Math.PI*2);ctx.stroke();
-      ctx.restore();
-    }
-
-    // Planet body
-    const pg=ctx.createRadialGradient(px-sz*.35,py-sz*.35,0,px,py,sz);
-    pg.addColorStop(0,lightenHex(p.color,50));pg.addColorStop(1,darkenHex(p.color,30));
-    ctx.fillStyle=pg;ctx.beginPath();ctx.arc(px,py,sz,0,Math.PI*2);ctx.fill();
-
-    // Earth details
-    if(p.name==='Ziemia'){
-      ctx.fillStyle='rgba(76,180,80,0.4)';ctx.beginPath();ctx.arc(px+sz*0.2,py-sz*0.1,sz*0.5,0,Math.PI*2);ctx.fill();
-    }
-
-    // Label (hide tiny planets on small canvas)
-    if(sz>2.5){
-      ctx.fillStyle=p.color;
-      ctx.font=`${Math.max(7,9*scale)}px Space Mono`;
-      ctx.textAlign='center';ctx.textBaseline='top';
-      ctx.fillText(p.name,px,py+sz+4*scale);
-    }
-  });
-}
-
 function lightenHex(hex,a){
   const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
   return `rgb(${Math.min(255,r+a)},${Math.min(255,g+a)},${Math.min(255,b+a)})`;
@@ -5240,15 +5020,6 @@ function lightenHex(hex,a){
 function darkenHex(hex,a){
   const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
   return `rgb(${Math.max(0,r-a)},${Math.max(0,g-a)},${Math.max(0,b-a)})`;
-}
-
-function buildLegend(){
-  const lg=document.getElementById('solarLegend');lg.innerHTML='';
-  BASE_PLANETS.forEach(p=>{
-    const item=document.createElement('div');item.className='solar-leg-item';
-    item.innerHTML=`<div class="solar-leg-dot" style="background:${p.color}"></div>${p.name}`;
-    lg.appendChild(item);
-  });
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -5468,8 +5239,6 @@ function drawBiorhythm(canvas,daysSinceBirth){
 function onBirthChange(){
   const bd=document.getElementById('birthDate').value;
   birthDateVal=bd||null;
-  const btn=document.getElementById('birthBtn');
-  if(btn) btn.style.display=bd?'':'none';
 }
 
 function calcLife(){
@@ -5648,11 +5417,6 @@ function calcLife(){
       }
     }
 
-    // Update solar system to birth date
-    if(birthDateVal){
-      solarJump('birth');
-      document.getElementById('birthBtn').style.display='';
-    }
   },100);
 }
 
@@ -6147,156 +5911,16 @@ function calcSun(date) {
   document.getElementById('st_set').textContent    = localTimeStr(setMins);
   document.getElementById('st_daylen').textContent = sunData.dayLen;
 
-  drawSunArc(d);
+  updateSunTexts(d);
 }
 
-function drawSunArc(now) {
-  const canvas = document.getElementById('sunCanvas');
-  if (!canvas || !sunData) return;
-  const W = canvas.parentElement.clientWidth || 700;
-  canvas.width = W; canvas.height = 200;
-  const ctx = canvas.getContext('2d');
-  const W2 = W, H = 200, pad = 40;
-  const arcW = W2 - pad * 2;
-
-  // Sky gradient based on sun position
+// Napisy zależne od pory dnia (sam widok 3D rysuje js/chronos-3d.js)
+function updateSunTexts(now) {
+  if (!sunData) return;
   const nowMs  = now.getTime();
   const riseMs = sunData.rise.getTime();
   const setMs  = sunData.set.getTime();
-  const noonMs = sunData.noon.getTime();
-  const prog   = Math.max(0, Math.min(1, (nowMs - riseMs) / (setMs - riseMs)));
   const isDay  = nowMs >= riseMs && nowMs <= setMs;
-
-  // Sky gradient
-  let skyStart, skyEnd;
-  if (!isDay) {
-    skyStart = '#030510'; skyEnd = '#0a0d1e';
-  } else if (prog < 0.1 || prog > 0.9) {
-    // golden hour colors
-    skyStart = '#1a0a05'; skyEnd = '#3d1a0a';
-  } else {
-    skyStart = '#0a1535'; skyEnd = '#0d2060';
-  }
-
-  const grad = ctx.createLinearGradient(0, 0, 0, H);
-  grad.addColorStop(0, skyStart);
-  grad.addColorStop(1, skyEnd);
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, W2, H);
-
-  // Stars (only at night)
-  if (!isDay) {
-    SOLAR_STARS.slice(0, 80).forEach(s => {
-      ctx.fillStyle = `rgba(255,255,255,${s.o * 0.8})`;
-      ctx.beginPath();
-      ctx.arc(s.x * W2, s.y * H * 0.7, s.r * 0.6, 0, Math.PI * 2);
-      ctx.fill();
-    });
-  }
-
-  // Horizon line
-  const horizY = H - 44;
-  const hGrad = ctx.createLinearGradient(0, 0, W2, 0);
-  hGrad.addColorStop(0, 'transparent');
-  hGrad.addColorStop(0.2, 'rgba(255,255,255,0.08)');
-  hGrad.addColorStop(0.8, 'rgba(255,255,255,0.08)');
-  hGrad.addColorStop(1, 'transparent');
-  ctx.fillStyle = hGrad;
-  ctx.fillRect(0, horizY, W2, 1);
-
-  // Ground
-  const gGrad = ctx.createLinearGradient(0, horizY, 0, H);
-  gGrad.addColorStop(0, 'rgba(20,35,20,0.6)');
-  gGrad.addColorStop(1, 'rgba(10,20,12,0.9)');
-  ctx.fillStyle = gGrad;
-  ctx.fillRect(0, horizY + 1, W2, H - horizY - 1);
-
-  // Sun arc path
-  ctx.beginPath();
-  const arcH = horizY - 30;
-  for (let i = 0; i <= 100; i++) {
-    const t   = i / 100;
-    const x   = pad + t * arcW;
-    const arc = Math.sin(t * Math.PI);
-    const y   = horizY - arc * arcH;
-    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-  }
-  ctx.strokeStyle = 'rgba(201,168,76,0.2)';
-  ctx.lineWidth = 1.5;
-  ctx.setLineDash([4, 6]);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // Golden hour zones
-  function timeToX(t) {
-    const p = Math.max(0, Math.min(1, (t.getTime() - riseMs) / (setMs - riseMs)));
-    return pad + p * arcW;
-  }
-
-  function drawGolden(x1, x2) {
-    const gZone = ctx.createLinearGradient(x1, 0, x2, 0);
-    gZone.addColorStop(0, 'rgba(201,119,76,0)');
-    gZone.addColorStop(0.5, 'rgba(201,119,76,0.12)');
-    gZone.addColorStop(1, 'rgba(201,119,76,0)');
-    ctx.fillStyle = gZone;
-    ctx.fillRect(x1, 0, x2 - x1, horizY);
-  }
-
-  if (isDay) {
-    drawGolden(pad, timeToX(sunData.goldAM.end));
-    drawGolden(timeToX(sunData.goldPM.start), pad + arcW);
-  }
-
-  // Current sun position
-  if (isDay) {
-    const sx = pad + prog * arcW;
-    const sy = horizY - Math.sin(prog * Math.PI) * arcH;
-
-    // Glow
-    const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, 60);
-    const c1 = prog < 0.15 || prog > 0.85 ? 'rgba(255,140,60,' : 'rgba(255,220,60,';
-    sg.addColorStop(0, c1 + '0.35)');
-    sg.addColorStop(1, c1 + '0)');
-    ctx.fillStyle = sg;
-    ctx.beginPath(); ctx.arc(sx, sy, 60, 0, Math.PI * 2); ctx.fill();
-
-    // Sun body
-    const sc = ctx.createRadialGradient(sx - 3, sy - 3, 0, sx, sy, 16);
-    sc.addColorStop(0, '#fff8d0');
-    sc.addColorStop(0.5, prog < 0.15 || prog > 0.85 ? '#ff9030' : '#ffdd40');
-    sc.addColorStop(1, prog < 0.15 || prog > 0.85 ? '#ff6010' : '#ff9920');
-    ctx.fillStyle = sc;
-    ctx.beginPath(); ctx.arc(sx, sy, 14, 0, Math.PI * 2); ctx.fill();
-  } else {
-    // Moon at night
-    const moonX = pad + (nowMs < riseMs ? 0.05 : 0.95) * arcW;
-    const moonY = horizY - 60;
-    const mg = ctx.createRadialGradient(moonX, moonY, 0, moonX, moonY, 16);
-    mg.addColorStop(0, '#f5f0d0'); mg.addColorStop(1, '#b0a870');
-    ctx.fillStyle = mg;
-    ctx.beginPath(); ctx.arc(moonX, moonY, 12, 0, Math.PI * 2); ctx.fill();
-  }
-
-  // Time labels
-  ctx.font = '9px Space Mono';
-  ctx.textAlign = 'center';
-
-  // Sunrise
-  ctx.fillStyle = 'rgba(255,180,80,0.7)';
-  ctx.fillText('⬆ ' + sunData.rise.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'}), pad, horizY + 14);
-
-  // Noon
-  ctx.fillStyle = 'rgba(255,220,80,0.6)';
-  ctx.fillText('☀ ' + sunData.noon.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'}), pad + arcW/2, horizY + 14);
-
-  // Sunset
-  ctx.fillStyle = 'rgba(255,120,60,0.7)';
-  ctx.fillText('⬇ ' + sunData.set.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'}), pad + arcW, horizY + 14);
-
-  // NOW marker
-  const nowX = pad + Math.max(0.01, Math.min(0.99, (nowMs - riseMs) / (setMs - riseMs))) * arcW;
-  ctx.fillStyle = 'rgba(201,168,76,0.9)';
-  ctx.fillText('▼ TERAZ', nowX, horizY - (isDay ? Math.sin(prog * Math.PI) * arcH : 0) - 20);
 
   // Golden hour badge
   const isGolden = isDay && (
@@ -6323,9 +5947,8 @@ function drawSunArc(now) {
   }
 }
 
-// Redraw sun arc every minute
-setInterval(() => { if (sunLat !== null) { calcSun(); drawSunArc(new Date()); } }, 60000);
-window.addEventListener('resize', () => { if (sunData) drawSunArc(new Date()); });
+// Czasy i odliczania odświeżane co minutę
+setInterval(() => { if (sunLat !== null) calcSun(); }, 60000);
 
 // ─── LOCATION PERMISSION FLOW ──────────────────────────────
 function applyLocation(lat, lon, label, accuracy) {
@@ -6337,8 +5960,6 @@ function applyLocation(lat, lon, label, accuracy) {
   document.getElementById('sunCoords').textContent   = latStr + ', ' + lonStr
     + (accuracy ? ' · ±' + Math.round(accuracy) + ' m' : '');
   calcSun();
-  // Update solar system birth button if visible
-  if (birthDateVal) document.getElementById('birthBtn') && (document.getElementById('birthBtn').style.display = '');
 }
 
 function setFallbackWarsaw() {
@@ -8260,13 +7881,11 @@ function initScienceTab() {
 // ═══════════════════════════════════════════════════════════
 //  SOLAR SYSTEM TAB
 // ═══════════════════════════════════════════════════════════
-const SS_J2000  = 946728000000; // Jan 1.5 2000 UTC ms
 const SS_AU     = 149597870.7;  // km per AU
 let ssDate      = new Date();
 let ssPlaying   = true;
-let ssRaf       = null;
+let ssLoopOn    = false;
 let ssLastTs    = null;
-let ssDots      = [];
 let ssInited    = false;
 
 // Voyager positions — known reference point + velocity
@@ -8290,178 +7909,6 @@ const SS_PLANETS = [
   { name:'Neptun',  emoji:'💙', color:'#4060d8', period:60182,   a:30.07, type:'Lodowy olbrzym',    moons:16,   size_km:49244,   mass_rel:17.1  },
 ];
 
-// Orbital longitude at J2000 (degrees)
-const SS_LON0 = [252.25, 181.98, 100.46, 355.43, 34.40, 50.08, 314.05, 304.35];
-
-function ssGetAngle(planet, date) {
-  const days = (date.getTime() - SS_J2000) / 86400000;
-  return ((SS_LON0[SS_PLANETS.indexOf(planet)] + 360 * days / planet.period) % 360 + 360) % 360;
-}
-
-function ssGetPos(planet, date) {
-  const angle = ssGetAngle(planet, date) * Math.PI / 180;
-  return { x: planet.a * Math.cos(angle), y: planet.a * Math.sin(angle) };
-}
-
-// Draw the solar system canvas
-const SS_STARS = (function(){
-  const s=[];
-  // Use seeded-like values so they don't jump
-  for(let i=0;i<180;i++) s.push({
-    x:(Math.sin(i*7.3)*0.5+0.5),
-    y:(Math.sin(i*11.7+2)*0.5+0.5),
-    r:Math.sin(i*3.1)*0.5+0.7,
-    o:Math.sin(i*5.4)*0.3+0.4
-  });
-  return s;
-})();
-
-function ssDrawCanvas(date) {
-  const canvas = document.getElementById('ssCanvas');
-  if (!canvas) return;
-  const W = canvas.parentElement.clientWidth || 800;
-  canvas.width = W; canvas.height = 420;
-  const ctx = canvas.getContext('2d');
-  const H = 420, cx = W/2, cy = H/2;
-
-  // ── FIXED RADII PER PLANET ────────────────────────────────
-  // Each planet gets its own guaranteed canvas radius (% of maxR).
-  // This ensures ALL planets are always clearly separated and visible.
-  const maxR = Math.min(cx, cy) * 0.90;
-
-  // Fixed orbit radii as fraction of maxR
-  // Mercury=14%, Venus=21%, Earth=29%, Mars=38%,
-  // Jupiter=50%, Saturn=62%, Uranus=75%, Neptune=88%
-  const PLANET_R_PCT = [0.14, 0.21, 0.29, 0.38, 0.50, 0.62, 0.75, 0.88];
-
-  function auToXY(ax, ay, planetIdx) {
-    const dist = Math.sqrt(ax*ax + ay*ay);
-    if (dist < 0.001) return [cx, cy];
-    const r     = maxR * (PLANET_R_PCT[planetIdx] || 0.5);
-    const angle = Math.atan2(ay, ax);
-    return [cx + r * Math.cos(angle), cy - r * Math.sin(angle)];
-  }
-
-  // auToR for orbit rings (same fixed radii)
-  function auToR(au, idx) {
-    return maxR * (PLANET_R_PCT[idx] || 0.5);
-  }
-
-  // Background
-  ctx.fillStyle = '#020510'; ctx.fillRect(0, 0, W, H);
-
-  // Stars
-  SS_STARS.forEach(s => {
-    ctx.fillStyle = `rgba(255,255,255,${s.o * 0.55})`;
-    ctx.beginPath(); ctx.arc(s.x*W, s.y*H, s.r*0.5, 0, Math.PI*2); ctx.fill();
-  });
-
-  // Orbit rings — one per planet with fixed radius
-  SS_PLANETS.forEach((p, i) => {
-    const r = maxR * PLANET_R_PCT[i];
-    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2);
-    ctx.strokeStyle = i < 4 ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.04)';
-    ctx.lineWidth = 1; ctx.stroke();
-  });
-
-  // AU labels on each ring
-  const AU_LABELS = ['0.4', '0.7', '1.0', '1.5', '5.2', '9.5', '19.2', '30.1'];
-  SS_PLANETS.forEach((p, i) => {
-    const r = maxR * PLANET_R_PCT[i];
-    ctx.font = '7px Space Mono';
-    ctx.fillStyle = 'rgba(255,255,255,0.18)';
-    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.fillText(AU_LABELS[i] + ' AU', cx + r + 3, cy - 4);
-  });
-
-  // Sun glow
-  const sg = ctx.createRadialGradient(cx, cy, 0, cx, cy, 55);
-  sg.addColorStop(0, 'rgba(255,230,80,0.6)');
-  sg.addColorStop(0.3, 'rgba(255,150,20,0.2)');
-  sg.addColorStop(1, 'rgba(255,80,0,0)');
-  ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(cx, cy, 55, 0, Math.PI*2); ctx.fill();
-
-  // Sun body
-  const sun = ctx.createRadialGradient(cx-4, cy-4, 0, cx, cy, 14);
-  sun.addColorStop(0, '#fff8e0'); sun.addColorStop(0.4, '#ffdd40'); sun.addColorStop(1, '#ff8810');
-  ctx.fillStyle = sun; ctx.beginPath(); ctx.arc(cx, cy, 14, 0, Math.PI*2); ctx.fill();
-
-  // ☀ label
-  ctx.font = '8px Space Mono'; ctx.fillStyle = 'rgba(255,220,80,0.6)';
-  ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-  ctx.fillText('Słońce', cx, cy - 16);
-
-  ssDots = [];
-  SS_PLANETS.forEach((p, i) => {
-    const pos     = ssGetPos(p, date);
-    const [px, py] = auToXY(pos.x, pos.y, i);
-
-    // Planet draw radius — bigger so inner ones are visible
-    const drawR = p.a < 1   ? 5.5    // Mercury / Venus / Earth-ish
-                : p.a < 2   ? 6      // Mars
-                : p.a < 6   ? 9      // Jupiter
-                : p.a < 11  ? 8      // Saturn
-                : 6.5;               // Uranus / Neptune
-
-    // Glow
-    const glowR = drawR * 2.8;
-    const gl    = ctx.createRadialGradient(px, py, 0, px, py, glowR);
-    gl.addColorStop(0, p.color + '55'); gl.addColorStop(1, p.color + '00');
-    ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(px, py, glowR, 0, Math.PI*2); ctx.fill();
-
-    // Saturn rings (before planet body)
-    if (p.name === 'Saturn') {
-      ctx.save(); ctx.translate(px, py); ctx.rotate(-0.3);
-      ctx.strokeStyle = 'rgba(212,184,112,0.55)'; ctx.lineWidth = 3.5;
-      ctx.beginPath(); ctx.ellipse(0, 0, drawR*2.4, drawR*0.6, 0, 0, Math.PI*2); ctx.stroke();
-      ctx.strokeStyle = 'rgba(212,184,112,0.25)'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.ellipse(0, 0, drawR*3.0, drawR*0.75, 0, 0, Math.PI*2); ctx.stroke();
-      ctx.restore();
-    }
-
-    // Planet body with gradient
-    const pg = ctx.createRadialGradient(px - drawR*0.3, py - drawR*0.3, 0, px, py, drawR);
-    pg.addColorStop(0, lightenHex(p.color, 55));
-    pg.addColorStop(0.7, p.color);
-    pg.addColorStop(1,   darkenHex(p.color, 35));
-    ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(px, py, drawR, 0, Math.PI*2); ctx.fill();
-
-    // Earth detail: tiny green spot
-    if (p.name === 'Ziemia') {
-      ctx.fillStyle = 'rgba(76,180,80,0.5)';
-      ctx.beginPath(); ctx.arc(px + drawR*0.25, py - drawR*0.1, drawR*0.45, 0, Math.PI*2); ctx.fill();
-    }
-
-    // Name label — offset to avoid overlap
-    const labelOffset = drawR + 5;
-    const angle       = Math.atan2(py - cy, px - cx);
-    const lx          = px + Math.cos(angle) * labelOffset;
-    const ly          = py + Math.sin(angle) * labelOffset;
-
-    ctx.font = '9px Space Mono';
-    ctx.fillStyle = p.color;
-    ctx.textAlign  = lx < cx ? 'right' : 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(p.name, lx + (lx < cx ? -2 : 2), ly);
-
-    ssDots.push({
-      x: px, y: py, r: drawR + 8,
-      name: p.name, a: p.a,
-      angle: ssGetAngle(p, date).toFixed(1),
-      distKm: (p.a * SS_AU).toFixed(0),
-      period: p.period, idx: i
-    });
-  });
-
-  // Date stamp
-  ctx.font = '9px Space Mono'; ctx.fillStyle = 'rgba(201,168,76,0.45)';
-  ctx.textAlign = 'right'; ctx.textBaseline = 'top';
-  ctx.fillText(
-    date.toLocaleDateString('pl-PL', {day:'numeric', month:'short', year:'numeric'}),
-    W - 12, 12
-  );
-}
-
 function ssSolarTogglePlay() {
   const btn = document.getElementById('ss_play_btn');
   const speed = parseInt(document.getElementById('ss_speed').value);
@@ -8471,48 +7918,48 @@ function ssSolarTogglePlay() {
     ssPlaying = !ssPlaying;
     btn.textContent = ssPlaying ? '⏸ Na żywo' : '▶ Wznów';
     btn.classList.toggle('active', ssPlaying);
-    if (ssPlaying) { ssLastTs = null; requestAnimationFrame(ssAnimLoop); }
+    ssStartLoop();
   } else {
     ssPlaying = !ssPlaying;
     btn.textContent = ssPlaying ? '⏸ Pauza' : '▶ Animuj';
     btn.classList.toggle('active', ssPlaying);
-    if (ssPlaying) { ssLastTs = null; requestAnimationFrame(ssAnimLoop); }
+    ssStartLoop();
   }
 }
 
 function ssSolarReset() {
   ssDate = new Date();
-  ssDrawCanvas(ssDate);
   ssSolarUpdateDate();
+  ssUpdateHeroStats();
 }
 
+// Upływ czasu na mapie. Obraz rysuje js/chronos-3d.js na podstawie ssDate.
+function ssStartLoop() {
+  if (ssLoopOn || !ssPlaying) return;
+  ssLoopOn = true; ssLastTs = null;
+  requestAnimationFrame(ssAnimLoop);
+}
 function ssAnimLoop(ts) {
-  if (!ssPlaying) return;
+  if (!ssPlaying || !document.getElementById('pane_solar').classList.contains('active')) { ssLoopOn = false; return; }
   const speed = parseInt(document.getElementById('ss_speed').value) || 0;
 
   if (speed === 0) {
-    // Live: just keep synced to real time
-    ssDate = new Date();
-  } else {
-    if (ssLastTs) {
-      const el = (ts - ssLastTs) / 1000;
-      ssDate = new Date(ssDate.getTime() + el * speed * 86400000);
-    }
-    ssLastTs = ts;
+    ssDate = new Date();                       // na żywo: zegar rzeczywisty
+  } else if (ssLastTs) {
+    const el = Math.min(0.25, (ts - ssLastTs) / 1000);
+    ssDate = new Date(ssDate.getTime() + el * speed * 86400000);
   }
+  ssLastTs = ts;
 
-  ssDrawCanvas(ssDate);
   ssSolarUpdateDate();
-  ssUpdateHeroStats();
-
-  if (ssPlaying) requestAnimationFrame(ssAnimLoop);
+  if (speed !== 0) ssUpdateHeroStats();        // na żywo wystarcza odświeżanie co sekundę
+  requestAnimationFrame(ssAnimLoop);
 }
 
 function ssSolarUpdateDate() {
   const el = document.getElementById('ssMapDate');
-  if (el) el.textContent = ssDate.toLocaleDateString('pl-PL', {
-    weekday:'long', day:'numeric', month:'long', year:'numeric'
-  });
+  const t = ssDate.toLocaleDateString('pl-PL', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  if (el && el.textContent !== t) el.textContent = t;
 }
 
 function ssUpdateHeroStats() {
@@ -8580,41 +8027,18 @@ function ssBuildLegend() {
   const lg = document.getElementById('ssLegend');
   if (!lg) return;
   lg.innerHTML = SS_PLANETS.map(p =>
-    `<div class="ss-leg"><div class="ss-leg-dot" style="background:${p.color}"></div>${p.name}</div>`
+    `<button type="button" class="ss-leg" data-planet="${p.name}" title="Pokaż z bliska: ${p.name}"><span class="ss-leg-dot" style="background:${p.color}"></span>${p.name}</button>`
   ).join('');
 }
 
-function ssSolarTooltip() {
-  const canvas = document.getElementById('ssCanvas');
-  const tip = document.getElementById('ssTip');
-  if (!canvas || !tip) return;
-  canvas.onmousemove = e => {
-    const rect = canvas.getBoundingClientRect();
-    const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
-    const my = (e.clientY - rect.top)  * (canvas.height / rect.height);
-    const hit = ssDots.find(d => Math.hypot(mx-d.x, my-d.y) <= d.r);
-    if (hit) {
-      tip.style.display = 'block';
-      tip.style.left = (e.clientX - rect.left + 14) + 'px';
-      tip.style.top  = (e.clientY - rect.top  - 10) + 'px';
-      const km = (hit.a * SS_AU / 1e6).toFixed(1);
-      const lt = Math.round(hit.a * SS_AU / 299792);
-      tip.innerHTML = `<strong>${hit.name}</strong> · ${hit.a} AU · ${km} mln km<br>Światło ze Słońca: ${Math.floor(lt/60)}min ${lt%60}s · ${hit.period.toFixed(0)} dni/rok`;
-    } else { tip.style.display = 'none'; }
-  };
-  canvas.onmouseleave = () => { tip.style.display = 'none'; };
-}
-
 function initSolarTab() {
-  if (ssInited) return;
+  if (ssInited) { ssStartLoop(); return; }
   ssInited = true;
 
   ssBuildPlanets();
   ssBuildLegend();
   ssSolarUpdateDate();
   ssUpdateHeroStats();
-  ssDrawCanvas(ssDate);
-  ssSolarTooltip();
 
   // Speed selector
   document.getElementById('ss_speed').addEventListener('change', () => {
@@ -8623,17 +8047,14 @@ function initSolarTab() {
     ssPlaying = true; ssLastTs = null;
     btn.textContent = speed === 0 ? '⏸ Na żywo' : '⏸ Pauza';
     btn.classList.add('active');
-    requestAnimationFrame(ssAnimLoop);
+    ssStartLoop();
   });
 
   // Start live loop
-  requestAnimationFrame(ssAnimLoop);
+  ssStartLoop();
 
   // Update hero stats every second
   setInterval(ssUpdateHeroStats, 1000);
-
-  // Resize
-  window.addEventListener('resize', () => { if (ssInited) ssDrawCanvas(ssDate); });
 }
 
 
@@ -10394,7 +9815,6 @@ function histFilter(btn, cat) {
 // ═══════════════════════════════════════════════════════════
 renderAll();
 initClocks();tickClocks();
-initSolar();
 setTimeout(updateYear,300);
 document.getElementById('evtDate').min=new Date().toISOString().slice(0,16);
 // Pre-render AQI — called last so all functions are defined
@@ -10883,7 +10303,7 @@ function countUp(el) {
 // ═════════════════════════════════════════════════════════════
 function initTilt() {
   if (!FINE || REDUCED) return;
-  const SEL = '.card,.year-hero,.add-form,.solar-box,.life-box,.clock-card,.bio-clock-box,.sun-box,.fact-card,.time-machine-card,.wc-card,.nature-card,.day-length-bar,.featured-box,.record-card,.threat-card,.wonders-wrap,.moon-big-box,.volcano-card,.quake-box,.aqi-box,.dna-box,.med-card,.body-card,.disc-wrap,.sci-live-card,.ss-hero-card,.ss-planet-card,.ss-fact-card,.iss-hero-card,.iss-pass-box,.iss-crew-card,.iss-fact,.about-stat-card,.about-feature,.sim-info-card,.hist-card,.iss-map-box';
+  const SEL = '.card,.year-hero,.add-form,.life-box,.clock-card,.bio-clock-box,.sun-box,.fact-card,.time-machine-card,.wc-card,.nature-card,.day-length-bar,.featured-box,.record-card,.threat-card,.wonders-wrap,.moon-big-box,.volcano-card,.quake-box,.aqi-box,.dna-box,.med-card,.body-card,.disc-wrap,.sci-live-card,.ss-hero-card,.ss-planet-card,.ss-fact-card,.iss-hero-card,.iss-pass-box,.iss-crew-card,.iss-fact,.about-stat-card,.about-feature,.sim-info-card,.hist-card,.iss-map-box';
   let cur = null, raf = 0, lx = 0, ly = 0;
   function reset(el) { el.style.transform = ''; el.style.removeProperty('--mx'); el.style.removeProperty('--my'); el.classList.remove('fx-hot'); }
   function apply() {
@@ -12132,5 +11552,6 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   } catch (e) { console.warn('[CHRONOS] roll:', e); }
 })();
 </script>
+<script src="js/chronos-3d.js?v=1"></script>
 </body>
 </html>
