@@ -70,8 +70,10 @@ function start() {
   document.body.appendChild(defs);
   document.documentElement.classList.add('lg-refract');
   document.querySelectorAll('.lg > .lg-fx').forEach(el => {
-    const big = el.parentNode.id === 'locBanner';
-    attach(el, { radius: big ? 28 : el.parentNode.id === 'toast' ? 26 : 0, bezel: big ? 26 : 20, power: big ? 34 : 26, before: big ? 'blur(9px)' : 'blur(4px)', after: big ? 'saturate(1.7) brightness(.62)' : 'saturate(1.8) brightness(.72)' });
+    const b = el.parentNode, radius = b.classList.contains('tab-bar') ? 0 : parseFloat(getComputedStyle(b).borderTopLeftRadius) || 0;
+    if (b.classList.contains('disc-box')) attach(el, { radius, bezel: 32, power: 46, before: 'blur(9px)', after: 'saturate(1.9) brightness(.74)' });
+    else if (b.id === 'locBanner') attach(el, { radius, bezel: 26, power: 34, before: 'blur(9px)', after: 'saturate(1.7) brightness(.62)' });
+    else attach(el, { radius, bezel: 20, power: 26, before: 'blur(4px)', after: 'saturate(1.8) brightness(.72)' });
   });
   const ink = document.querySelector('.fx-ink');
   if (ink) attach(ink, { bezel: 13, power: 9, before: '', after: 'brightness(1.12) saturate(1.2)' });
