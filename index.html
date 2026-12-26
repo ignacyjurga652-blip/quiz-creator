@@ -237,11 +237,6 @@ header p{font-size:15px;color:var(--text-dim);font-weight:300;letter-spacing:.02
 /* CONFETTI */
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:999;}
 
-/* TOAST */
-.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--gold);color:#080a10;
-  font-family:var(--mono);font-size:12px;letter-spacing:.1em;padding:12px 24px;border-radius:99px;font-weight:700;
-  z-index:1000;transition:transform .4s cubic-bezier(.175,.885,.32,1.275);max-width:90vw;text-align:center;}
-.toast.show{transform:translateX(-50%) translateY(0);}
 
 footer{text-align:center;padding:40px 24px 60px;font-family:var(--mono);font-size:10px;color:var(--text-dim);
   letter-spacing:.2em;border-top:1px solid var(--card-border);position:relative;z-index:1;}
@@ -505,34 +500,6 @@ footer{text-align:center;padding:40px 24px 60px;font-family:var(--mono);font-siz
 /* ═══════════════════════════════════════════════════
    TAB NAVIGATION
 ═══════════════════════════════════════════════════ */
-.tab-nav {
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(8,10,20,0.92);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--card-border);
-}
-.tab-nav-inner {
-  max-width: 1200px; margin: 0 auto; padding: 0 24px;
-  display: flex; align-items: center; gap: 4px;
-}
-/* wąski ekran: pasek przewija się sam, zamiast rozpychać całą stronę */
-@media (max-width: 899px) {
-  .tab-nav-inner { overflow-x: auto; scrollbar-width: none; }
-  .tab-nav-inner::-webkit-scrollbar { display: none; }
-}
-.tab-btn {
-  padding: 16px 24px;
-  font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
-  color: var(--text-dim); background: none; border: none; cursor: pointer;
-  border-bottom: 2px solid transparent;
-  transition: color .2s, border-color .2s;
-  display: flex; align-items: center; gap: 8px;
-  position: relative; margin-bottom: -1px;
-  white-space: nowrap;
-}
-.tab-btn:hover { color: var(--text); }
-.tab-btn.active { color: var(--text); border-bottom-color: var(--gold); }
-.tab-btn .tab-icon { font-size: 15px; }
 .tab-pane { display: none; }
 .tab-pane.active { display: block; }
 
@@ -699,7 +666,6 @@ footer{text-align:center;padding:40px 24px 60px;font-family:var(--mono);font-siz
   .nature-layout { grid-template-columns: 1fr; }
   .wc-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
   .earth-hero-grid { grid-template-columns: repeat(2, 1fr); }
-  .tab-btn { padding: 14px 14px; font-size: 10px; gap: 5px; }
 }
 
 
@@ -1453,15 +1419,6 @@ footer{text-align:center;padding:40px 24px 60px;font-family:var(--mono);font-siz
 html.is-mobile {
   font-size: 15px;
 }
-html.is-mobile .tab-btn {
-  padding: 12px 10px;
-  font-size: 9px;
-  gap: 4px;
-}
-html.is-mobile .tab-btn .tab-icon { font-size: 14px; }
-html.is-mobile .tab-nav-inner { gap: 2px; overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none; }
-html.is-mobile .tab-nav-inner::-webkit-scrollbar { display:none; }
-
 html.is-mobile .featured-box { padding: 22px 18px 20px; }
 html.is-mobile .fc-digit-val { font-size: 1.6rem; }
 html.is-mobile .fc-digit-unit { min-width: 48px; }
@@ -1516,12 +1473,10 @@ html.is-mobile .disc-footer { flex-direction: column; }
 html.is-mobile .disc-title { font-size: 1.2rem; }
 
 /* ── TABLET (900px+ touch) ── */
-html.is-tablet .tab-btn { padding: 14px 16px; font-size: 10px; }
 html.is-tablet .wc-grid { grid-template-columns: repeat(3, 1fr); }
 html.is-tablet .ss-planets-grid { grid-template-columns: repeat(2, 1fr); }
 
 /* ── DESKTOP — no special overrides needed (default layout is desktop) ── */
-html.is-desktop .tab-nav-inner { gap: 4px; }
 
 
 .iss-crew-photo {
@@ -2125,17 +2080,6 @@ header .container{will-change:transform;}
 #fxTop .prg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset .1s linear;}
 #fxTop span{position:relative;font-family:var(--mono);font-size:16px;}
 
-/* ── Wskaźnik aktywnej zakładki (płynny) ───────────────── */
-.tab-nav-inner{position:relative;}
-.fx-ink{position:absolute;bottom:0;left:0;width:0;height:2px;border-radius:2px;pointer-events:none;
-  background:linear-gradient(90deg,var(--gold),#f6dc8f,var(--gold));
-  box-shadow:0 0 12px rgba(201,168,76,.75),0 0 2px rgba(255,230,160,.9);
-  transition:left .5s cubic-bezier(.16,1,.3,1),width .5s cubic-bezier(.16,1,.3,1);}
-html.fx-ink-on .tab-btn.active{border-bottom-color:transparent;}
-.tab-btn .tab-icon{display:inline-block;transition:transform .35s cubic-bezier(.34,1.56,.64,1);}
-.tab-btn:hover .tab-icon{transform:translateY(-2px) scale(1.15);}
-.tab-btn.active .tab-icon{transform:scale(1.12);}
-
 /* ── Wejście zakładki ───────────────────────────────────── */
 .tab-pane.active{animation:fxPaneIn .6s cubic-bezier(.16,1,.3,1);}
 @keyframes fxPaneIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
@@ -2223,7 +2167,6 @@ html.fx-fine .card.fx-hot,html.fx-fine .about-stat-card.fx-hot,html.fx-fine .abo
 @media (prefers-reduced-motion: reduce){
   #fxSplash{display:none;}
   header h1,header .header-label,header p,.tab-pane.active,.fx-ripple{animation:none !important;}
-  .fx-ink{transition:none;}
 }
 </style>
 <style id="chronos-depth-css">
@@ -2323,11 +2266,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .about-age-val{text-shadow:0 0 26px rgba(201,168,76,.45),0 2px 8px rgba(0,0,0,.55);}
 .section-title{color:#f4f0e8;text-shadow:0 0 42px rgba(150,180,255,.18);}
 
-/* ── Szklana nawigacja i pasek „TERAZ" ───────────────────── */
-.tab-nav{background:linear-gradient(180deg,rgba(12,16,34,.82),rgba(6,8,18,.74));
-  backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);
-  border-bottom-color:rgba(255,255,255,.06);box-shadow:0 14px 40px -24px rgba(0,0,0,.9);}
-.tab-btn.active{text-shadow:0 0 16px rgba(201,168,76,.5);}
+/* ── Pasek „TERAZ" ───────────────────── */
 .now-bar{background:linear-gradient(90deg,rgba(201,168,76,0),rgba(201,168,76,.06),rgba(201,168,76,0));}
 header h1{filter:blur(0) drop-shadow(0 0 30px rgba(201,168,76,.22));}
 @keyframes fxTitleIn{from{opacity:0;letter-spacing:.35em;filter:blur(14px) drop-shadow(0 0 30px rgba(201,168,76,0));}}
@@ -2377,6 +2316,83 @@ img{image-rendering:auto;}
   .c3-info strong{font-size:1.25rem;}
   .c3-l.pl{font-size:9px;letter-spacing:0;} .c3-l.pt,.c3-l.now{font-size:9px;} .c3-l.dir{font-size:8px;letter-spacing:.1em;}
 }
+</style>
+<style id="chronos-glass-css">
+/* ═══════════════════════════════════════════════════════════
+   LIQUID GLASS — pasek zakładek i powiadomienia
+   .lg = kształt, .lg-fx = tafla szkła pod treścią. Załamanie światła
+   na brzegach dokłada js/liquid-glass.js (przeglądarki z Chromium).
+═══════════════════════════════════════════════════════════ */
+.lg{--gx:50%;--gy:0px;border-radius:999px;}
+.lg-fx{position:absolute;inset:0;border-radius:inherit;z-index:0;pointer-events:none;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.035) 45%,rgba(255,255,255,.065));
+  -webkit-backdrop-filter:blur(9px) saturate(1.8) brightness(.72);backdrop-filter:blur(9px) saturate(1.8) brightness(.72);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.22),inset 0 -10px 18px -12px rgba(190,215,255,.28),inset 0 0 14px rgba(255,255,255,.05);}
+.lg::after{content:'';position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+  box-shadow:0 12px 34px -8px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.25);}
+/* świetlna krawędź: jasna tam, gdzie pada światło (lewy górny i prawy dolny róg) */
+.lg-fx::before,.fx-ink::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.2px;
+  background:linear-gradient(115deg,rgba(255,255,255,.85),rgba(255,255,255,.22) 22%,rgba(255,255,255,.10) 50%,rgba(255,255,255,.20) 78%,rgba(255,255,255,.65));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);}
+/* połysk pod kursorem */
+.lg-fx::after{content:'';position:absolute;inset:0;opacity:0;transition:opacity .35s;
+  background:radial-gradient(150px 80px at var(--gx) var(--gy),rgba(255,255,255,.20),rgba(255,255,255,0) 70%);}
+@media(hover:hover){.lg:hover>.lg-fx::after{opacity:1;}}
+
+/* ── Pasek zakładek ─────────────────────────────────────── */
+.tab-nav{position:sticky;top:10px;z-index:100;display:flex;justify-content:center;margin-bottom:24px;padding:0 14px;pointer-events:none;}
+.tab-bar{position:relative;max-width:100%;pointer-events:auto;}
+.tab-nav-inner{position:relative;z-index:1;display:flex;align-items:center;gap:2px;padding:5px;border-radius:inherit;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;}
+.tab-nav-inner::-webkit-scrollbar{display:none;}
+.tab-btn{position:relative;flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:999px;background:none;
+  font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:.005em;white-space:nowrap;color:rgba(255,255,255,.80);
+  text-shadow:0 1px 3px rgba(0,0,0,.55);cursor:pointer;transition:color .3s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
+.tab-btn:hover{color:#fff;}
+.tab-btn.active,.tab-btn.near{color:#ffe19a;}
+.tab-bar.drag .tab-btn.active:not(.near){color:rgba(255,255,255,.80);}
+.tab-btn:focus-visible{outline:2px solid rgba(255,225,154,.85);outline-offset:-3px;}
+.tab-icon{display:inline-block;font-size:17px;line-height:1;transition:transform .45s cubic-bezier(.34,1.56,.64,1);}
+.tab-btn:hover .tab-icon,.tab-btn.active .tab-icon,.tab-btn.near .tab-icon{transform:scale(1.13);}
+/* kropla szkła na aktywnej zakładce (ruch: sekcja 3 w chronos-fx) */
+.fx-ink{position:absolute;left:0;top:5px;height:44px;width:0;z-index:2;border-radius:999px;pointer-events:none;transform-origin:50% 50%;
+  background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.07) 55%,rgba(255,255,255,.12));
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.25),inset 0 -6px 12px -8px rgba(255,235,190,.45),0 3px 12px -3px rgba(0,0,0,.4);}
+.tab-bar:not(.can-drag) .fx-ink{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
+.tab-bar.can-drag .tab-btn{touch-action:pan-y;}
+/* wąski ekran: pasek na całą szerokość, zakładki znikają miękko przy brzegu */
+.tab-bar.more-l .tab-nav-inner{--ml:26px;} .tab-bar.more-r .tab-nav-inner{--mr:34px;}
+.tab-bar.more-l .tab-nav-inner,.tab-bar.more-r .tab-nav-inner{
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--ml,0px),#000 calc(100% - var(--mr,0px)),transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 var(--ml,0px),#000 calc(100% - var(--mr,0px)),transparent);}
+@media(max-width:1240px){.tab-btn{padding:0 13px;font-size:13px;gap:6px;}}
+@media(min-width:900px) and (max-width:960px){.tab-btn{padding:0 9px;}}
+@media(max-width:899px){.tab-nav{padding:0 10px;top:8px;} .tab-btn{padding:0 14px;}}
+
+/* ── Powiadomienia ──────────────────────────────────────── */
+.toast{position:fixed;left:50%;bottom:30px;z-index:1000;max-width:min(90vw,460px);padding:14px 24px;border-radius:26px;text-align:center;
+  font-family:var(--sans);font-size:14px;font-weight:500;line-height:1.4;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);
+  visibility:hidden;transform:translate(-50%,90px) scale(.72,.55);
+  transition:transform .38s cubic-bezier(.5,0,.8,.4),visibility 0s .38s;}
+.toast.show{visibility:visible;transform:translate(-50%,0) scale(1);transition:transform .62s cubic-bezier(.22,1.45,.4,1),visibility 0s;}
+.toast-txt{position:relative;z-index:1;}
+.toast>.lg-fx{background-color:rgba(20,26,48,.28);}
+.loc-banner{background:none;border:0;border-radius:28px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:20px 24px;
+  width:min(520px,calc(100vw - 24px));max-width:none;align-items:flex-start;visibility:hidden;transition:transform .5s cubic-bezier(.22,.68,0,1.2),opacity .5s,visibility 0s .5s;}
+.loc-banner.show{visibility:visible;transition-delay:0s;}
+.loc-banner>:not(.lg-fx){position:relative;z-index:1;}
+.loc-banner>.lg-fx{background-color:rgba(14,19,40,.42);-webkit-backdrop-filter:blur(18px) saturate(1.7) brightness(.62);backdrop-filter:blur(18px) saturate(1.7) brightness(.62);}
+.loc-banner-title{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:0;}
+.loc-banner-sub{font-size:13px;color:rgba(255,255,255,.78);} .loc-banner-sub strong{color:#b9d2ff;}
+.loc-allow-btn,.loc-skip-btn{border-radius:999px;padding:9px 18px;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:0;color:#fff;
+  background:rgba(255,255,255,.10);border:0;box-shadow:inset 0 1px 1px rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.10);}
+.loc-allow-btn{background:rgba(70,130,246,.72);}
+.loc-allow-btn:hover{background:rgba(88,146,255,.9);} .loc-skip-btn:hover{background:rgba(255,255,255,.18);color:#fff;}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.lg-fx{background-color:rgba(16,21,42,.93)!important;}}
+@media(prefers-reduced-transparency:reduce){.lg-fx{background-color:rgba(16,21,42,.96)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}}
+@media(prefers-reduced-motion:reduce){.toast,.toast.show{transition:none;} .tab-icon{transition:none;}}
 </style>
 <style id="chronos-roll-css">
 /* ── Przewijane cyfry: nowa wjeżdża z góry, stara zjeżdża w dół ───────────
@@ -2534,7 +2550,9 @@ html.rl-on .digit-val.tick{transform:none;}
 <div class="now-bar"><div class="container">TERAZ: <span id="nowTime">—</span></div></div>
 
 
-<nav class="tab-nav">
+<nav class="tab-nav" aria-label="Zakładki">
+  <div class="tab-bar lg">
+  <span class="lg-fx"></span>
   <div class="tab-nav-inner">
     <button class="tab-btn active" id="tab_general" onclick="switchTab('general')">
       <span class="tab-icon">⏱️</span> Ogólne
@@ -2560,6 +2578,8 @@ html.rl-on .digit-val.tick{transform:none;}
     <button class="tab-btn" id="tab_about" onclick="switchTab('about')">
       <span class="tab-icon">✨</span> O nas
     </button>
+    <span class="fx-ink"></span>
+  </div>
   </div>
 </nav>
 
@@ -4389,7 +4409,7 @@ html.rl-on .digit-val.tick{transform:none;}
 
 </main>
 <footer><div class="container">CHRONOS — KAŻDA SEKUNDA SIĘ LICZY &nbsp;|&nbsp; <span id="footerSecs">—</span> SEKUND OD EPOKI UNIX</div></footer>
-<div class="toast" id="toast"></div>
+<div class="toast lg" id="toast" role="status"><span class="lg-fx"></span><span class="toast-txt" id="toastTxt"></span></div>
 
 <script>
 'use strict';
@@ -5521,8 +5541,8 @@ setInterval(tickClock,1000);tickClock();
 setInterval(tickClocks,1000);
 
 function showToast(msg){
-  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2800);
+  const t=document.getElementById('toast');document.getElementById('toastTxt').textContent=msg;t.classList.add('show');
+  clearTimeout(showToast.t);showToast.t=setTimeout(()=>t.classList.remove('show'),2800);
 }
 
 
@@ -9842,7 +9862,8 @@ setTimeout(renderAQI_now, 400);
 
 
 <!-- LOCATION PERMISSION BANNER -->
-<div class="loc-banner" id="locBanner">
+<div class="loc-banner lg" id="locBanner">
+  <span class="lg-fx"></span>
   <div class="loc-banner-icon">📍</div>
   <div class="loc-banner-text">
     <div class="loc-banner-title">Ulepsz dokładność CHRONOS</div>
@@ -10201,23 +10222,86 @@ function initScrollUI() {
 // ═════════════════════════════════════════════════════════════
 //  3. Płynny wskaźnik zakładek + przechwycenie switchTab
 // ═════════════════════════════════════════════════════════════
-let ink = null;
+// Kropla szkła na aktywnej zakładce: każdy jej brzeg to osobna sprężyna. Brzeg
+// z przodu ruchu jest sztywniejszy, więc kropla rozciąga się i dogania samą siebie.
+let ink = null, bar = null, strip = null;
+const drop = { L: 0, R: 0, vL: 0, vR: 0, tL: 0, tR: 0, raf: 0, last: 0 };
+function inkPaint() {
+  const w = drop.R - drop.L, v = Math.min(1, Math.abs(drop.vL + drop.vR) / 2 / 2600);
+  ink.style.width = w.toFixed(1) + 'px';
+  ink.style.transform = 'translateX(' + drop.L.toFixed(1) + 'px) scale(' + (1 + (drop.held ? 0.05 : 0)).toFixed(3) + ',' + (1 + (drop.held ? 0.13 : 0) - v * 0.16).toFixed(3) + ')';
+}
+function inkStep(ts) {
+  drop.raf = 0;
+  let dt = drop.last ? Math.min(0.05, (ts - drop.last) / 1000) : 0.016; drop.last = ts;
+  const right = drop.tL + drop.tR > drop.L + drop.R;
+  for (; dt > 0; dt -= 0.004) {                               // drobne kroki = stabilna sprężyna przy każdej liczbie klatek
+    const h = Math.min(dt, 0.004), kF = drop.held ? 900 : 430, kB = drop.held ? 620 : 210;
+    const kL = right ? kB : kF, kR = right ? kF : kB;
+    drop.vL += ((drop.tL - drop.L) * kL - drop.vL * 1.5 * Math.sqrt(kL)) * h; drop.L += drop.vL * h;
+    drop.vR += ((drop.tR - drop.R) * kR - drop.vR * 1.5 * Math.sqrt(kR)) * h; drop.R += drop.vR * h;
+    if (drop.R - drop.L < 40) { const m = (drop.L + drop.R) / 2; drop.L = m - 20; drop.R = m + 20; }
+  }
+  if (!drop.held && Math.abs(drop.tL - drop.L) + Math.abs(drop.tR - drop.R) < 0.3 && Math.abs(drop.vL) + Math.abs(drop.vR) < 4) {
+    drop.L = drop.tL; drop.R = drop.tR; drop.vL = drop.vR = 0; drop.last = 0; inkPaint(); return;
+  }
+  inkPaint(); drop.raf = requestAnimationFrame(inkStep);
+}
+function inkTo(l, r, animate) {
+  drop.tL = l; drop.tR = r;
+  if (!animate || REDUCED || !drop.R) { drop.L = l; drop.R = r; drop.vL = drop.vR = 0; inkPaint(); return; }
+  if (!drop.raf) { drop.last = 0; drop.raf = requestAnimationFrame(inkStep); }
+}
 function moveInk(animate) {
   if (!ink) return;
   const a = $('.tab-btn.active'); if (!a) return;
-  if (!animate) ink.style.transition = 'none';
-  ink.style.left = a.offsetLeft + 'px';
-  ink.style.width = a.offsetWidth + 'px';
-  if (!animate) { void ink.offsetWidth; ink.style.transition = ''; }
+  inkTo(a.offsetLeft, a.offsetLeft + a.offsetWidth, animate);
+}
+// Czy pasek się przewija i w którą stronę jest jeszcze coś ukrytego
+function barEdges() {
+  const max = strip.scrollWidth - strip.clientWidth, x = strip.scrollLeft;
+  bar.classList.toggle('can-drag', max < 2);
+  bar.classList.toggle('more-l', max >= 2 && x > 4);
+  bar.classList.toggle('more-r', max >= 2 && x < max - 4);
+}
+// Jak na iPhonie: kroplę można złapać i przeciągnąć na inną zakładkę
+function inkDrag() {
+  const tabs = $$('.tab-btn', strip); let p = null, block = false;
+  const near = x => tabs.reduce((b, t) => Math.abs(t.offsetLeft + t.offsetWidth / 2 - x) < Math.abs(b.offsetLeft + b.offsetWidth / 2 - x) ? t : b);
+  strip.addEventListener('pointerdown', e => {
+    block = false;
+    if (e.button || !bar.classList.contains('can-drag')) return;
+    p = { id: e.pointerId, x0: e.clientX, on: false, tab: null };
+  });
+  strip.addEventListener('pointermove', e => {
+    if (!p || e.pointerId !== p.id) return;
+    if (!p.on) {
+      if (Math.abs(e.clientX - p.x0) < 7) return;
+      p.on = true; drop.held = true; bar.classList.add('drag'); try { strip.setPointerCapture(p.id); } catch (_) {}
+    }
+    const x = e.clientX - strip.getBoundingClientRect().left, t = near(x), w = t.offsetWidth;
+    const l = Math.max(5, Math.min(strip.clientWidth - 5 - w, x - w / 2));
+    if (t !== p.tab) { if (p.tab) p.tab.classList.remove('near'); t.classList.add('near'); p.tab = t; }
+    inkTo(l, l + w, true);
+  });
+  const end = e => {
+    if (!p || e.pointerId !== p.id) return;
+    const q = p; p = null; if (!q.on) return;
+    drop.held = false; bar.classList.remove('drag'); q.tab.classList.remove('near');
+    block = true; setTimeout(() => { block = false; }, 60);
+    if (e.type === 'pointerup' && !q.tab.classList.contains('active')) window.switchTab(q.tab.id.slice(4)); else moveInk(true);
+  };
+  strip.addEventListener('pointerup', end); strip.addEventListener('pointercancel', end);
+  strip.addEventListener('click', e => { if (block) { block = false; e.stopPropagation(); e.preventDefault(); } }, true);
 }
 function initInk() {
-  const inner = $('.tab-nav-inner'); if (!inner) return;
-  ink = document.createElement('div'); ink.className = 'fx-ink'; inner.appendChild(ink);
-  html.classList.add('fx-ink-on');
-  moveInk(false);
-  addEventListener('resize', () => moveInk(false), { passive: true });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => moveInk(false));
-  setTimeout(() => moveInk(false), 1500);
+  strip = $('.tab-nav-inner'); bar = $('.tab-bar'); ink = $('.fx-ink'); if (!strip || !bar || !ink) return;
+  const fit = () => { moveInk(false); barEdges(); };
+  fit(); inkDrag();
+  strip.addEventListener('scroll', barEdges, { passive: true });
+  addEventListener('resize', fit, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  setTimeout(fit, 1500);
 }
 const tabHooks = [];
 function hookSwitchTab() {
@@ -10334,7 +10418,7 @@ function initTilt() {
 // ═════════════════════════════════════════════════════════════
 function initRipple() {
   if (REDUCED) return;
-  const SEL = '.tab-btn, .sim-btn, .sim-planet-btn, .hist-filter, .aqi-fetch-btn, .fx-g-ctrl button';
+  const SEL = '.sim-btn, .sim-planet-btn, .hist-filter, .aqi-fetch-btn, .fx-g-ctrl button';
   document.addEventListener('pointerdown', e => {
     const b = e.target && e.target.closest ? e.target.closest(SEL) : null; if (!b) return;
     const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2;
@@ -11553,5 +11637,6 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 })();
 </script>
 <script src="js/chronos-3d.js?v=1"></script>
+<script src="js/liquid-glass.js?v=1"></script>
 </body>
 </html>
