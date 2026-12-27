@@ -26,7 +26,7 @@ const dirAt = (la, lo, g, v) => { la *= RAD; lo = lo * RAD + g; return v.set(Mat
 const NOISE_E = `
 uniform sampler2D day;uniform sampler2D nig;uniform sampler2D clo;uniform sampler2D sk;uniform vec3 L;uniform float cs;uniform float ck;uniform float gk;uniform float nk;uniform vec3 fp;uniform float fa;uniform float fk;uniform vec3 us;uniform float uk;uniform float ut;uniform float px;
 varying vec2 q;varying vec3 w;varying vec3 n;varying vec3 o0;
-float cl(vec2 a,float near,vec4 dt,vec4 d2){float c=texture2D(clo,a+(dt.rg-.5)*.0012*near+(d2.rg-.5)*.0022*near).r;return smoothstep(.10,.90,c+((dt.b-.5)*.26+(d2.b-.5)*.22)*near*smoothstep(.04,.35,c));}
+float cl(vec2 a,float near,vec4 dt,vec4 d2){float c=texture2D(clo,a+(dt.rg-.5)*.0008*near+(d2.rg-.5)*.0010*near).r;return smoothstep(.10,.90,c+((dt.b-.5)*.26+(d2.b-.5)*.22)*near*smoothstep(.04,.35,c));}
 void main(){
  vec3 N=normalize(n),V=normalize(cameraPosition-w);float d=dot(N,L),D=distance(cameraPosition,w);float near=1.-smoothstep(.7,4.5,D);
  vec3 Ea=normalize(vec3(N.z,0.,-N.x)),No=cross(N,Ea);float cl0=max(length(N.xz),.12);vec2 sl=vec2(dot(L,Ea)/(cl0*6.2832),dot(L,No)/3.1416)/max(d+.25,.22);
@@ -125,7 +125,7 @@ function build(box) {
   // napisy nie wchodzą pod szklane panele
   function solids() { const b = box.getBoundingClientRect(); V.solid = ['issHud', 'issCams', 'issDock'].map(id => { const r = $(id).getBoundingClientRect(); return [r.left - b.left, r.top - b.top, r.right - b.left, r.bottom - b.top]; }); }
   const pass = (m, t) => { quad.material = m; R.setRenderTarget(t); R.render(fs, fc); };
-  let globeK = 1;
+  let globeK = 1, wantPx = 84;
   V.o.draw = () => {
     R.setRenderTarget(A); R.setClearColor(0, 1); R.clear(); R.render(scene, cam); if (S.root.visible) { R.clearDepth(); R.render(ss, camS); }
     const D = mD.uniforms, U = mU.uniforms; let s = A.texture, w = A.width, h = A.height;
@@ -173,12 +173,12 @@ function build(box) {
     } else { const a = pose(mode, PA); put(a.r, a.q, a.fov); }
     globeK = gk; const D = rel.length(), h = cam.position.length() - RE;
     cam.near = clamp(Math.min(D * .35, h * .3), .004, 1.2); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-    // stacja nigdy nie jest mniejsza niż kilkadziesiąt pikseli, dlatego z daleka rośnie
-    const px = 108 * M1 * V.H / (2 * V.tan * D), want = small() ? 74 : 124, sc = Math.max(1, want / px), hid = hidden();
+    // z daleka stacja jest powiększona, żeby było ją widać, ale maleje razem z Ziemią przy oddalaniu
+    const px = 108 * M1 * V.H / (2 * V.tan * D), want = wantPx = clamp((small() ? 54 : 84) * MODE.globe.home() / cam.position.length(), small() ? 26 : 34, small() ? 74 : 120), sc = Math.max(1, want / px), hid = hidden();
     camS.fov = cam.fov; camS.aspect = cam.aspect; camS.position.copy(rel).applyQuaternion(st.Bi).multiplyScalar(1 / (M1 * sc)); camS.quaternion.copy(st.Bi).multiply(cam.quaternion); const Ds = camS.position.length();
     camS.near = mode === 'cupola' && !fly ? .05 : Math.max(.3, Ds - 95); camS.far = Ds + 140; if (cam.view && cam.view.enabled) camS.view = cam.view; else camS.view = null; camS.updateProjectionMatrix(); camS.updateMatrixWorld();
     const inC = mode === 'cupola' && !(fade && !fade.done); S.cab.visible = inC; S.cup.visible = !inC; S.root.visible = !hid; nav.forEach(s => { s.visible = !hid; });
-    halo.position.copy(st.P); halo.scale.setScalar(D * .13 * cam.fov / 40); halo.visible = gk > .02 && !hid; halo.material.opacity = 1; halo.material.color.set('#5dffa0').multiplyScalar(.34 * gk);
+    halo.position.copy(st.P); halo.scale.setScalar(D * .13 * cam.fov / 40 * wantPx / 110); halo.visible = gk > .02 && !hid; halo.material.opacity = 1; halo.material.color.set('#5dffa0').multiplyScalar(.34 * gk);
     orbit.u.k.value = mix(.0, 1, gk); orbit.m.visible = gk > .01; track.u.k.value = gk; track.m.visible = gk > .01;
     eu.fk.value = gk; eu.gk.value = grid ? mix(.0, 1, gk) : 0; eu.px.value = 2 * V.tan / V.H; at.u.k.value = 1.5; nb.update(cam, P.pxr(G)); nb.m.color.setScalar(mix(.075, .11, gk)); sun.set(cam, L);
     dl.shadow.intensity = 1 - .75 * gk; labels(gk, hid); lateLit(sc);
@@ -193,7 +193,7 @@ function build(box) {
   const hasLoc = () => typeof sunLat !== 'undefined' && sunLat != null && typeof sunLon !== 'undefined' && sunLon != null;
   let cityAt = 0; const front = (p, cp) => p.dot(cp) > RE * RE * 1.0;
   function labels(gk, hid) {
-    LI.pos.copy(st.P); LI.show = gk > .5 && !hid; LI.dy = small() ? -40 : -62;
+    LI.pos.copy(st.P); LI.show = gk > .5 && !hid; LI.dy = -(wantPx * .42 + 12);
     if (hasLoc()) { dirAt(sunLat, sunLon, st.g, eu.us.value); LU.pos.copy(eu.us.value).multiplyScalar(RE); LU.show = names && mode !== 'cupola' && front(LU.pos, cam.position); eu.uk.value = mode === 'cupola' ? .7 : 1; } else { LU.show = false; eu.uk.value = 0; }
     modL.forEach(l => { l.show = names && mode === 'station' && !fly && V.dist < 260 && !(small() && ['Quest', 'Radiatory', 'Zaria', 'Columbus', 'Statek Dragon'].includes(l.n[0])); if (!l.show) return; l.pos.copy(l.at); if (l.n[5]) l.pos.set(50, 0, 0).add(t1.set(0, 24, 0).applyAxisAngle(t2.set(1, 0, 0), wingA)); l.pos.applyQuaternion(st.B).multiplyScalar(M1).add(st.P); });
     if (!places) return;
@@ -220,7 +220,7 @@ function build(box) {
     if (ts - hudAt > 240) { hudAt = ts; hud(ms); }
   }
   const MODE0 = .24; let first = true; const goalV = V3(), goal = () => {        // kamera trochę z boku i z tyłu, żeby było widać łuk orbity i stację nad Ziemią
-    goalV.copy(st.U).multiplyScalar(.90).addScaledVector(st.F, -.22).addScaledVector(st.X, .36).normalize(); return { th: Math.atan2(goalV.x, goalV.z), ph: clamp(Math.asin(goalV.y), -1.2, 1.2) }; };
+    const k = smooth(8, 19, mode === 'globe' ? V.dist : 99); goalV.copy(st.U).multiplyScalar(.90).addScaledVector(st.F, -.22 * k).addScaledVector(st.X, .36 * k).normalize(); return { th: Math.atan2(goalV.x, goalV.z), ph: clamp(Math.asin(goalV.y), -1.2, 1.2) }; };
   function aimGlobe(k) { const a = goal(); V.th += turn(V.th, a.th) * k; V.ph += (a.ph - V.ph) * k; if (k < 1) { V.vTh = V.vPh = 0; } }
 
   // ── Panel z danymi ──────────────────────────────────────────
