@@ -1,0 +1,57 @@
+/* CHRONOS — widok stacji ISS (js/iss.js) */
+.iss-box{border-radius:22px;}
+.c3-iss{height:min(760px,calc(100vh - 110px));min-height:620px;font-size:14px;background:#000;}
+.c3-iss:fullscreen{height:100vh;border-radius:0;}
+.c3-iss .c3-msg{background:#01020a;}
+.iss-fade{position:absolute;inset:0;z-index:2;background:#000;opacity:0;pointer-events:none;transition:opacity .25s;} .iss-fade.on{opacity:1;}
+
+/* panel z danymi */
+.iss-hud{left:16px;top:16px;width:272px;pointer-events:none;}
+.iss-hud>.lg-fx{background-color:rgba(10,15,32,.40);}
+.iss-k{display:block;font-size:12px;color:rgba(255,255,255,.76);}
+.iss-hud strong{display:block;margin-top:2px;font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.16;letter-spacing:.005em;text-wrap:balance;}
+.iss-hud p{margin:3px 0 0;font-size:13px;line-height:1.35;color:rgba(255,255,255,.76);}
+.iss-hud dl{margin:11px 0 0;} .iss-hud dl>div{display:flex;justify-content:space-between;gap:12px;line-height:1.72;font-size:13.5px;}
+.iss-hud dt{color:rgba(255,255,255,.72);} .iss-hud dd{margin:0;text-align:right;font-weight:500;font-variant-numeric:tabular-nums;}
+.iss-hud .sun dt{color:#ffe7ad;font-weight:500;}
+
+.c3-iss .fx-g-ctrl{top:16px;bottom:auto;right:16px;}
+.iss-hint{position:absolute;left:50%;bottom:172px;transform:translateX(-50%);z-index:2;pointer-events:none;font-family:var(--sans);font-size:13px;color:rgba(255,255,255,.82);text-align:center;transition:opacity .9s;width:max-content;max-width:calc(100% - 32px);padding:6px 15px 7px;border-radius:18px;background:rgba(8,12,26,.55);text-wrap:balance;}
+
+/* podpisy w scenie */
+.c3-iss .c3-l{font-family:var(--sans);letter-spacing:.01em;}
+.c3-iss .c3-l.iss{font-size:13px;font-weight:600;color:#a8ffcb;}
+.c3-iss .c3-l.pt{font-size:12.5px;font-weight:500;}
+.c3-iss .c3-l.city{font-size:12px;font-weight:500;color:rgba(255,255,255,.95);padding-left:0;}
+.c3-l.city i{display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.55),0 0 7px rgba(255,255,255,.8);vertical-align:1px;}
+.c3-iss .c3-l.mod{font-size:12.5px;padding:3px 10px 4px;border-radius:12px;background:rgba(8,12,26,.66);box-shadow:inset 0 1px 1px rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.10);}
+.c3-l.mod b{font-weight:600;} .c3-iss .c3-l.mod small{font-size:11px;letter-spacing:0;color:rgba(255,255,255,.78);}
+
+/* pasek czasu */
+.iss-row{display:flex;align-items:center;gap:14px;}
+.iss-live i{width:8px;height:8px;border-radius:50%;background:#7d8799;transition:background .3s;} .iss-live.on i{background:#4be08a;box-shadow:0 0 8px #4be08a;} .iss-live.on{color:#c9ffde;}
+.iss-when{min-width:128px;} .iss-when b{display:block;font-size:16px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums;} .iss-when small{font-size:12.5px;color:rgba(255,255,255,.72);}
+.iss-dock.live .iss-when b{color:#c9ffde;}
+.iss-btns{display:flex;gap:6px;margin-left:auto;} .iss-btns .gl-btn{padding:0 13px;font-size:13px;height:38px;gap:5px;}
+.gl-btn.tg{color:rgba(255,255,255,.72);background:rgba(255,255,255,.06);} .gl-btn.tg.on,#issFast.on{color:#ffe19a;background:rgba(255,255,255,.16);}
+.c3-iss:not([data-mode=globe]) #issFollow,.c3-iss:not([data-mode=globe]) #issGrid{display:none;}
+#issSlider{margin-top:3px;}
+.iss-strip{position:relative;height:5px;margin:-3px 23px 0;border-radius:5px;} .iss-strip>div{height:100%;border-radius:inherit;background:rgba(255,255,255,.2);}
+.iss-strip>i{position:absolute;top:-5px;width:3px;height:15px;margin-left:-1.5px;border-radius:3px;background:#fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.45);} .iss-strip>i[hidden]{display:none;}
+.iss-scale{display:flex;justify-content:space-between;margin:5px 23px 0;font-family:var(--sans);font-size:11.5px;color:rgba(255,255,255,.72);}
+.iss-scale .key i{display:inline-block;width:14px;height:4px;border-radius:3px;vertical-align:3px;margin:0 3px 0 10px;} .iss-scale .d{background:rgb(255,214,120);} .iss-scale .n{background:rgb(84,114,200);}
+
+@media(max-width:1180px){.iss-btns .tg span{display:none;} .iss-btns .tg{width:42px;padding:0;}}
+@media(max-width:860px){.iss-row{flex-wrap:wrap;gap:8px 12px;} .iss-btns{width:100%;margin:0;} .iss-btns .gl-btn{flex:1 1 auto;}}
+@media(max-width:680px){
+  .c3-iss{height:min(740px,calc(100svh - 84px));min-height:600px;}
+  .iss-hud{left:8px;right:8px;top:8px;width:auto;border-radius:20px;} .iss-hud>.gl-in{padding:10px 15px 11px;}
+  .iss-hud strong{font-size:21px;} .iss-hud p{font-size:12.5px;}
+  .iss-hud dl{margin-top:5px;display:grid;grid-template-columns:auto auto;justify-content:space-between;column-gap:12px;} .iss-hud dl>div{font-size:12.5px;gap:6px;line-height:1.5;} .iss-hud .more{display:none;}
+  .c3-iss .fx-g-ctrl.gl-cap{top:128px;right:auto;} .c3-iss .fx-g-ctrl button{padding:0 11px;} 
+  .iss-hint{bottom:184px;font-size:12.5px;}
+  .iss-row{gap:7px;} .iss-btns{display:contents;} .iss-live{padding:0 13px;} .iss-when{flex:1 1 calc(100% - 172px);min-width:0;text-align:center;} #issFast{order:1;flex:0 0 46px;} #issOverMe{order:2;flex:1 1 auto;} .iss-btns .tg{order:3;} .iss-when b{font-size:15px;} .iss-when small{font-size:12px;}
+  .iss-btns .gl-btn{height:40px;padding:0 8px;} #issFast span{display:none;} .iss-btns .tg{flex:0 0 40px;width:40px;padding:0;}
+  .iss-strip,.iss-scale{margin-left:23px;margin-right:23px;}
+}
+@media(max-width:360px){.iss-btns .tg{flex-basis:36px;} .iss-btns .gl-btn{font-size:12px;}}

@@ -202,7 +202,7 @@ class View {
     this.cam.lookAt(t); this.cam.updateMatrixWorld();
     if (this.o.late) this.o.late(dt);
     this.placeLabels();
-    this.renderer.render(this.scene, this.cam);
+    if (this.o.draw) this.o.draw(); else this.renderer.render(this.scene, this.cam);
   }
   // Słabszy sprzęt: zmniejsz rozdzielczość zamiast gubić klatki
   adapt(ms) {
@@ -292,7 +292,7 @@ function lazy(boxId, msgId, build) {
   let started = false;
   const go = () => {
     if (started) return; started = true;
-    loadEngine().then(() => { window.__chronos3D.views[boxId] = build(box); if (msg) { msg.classList.add('gone'); setTimeout(() => msg.remove(), 900); } })
+    loadEngine().then(() => build(box)).then(v => { window.__chronos3D.views[boxId] = v; if (msg) { msg.classList.add('gone'); setTimeout(() => msg.remove(), 900); } })
       .catch(e => {
         console.warn('[CHRONOS 3D]', e);
         if (msg) msg.innerHTML = 'Nie udało się uruchomić widoku 3D.<br>Ta przeglądarka może nie obsługiwać WebGL albo ma go wyłączonego.<br>Pozostałe dane na stronie działają normalnie.';
