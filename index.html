@@ -1866,48 +1866,14 @@ html.is-tablet .ss-planets-grid { grid-template-columns: repeat(2, 1fr); }
    CHRONOSFERA FX — warstwa efektów wizualnych
 ═══════════════════════════════════════════════════════════ */
 
-/* ── Intro / splash ─────────────────────────────────────── */
-#fxSplash{
-  position:fixed;inset:0;z-index:10000;background:radial-gradient(ellipse at 50% 45%,#0d1226 0%,#05060d 70%);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
-  animation:fxSplashOut .8s cubic-bezier(.7,0,.3,1) 1.9s forwards;
-}
-@keyframes fxSplashOut{to{opacity:0;visibility:hidden;transform:scale(1.06);filter:blur(6px);}}
-.fx-orbit{position:relative;width:150px;height:150px;}
-.fx-sun{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#fff6cf,#ffcc40 45%,#ff7a00);
-  box-shadow:0 0 30px 8px rgba(255,190,60,.45),0 0 80px 20px rgba(255,140,0,.18);animation:fxSunPulse 2s ease-in-out infinite;}
-@keyframes fxSunPulse{50%{box-shadow:0 0 40px 12px rgba(255,190,60,.6),0 0 100px 30px rgba(255,140,0,.25);}}
-.fx-ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(140,170,230,.18);animation:fxSpin linear infinite;}
-.fx-ring i{position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;}
-.fx-ring.r1{width:62px;height:62px;margin:-31px 0 0 -31px;animation-duration:1.6s;}
-.fx-ring.r1 i{background:#a0a0b0;width:5px;height:5px;top:-2.5px;margin-left:-2.5px;}
-.fx-ring.r2{width:100px;height:100px;margin:-50px 0 0 -50px;animation-duration:2.7s;}
-.fx-ring.r2 i{background:#4880f0;box-shadow:0 0 10px #4880f0;}
-.fx-ring.r3{width:146px;height:146px;margin:-73px 0 0 -73px;animation-duration:4.4s;}
-.fx-ring.r3 i{background:#d4b850;box-shadow:0 0 10px #d4b850;}
-@keyframes fxSpin{to{transform:rotate(360deg);}}
-.fx-splash-title{white-space:nowrap;font-family:var(--serif);font-size:min(7.4vw,3.4rem);font-weight:300;color:var(--text);
-  letter-spacing:.3em;padding-left:.3em;animation:fxTrack 1.8s cubic-bezier(.16,1,.3,1) both;}
-.fx-splash-title span{color:var(--gold);}
-@keyframes fxTrack{from{letter-spacing:.8em;opacity:0;filter:blur(10px);}to{letter-spacing:.3em;opacity:1;filter:blur(0);}}
-.fx-splash-bar{width:180px;height:1px;background:rgba(255,255,255,.08);overflow:hidden;border-radius:2px;}
-.fx-splash-bar b{display:block;height:100%;width:100%;transform-origin:0 50%;
-  background:linear-gradient(90deg,#4c7bc9,#8a6cc9,#c9a84c);animation:fxLoad 1.8s cubic-bezier(.65,0,.35,1) both;}
-@keyframes fxLoad{from{transform:scaleX(0);}to{transform:scaleX(1);}}
-.fx-splash-sub{font-family:var(--mono);font-size:10px;letter-spacing:.35em;color:var(--text-dim);}
-
 /* ── Tytuł: wejście + złoty połysk ─────────────────────── */
 header h1{
   background:linear-gradient(110deg,var(--gold2) 0%,var(--text) 30%,#fff3cf 46%,var(--text) 54%,var(--gold) 80%,var(--gold2) 100%);
   background-size:260% 100%;background-position:100% 0;
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  animation:fxTitleIn 1.6s cubic-bezier(.16,1,.3,1) 1.7s backwards,fxShimmer 8s ease-in-out 3.4s infinite;
+  animation:fxShimmer 8s ease-in-out 3.4s infinite;
 }
-@keyframes fxTitleIn{from{opacity:0;letter-spacing:.08em;filter:blur(14px);}}
 @keyframes fxShimmer{0%,60%{background-position:100% 0;}100%{background-position:0% 0;}}
-header .header-label,header p{animation:fxFadeUp 1.2s cubic-bezier(.16,1,.3,1) 2.1s backwards;}
-header p{animation-delay:2.35s;}
 @keyframes fxFadeUp{from{opacity:0;transform:translateY(12px);}}
 header .container{will-change:transform;}
 
@@ -2010,7 +1976,6 @@ html.fx-fine .card.fx-hot,html.fx-fine .about-stat-card.fx-hot,html.fx-fine .abo
 
 /* ── Ograniczony ruch (ustawienie systemowe) ───────────── */
 @media (prefers-reduced-motion: reduce){
-  #fxSplash{display:none;}
   header h1,header .header-label,header p,.tab-pane.active,.fx-ripple{animation:none !important;}
 }
 </style>
@@ -2114,7 +2079,6 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 /* ── Pasek „TERAZ" ───────────────────── */
 .now-bar{background:linear-gradient(90deg,rgba(201,168,76,0),rgba(201,168,76,.06),rgba(201,168,76,0));}
 header h1{filter:blur(0) drop-shadow(0 0 30px rgba(201,168,76,.22));}
-@keyframes fxTitleIn{from{opacity:0;letter-spacing:.08em;filter:blur(14px) drop-shadow(0 0 30px rgba(201,168,76,0));}}
 
 /* ── Pasek przewijania i drobne szlify ───────────────────── */
 html{scrollbar-width:thin;scrollbar-color:rgba(201,168,76,.45) #05070e;}
@@ -2430,6 +2394,9 @@ button:hover>.ball,button.active>.ball,.ball.on{animation-play-state:running;}
 </style>
 <link rel="stylesheet" href="css/podroz.css?v=3">
 <link rel="stylesheet" href="css/iss.css?v=1">
+<link rel="stylesheet" href="css/niebo.css?v=1">
+<link rel="preload" as="fetch" href="img/tlo/gwiazdy.bin" crossorigin>
+<link rel="preload" as="image" href="img/tlo/miasta.webp">
 <style id="chronos-roll-css">
 /* ── Przewijane cyfry: nowa wjeżdża z góry, stara zjeżdża w dół ───────────
    Własne znaczniki (rl-x/rl-w/rl-d/rl-n), więc reguły typu „.karta span" ich nie dotyczą.
@@ -2536,12 +2503,9 @@ html.rl-on .digit-val.tick{transform:none;}
 </script>
 </head>
 <body>
-<div id="fxSplash" aria-hidden="true">
-  <div class="fx-orbit"><div class="fx-sun"></div><div class="fx-ring r1"><i></i></div><div class="fx-ring r2"><i></i></div><div class="fx-ring r3"><i></i></div></div>
-  <div class="fx-splash-title">CHRONOS<span>FERA</span></div>
-  <div class="fx-splash-bar"><b></b></div>
-  <div class="fx-splash-sub">KALIBRACJA CZASU…</div>
-</div>
+<div id="fxSplash" aria-hidden="true"></div>
+<script src="js/niebo.js?v=1"></script>
+<button type="button" class="niebo-pomin" id="nieboPomin" hidden>Pomiń</button>
 
 <!-- ═══════════════════════════════════════
      DISCLAIMER MODAL
@@ -2584,7 +2548,7 @@ html.rl-on .digit-val.tick{transform:none;}
   </div>
 </header>
 
-<div class="now-bar"><div class="container">TERAZ: <span id="nowTime">—</span></div></div>
+<div class="now-bar"><div class="container">TERAZ: <span id="nowTime">—</span><small class="niebo-opis no-roll" id="nieboOpis"></small></div></div>
 
 
 <nav class="tab-nav" aria-label="Zakładki">
@@ -9681,11 +9645,6 @@ const html = document.documentElement;
 if (FINE) html.classList.add('fx-fine');
 
 // ═════════════════════════════════════════════════════════════
-//  1. Intro — sprzątanie po animacji CSS
-// ═════════════════════════════════════════════════════════════
-safe(() => { const s = $('#fxSplash'); if (s) setTimeout(() => s.remove(), 3200); }, 'splash');
-
-// ═════════════════════════════════════════════════════════════
 //  2. Pasek postępu, powrót na górę, paralaksa nagłówka
 // ═════════════════════════════════════════════════════════════
 function initScrollUI() {
@@ -9957,32 +9916,37 @@ function initSky() {
     stars.style.transition = 'transform .8s cubic-bezier(.16,1,.3,1)';
   }
 }
-function spawnMeteor() {
-  if (!sky.ctx) return;
-  const ang = (135 + Math.random() * 25) * RAD, sp = 850 + Math.random() * 550;
-  sky.meteors.push({ x: sky.W * (0.25 + Math.random() * 0.85), y: -30 + Math.random() * sky.H * 0.35,
-    vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, len: 130 + Math.random() * 150, life: 1, decay: 0.75 + Math.random() * 0.5 });
+// Meteor rozpala się, jaśnieje i gaśnie; co kilkanaście trafia się bolid z błyskiem i iskrami
+function spawnMeteor(big) {
+  if (!sky.ctx || html.classList.contains('wstep') || html.classList.contains('pd-open')) return;
+  const bolid = big === true || Math.random() < 0.09, ang = (138 + Math.random() * 24) * RAD, sp = (bolid ? 620 : 820) + Math.random() * 480;
+  sky.meteors.push({ x: sky.W * (0.25 + Math.random() * 0.85), y: -30 + Math.random() * sky.H * 0.3, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
+    len: (bolid ? 260 : 150) + Math.random() * 130, t: 0, T: bolid ? 1.5 : 0.65 + Math.random() * 0.45, w: bolid ? 3.4 : 1.5 + Math.random() * 0.7, bolid, hue: Math.random(), sparks: [] });
   startSky();
 }
+window.chronosMeteor = () => spawnMeteor(true);
 function startSky() { if (!sky.running) { sky.running = true; sky.last = performance.now(); requestAnimationFrame(skyLoop); } }
 function skyLoop(ts) {
   const ctx = sky.ctx, dt = Math.min(0.05, (ts - sky.last) / 1000); sky.last = ts;
   ctx.clearRect(0, 0, sky.W, sky.H);
   for (let i = sky.meteors.length - 1; i >= 0; i--) {
     const m = sky.meteors[i];
-    m.x += m.vx * dt; m.y += m.vy * dt; m.life -= dt * m.decay;
-    if (m.life <= 0 || m.x < -300 || m.y > sky.H + 300) { sky.meteors.splice(i, 1); continue; }
-    const sp = Math.hypot(m.vx, m.vy), tx = m.x - m.vx / sp * m.len, ty = m.y - m.vy / sp * m.len;
-    const a = Math.min(1, m.life * 1.4);
-    const g = ctx.createLinearGradient(m.x, m.y, tx, ty);
-    g.addColorStop(0, 'rgba(255,255,255,' + (0.9 * a) + ')');
-    g.addColorStop(0.25, 'rgba(180,210,255,' + (0.35 * a) + ')');
-    g.addColorStop(1, 'rgba(120,160,255,0)');
-    ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tx, ty); ctx.stroke();
-    const hg = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, 7);
-    hg.addColorStop(0, 'rgba(255,255,255,' + (0.85 * a) + ')'); hg.addColorStop(1, 'rgba(160,200,255,0)');
-    ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(m.x, m.y, 7, 0, 6.2832); ctx.fill();
+    m.t += dt; if (scrollY < 120 && window.__niebo && m.y > __niebo.homeY - 26) m.t = Math.max(m.t, m.T);      // spala się nad horyzontem
+    const u = m.t / m.T;
+    if (u >= 1 && !m.sparks.length) { sky.meteors.splice(i, 1); continue; }
+    const sp = Math.hypot(m.vx, m.vy), dx = m.vx / sp, dy = m.vy / sp;
+    if (u < 1) {
+      const slow = 1 - 0.45 * u; m.x += m.vx * dt * slow; m.y += m.vy * dt * slow;
+      // jasność: szybki zapłon, a tuż przed końcem rozbłysk
+      const a = Math.min(1, u * 7) * Math.pow(1 - u, 0.6) * (m.bolid ? 1 + 1.3 * Math.exp(-Math.pow((u - 0.72) * 14, 2)) : 1), L = m.len * Math.min(1, u * 4) * (0.55 + 0.45 * (1 - u)), w = m.w * (0.5 + 0.5 * Math.min(1, a));
+      const tx = m.x - dx * L, ty = m.y - dy * L, g = ctx.createLinearGradient(m.x, m.y, tx, ty), al = Math.min(1, a);
+      g.addColorStop(0, 'rgba(255,252,244,' + (0.95 * al).toFixed(3) + ')'); g.addColorStop(0.10, (m.hue < 0.5 ? 'rgba(150,255,214,' : 'rgba(170,208,255,') + (0.62 * al).toFixed(3) + ')'); g.addColorStop(0.42, (m.hue < 0.5 ? 'rgba(110,190,255,' : 'rgba(255,190,120,') + (0.17 * al).toFixed(3) + ')'); g.addColorStop(1, 'rgba(120,150,255,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(m.x - dy * w, m.y + dx * w); ctx.arc(m.x, m.y, w, Math.atan2(dx, -dy), Math.atan2(-dx, dy), true); ctx.closePath(); ctx.fill();
+      const R = (m.bolid ? 26 : 11) * (0.6 + 0.5 * a), hg = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, R); hg.addColorStop(0, 'rgba(255,255,255,' + (0.8 * al).toFixed(3) + ')'); hg.addColorStop(0.25, 'rgba(190,230,255,' + (0.28 * al).toFixed(3) + ')'); hg.addColorStop(1, 'rgba(150,200,255,0)');
+      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(m.x, m.y, R, 0, 6.2832); ctx.fill();
+      if (m.bolid && u > 0.3 && Math.random() < dt * 34) m.sparks.push({ x: m.x, y: m.y, vx: m.vx * 0.32 + (Math.random() - 0.5) * 90, vy: m.vy * 0.32 + (Math.random() - 0.5) * 90, l: 1 });
+    }
+    for (let k = m.sparks.length - 1; k >= 0; k--) { const q = m.sparks[k]; q.l -= dt * 1.9; if (q.l <= 0) { m.sparks.splice(k, 1); continue; } q.x += q.vx * dt; q.y += q.vy * dt; q.vx *= 1 - dt * 1.6; q.vy = q.vy * (1 - dt * 1.6) + 26 * dt; ctx.fillStyle = 'rgba(255,' + (150 + 90 * q.l | 0) + ',' + (80 + 120 * q.l | 0) + ',' + (0.85 * q.l).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(q.x, q.y, 0.5 + 1.1 * q.l, 0, 6.2832); ctx.fill(); }
   }
   if (sky.warp) drawWarp(ctx, dt);
   if (sky.meteors.length || sky.warp) requestAnimationFrame(skyLoop);

@@ -1,0 +1,27 @@
+/* CHRONOSFERA — tło strony i animacja wejścia (js/niebo.js) */
+#niebo{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;background:#02030a;}
+.niebo #stars{display:none;} .niebo body{background:#02030a;} .niebo body::before,.niebo body::after{display:none;}
+.niebo #fxSky{z-index:0;}
+
+/* ekran startowy: czerń, spod której wyłania się niebo */
+#fxSplash{position:fixed;inset:0;z-index:10000;background:#02030a;pointer-events:none;transition:opacity .55s ease;} #fxSplash.out{opacity:0;}
+.niebo-brak #fxSplash{animation:nieboOut .8s ease .3s forwards;} @keyframes nieboOut{to{opacity:0;visibility:hidden;}}
+
+/* nagłówek: miejsce na horyzont pod tytułem */
+.niebo header{padding:clamp(72px,14vh,150px) 24px clamp(92px,19vh,190px);}
+.niebo header .header-label,.niebo header p{animation:none;} .niebo header p{color:rgba(240,236,228,.78);text-shadow:0 1px 10px rgba(0,0,0,.7);} .niebo header .header-label{color:var(--gold2);opacity:.95;}
+.niebo header h1{animation:fxShimmer 9s ease-in-out 5s infinite;filter:drop-shadow(0 0 26px rgba(255,190,110,calc(.30*var(--lit,1))));}
+.niebo .now-bar{background:linear-gradient(90deg,rgba(4,6,14,0),rgba(4,6,14,.5),rgba(4,6,14,0));border-color:rgba(255,255,255,.08);}
+.niebo .now-bar{text-shadow:0 1px 6px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.8);} .niebo-opis{display:block;margin-top:5px;font-family:var(--sans);font-size:12.5px;letter-spacing:0;text-transform:none;color:rgba(232,228,220,.68);} html:not(.niebo) .niebo-opis{display:none;} .now-bar .niebo-opis{color:rgba(232,228,220,.68);}
+
+/* w trakcie animacji: Słońce zapala litery od dołu */
+.wstep header h1{animation:none;-webkit-mask-image:radial-gradient(ellipse 75% 340% at 50% 260%,#000 calc(var(--lit)*100% - 18%),rgba(0,0,0,.0) calc(var(--lit)*100% + 4%));mask-image:radial-gradient(ellipse 75% 340% at 50% 260%,#000 calc(var(--lit)*100% - 18%),rgba(0,0,0,.0) calc(var(--lit)*100% + 4%));}
+.wstep-ui header .header-label,.wstep-ui header p,.wstep-ui .now-bar,.wstep-ui .tab-nav,.wstep-ui main,.wstep-ui footer,.wstep-ui .ambient-fab{opacity:0!important;}
+.wstep-ui main,.wstep-ui .tab-nav{pointer-events:none;}
+.wstep-koniec header .header-label,.wstep-koniec header p,.wstep-koniec .now-bar,.wstep-koniec .tab-nav,.wstep-koniec main,.wstep-koniec footer,.wstep-koniec .ambient-fab{animation:nieboUI 1.1s cubic-bezier(.16,1,.3,1) backwards;}
+.wstep-koniec .tab-nav{animation-delay:.10s;} .wstep-koniec main{animation-delay:.22s;} @keyframes nieboUI{from{opacity:0;}}
+.wstep-okna .disc-overlay,.wstep-okna .loc-banner{visibility:hidden;}
+.niebo-pomin{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:10001;height:42px;padding:0 22px;border:0;border-radius:999px;font-family:var(--sans);font-size:14px;font-weight:500;color:#fff;background:rgba(255,255,255,.10);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.14),0 8px 26px rgba(0,0,0,.4);cursor:pointer;animation:nieboUI .6s ease 1s backwards;} .niebo-pomin[hidden]{display:none;} .niebo-pomin:hover{background:rgba(255,255,255,.18);}
+
+@media(max-width:680px){.niebo header{padding:clamp(64px,11vh,110px) 20px clamp(84px,15vh,140px);} .niebo-opis{font-size:12px;line-height:1.4;}}
+@media(max-height:560px){.niebo header{padding:46px 24px 74px;}}
