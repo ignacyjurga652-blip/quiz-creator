@@ -61,20 +61,70 @@ function attach(el, o) {
   el.style.backdropFilter = o.before + ' url(#' + id + ') ' + o.after;
 }
 
-function start() {
+let on = false;
+// Podłącz szkło do wszystkich nowych elementów .lg (można wołać wiele razy, np. po dobudowaniu widoku)
+function scan() {
   // połysk idzie za kursorem / palcem
-  document.querySelectorAll('.lg').forEach(b => b.addEventListener('pointermove', e => {
-    const r = b.getBoundingClientRect(); b.style.setProperty('--gx', (e.clientX - r.left).toFixed(0) + 'px'); b.style.setProperty('--gy', (e.clientY - r.top).toFixed(0) + 'px');
-  }, { passive: true }));
-  if (!chromium || calm || !('ResizeObserver' in window) || !CSS.supports('backdrop-filter', 'blur(1px)')) return;
-  document.body.appendChild(defs);
-  document.documentElement.classList.add('lg-refract');
-  document.querySelectorAll('.lg > .lg-fx').forEach(el => {
-    const b = el.parentNode, radius = b.classList.contains('tab-bar') ? 0 : parseFloat(getComputedStyle(b).borderTopLeftRadius) || 0;
-    if (b.classList.contains('disc-box')) attach(el, { radius, bezel: 32, power: 46, before: 'blur(9px)', after: 'saturate(1.9) brightness(.74)' });
+  document.querySelectorAll('.lg:not([data-lg])').forEach(b => {
+    b.dataset.lg = '';
+    b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect(); b.style.setProperty('--gx', (e.clientX - r.left).toFixed(0) + 'px'); b.style.setProperty('--gy', (e.clientY - r.top).toFixed(0) + 'px');
+    }, { passive: true });
+  });
+  if (!on) return;
+  document.querySelectorAll('.lg > .lg-fx:not([data-lg])').forEach(el => {
+    el.dataset.lg = '';
+    const b = el.parentNode, is = c => b.classList.contains(c), radius = is('tab-bar') || is('gl-cap') ? 0 : parseFloat(getComputedStyle(b).borderTopLeftRadius) || 0;
+    if (is('disc-box')) attach(el, { radius, bezel: 32, power: 46, before: 'blur(9px)', after: 'saturate(1.9) brightness(.74)' });
     else if (b.id === 'locBanner') attach(el, { radius, bezel: 26, power: 34, before: 'blur(9px)', after: 'saturate(1.7) brightness(.62)' });
+    else if (is('gl-dock') || is('gl-panel')) attach(el, { radius, bezel: 24, power: 38, before: 'blur(5px)', after: 'saturate(1.7) brightness(.7)' });
     else attach(el, { radius, bezel: 20, power: 26, before: 'blur(4px)', after: 'saturate(1.8) brightness(.72)' });
   });
+  document.querySelectorAll('.gls-lens:not([data-lg])').forEach(el => { el.dataset.lg = ''; attach(el, { bezel: 13, power: 12, before: '', after: 'brightness(1.15) saturate(1.25)' }); });
+}
+
+// ── Suwak ze szkła ───────────────────────────────────────────
+// W spoczynku gałka jest biała, a pod palcem zamienia się w soczewkę (jak w iPhonie).
+// Klawiatura i czytniki ekranu używają zwykłego <input type="range"> ukrytego w środku.
+function slider(el, o) {
+  el.classList.add('gls');
+  el.innerHTML = '<div class="gls-track"><div class="gls-fill"></div></div><div class="gls-marks"></div><div class="gls-thumb"><span class="gls-lens"></span></div>';
+  const inp = document.createElement('input'), marks = el.querySelector('.gls-marks'); let val = o.value || 0, down = null, last = 0, calmT = 0;
+  Object.assign(inp, { type: 'range', min: o.min, max: o.max, step: o.step || 1, value: val }); inp.setAttribute('aria-label', o.label || ''); el.appendChild(inp);
+  const show = () => { el.style.setProperty('--p', ((val - o.min) / (o.max - o.min)).toFixed(5)); };
+  const aria = () => { if (o.text) inp.setAttribute('aria-valuetext', o.text(val)); };
+  const at = x => { const r = el.getBoundingClientRect(), t = el.querySelector('.gls-thumb').offsetWidth, k = Math.min(1, Math.max(0, (x - r.left - t / 2) / (r.width - t))), s = o.step || 1; return Math.round((o.min + k * (o.max - o.min)) / s) * s; };
+  const put = (v, x) => {
+    // rozciąganie kropli w kierunku ruchu
+    const now = performance.now(), sp = down && down.x !== undefined ? Math.min(0.3, Math.abs(x - down.x) / Math.max(8, now - last) * 0.16) : 0; if (down) down.x = x; last = now;
+    el.style.setProperty('--sq', sp.toFixed(3)); clearTimeout(calmT); calmT = setTimeout(() => el.style.setProperty('--sq', 0), 70);
+    if (v === val) return; val = v; inp.value = v; show(); if (o.onInput) o.onInput(v); aria();
+  };
+  const grab = e => { down.on = true; el.classList.add('act'); try { el.setPointerCapture(e.pointerId); } catch (_) {} if (o.onStart) o.onStart(); put(at(e.clientX), e.clientX); };
+  el.addEventListener('pointerdown', e => { if (e.button) return; down = { id: e.pointerId, sx: e.clientX, sy: e.clientY }; if (e.pointerType === 'mouse') { e.preventDefault(); grab(e); } });
+  el.addEventListener('pointermove', e => {
+    if (!down || e.pointerId !== down.id) return;
+    if (!down.on) { if (Math.abs(e.clientX - down.sx) > 4 && Math.abs(e.clientX - down.sx) > Math.abs(e.clientY - down.sy)) grab(e); return; }      // palec w pionie = przewijanie strony
+    put(at(e.clientX), e.clientX);
+  });
+  const end = e => { if (!down || e.pointerId !== down.id) return; if (!down.on && e.type === 'pointerup') grab(e); const was = down.on; down = null; el.classList.remove('act'); if (was && o.onEnd) o.onEnd(val); };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  inp.addEventListener('input', () => { if (o.onStart) o.onStart(); val = +inp.value; show(); if (o.onInput) o.onInput(val); if (o.onEnd) o.onEnd(val); aria(); });
+  show(); aria(); scan();
+  return { set(v) { if (down && down.on) return; v = Math.min(o.max, Math.max(o.min, v)); if (v === val) return; val = v; inp.value = v; show(); }, get: () => val, marks(h) { marks.innerHTML = h; }, busy: () => !!(down && down.on) };
+}
+window.ChronosGlass = { scan, slider };
+
+function start() {
+  if (chromium && !calm && 'ResizeObserver' in window && CSS.supports('backdrop-filter', 'blur(1px)')) {
+    on = true; document.body.appendChild(defs); document.documentElement.classList.add('lg-refract');
+  }
+  scan();
+  const seen = new Set(), io = 'IntersectionObserver' in window && new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); document.documentElement.classList.toggle('dock-on', seen.size > 0);
+  }, { threshold: 0.25 });
+  if (io) document.querySelectorAll('.gl-dock').forEach(d => io.observe(d));
+  if (!on) return;
   const ink = document.querySelector('.fx-ink');
   if (ink) attach(ink, { bezel: 13, power: 9, before: '', after: 'brightness(1.12) saturate(1.2)' });
 }

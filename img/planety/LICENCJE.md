@@ -15,4 +15,17 @@ który przygotował je z poniższych źródeł. Zmiany: przeskalowanie; Uran, Ne
 | jowisz, pierscienie | NASA / JPL / Space Science Institute (Cassini) | domena publiczna |
 | ksiezyc | NASA SVS / LRO | domena publiczna |
 
+## Folder `duze` (symulacja lotu)
+
+Pliki 2048×1024. Zmiany: konwersja do WebP, lekka korekta nasycenia i jasności.
+
+| Plik | Źródło | Licencja |
+|---|---|---|
+| merkury, wenus, ziemia, chmury, mars, jowisz, saturn, pierscienie | [Solar System Scope](https://www.solarsystemscope.com/textures/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| miasta | NASA (światła nocne), z przykładów [three.js](https://github.com/mrdoob/three.js/tree/r160/examples/textures/planets) | domena publiczna (NASA) |
+| io, europa, ganimedes, kallisto, tytan, tryton | NASA / JPL / USGS, z pakietu wakusei-planets | domena publiczna |
+| droga-mleczna | [Kevinmloch (bsrender), Gaia EDR3, ESA/Gaia/DPAC](https://commons.wikimedia.org/wiki/File:Milky_Way_360_equirectangular_rendering_with_foreground_stars_removed.png); zmniejszona | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+Folder `mini`: pomniejszone wersje powyższych plików (te same licencje).
+
 `js/three.min.js`: [three.js](https://threejs.org) r170, licencja MIT (tylko użyte części).

@@ -1055,17 +1055,10 @@ footer{text-align:center;padding:40px 24px 60px;font-family:var(--mono);font-siz
 .ss-map-box::before { content:''; position:absolute;top:0;left:0;right:0;height:2px; background:linear-gradient(90deg,#c9a84c,#4c7bc9,#8a6cc9); }
 .ss-map-top { padding:20px 24px 0; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
 .ss-map-title { font-family:var(--serif); font-size:1.3rem; font-weight:300; }
-.ss-map-date { font-family:var(--mono); font-size:10px; color:var(--gold); letter-spacing:.12em; }
-.ss-map-controls { display:flex; align-items:center; gap:8px; margin-left:auto; flex-wrap:wrap; }
-.ss-ctrl-btn { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); color:var(--text-dim); padding:6px 14px; border-radius:8px; font-family:var(--mono); font-size:10px; letter-spacing:.1em; cursor:pointer; transition:all .2s; }
-.ss-ctrl-btn:hover { border-color:var(--gold); color:var(--gold); }
-.ss-ctrl-btn.active { background:var(--gold-dim); border-color:var(--gold); color:var(--gold); }
-.ss-speed-sel { background:#111520; border:1px solid rgba(255,255,255,.1); border-radius:6px; color:var(--text); font-family:var(--mono); font-size:10px; padding:5px 8px; outline:none; cursor:pointer; }
 .ss-tip { position:absolute; background:rgba(6,8,24,.95); border:1px solid rgba(201,168,76,.3); border-radius:8px; padding:8px 14px; font-family:var(--mono); font-size:11px; color:var(--text); pointer-events:none; display:none; z-index:10; white-space:nowrap; box-shadow:0 4px 16px rgba(0,0,0,.5); }
 .ss-legend { display:flex; flex-wrap:wrap; gap:10px; padding:12px 24px 20px; }
 .ss-leg { background:none; border:1px solid rgba(255,255,255,.08); border-radius:999px; padding:5px 11px; cursor:pointer; transition:all .2s; display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:10px; color:var(--text-dim); letter-spacing:.08em; }
 .ss-leg:hover,.ss-leg.on { color:var(--text); border-color:rgba(201,168,76,.55); background:var(--gold-dim); }
-.ss-leg-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
 
 .ss-planets-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; margin-bottom:32px; }
 .ss-planet-card {
@@ -1075,7 +1068,8 @@ footer{text-align:center;padding:40px 24px 60px;font-family:var(--mono);font-siz
 .ss-planet-card:hover { border-color:rgba(255,255,255,.15); transform:translateY(-2px); }
 .ss-planet-card::before { content:''; position:absolute;top:0;left:0;right:0;height:2px; background:var(--pc,var(--gold)); opacity:.6; }
 .ss-planet-header { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
-.ss-planet-emoji { font-size:22px; }
+.ss-planet-header .ball { width:46px; height:46px; font-size:16px; } .ss-planet-header .ball.sat { margin:0 18px 0 16px; }
+.ss-planet-card:hover .ball { animation-play-state:running; }
 .ss-planet-name { font-family:var(--serif); font-size:1.2rem; font-weight:400; }
 .ss-planet-type { font-family:var(--mono); font-size:10px; color:var(--text-dim); letter-spacing:.12em; margin-top:1px; }
 .ss-planet-stats { display:flex; flex-direction:column; gap:5px; }
@@ -1108,7 +1102,6 @@ footer{text-align:center;padding:40px 24px 60px;font-family:var(--mono);font-siz
 @media(max-width:680px) {
   .ss-hero { grid-template-columns:1fr 1fr; }
   .ss-map-top { flex-direction:column; align-items:flex-start; }
-  .ss-map-controls { margin-left:0; }
 }
 
 
@@ -1431,8 +1424,6 @@ html.is-mobile .quake-place { font-size: 11px; }
 html.is-mobile .aqi-layout { grid-template-columns: 1fr; }
 html.is-mobile .aqi-gauge-col { border-right: none; border-bottom: 1px solid var(--card-border); }
 
-html.is-mobile .ss-map-controls { flex-wrap: wrap; gap: 6px; }
-html.is-mobile .ss-ctrl-btn { padding: 5px 10px; font-size: 10px; }
 
 html.is-mobile .disc-title { font-size: 1.2rem; }
 
@@ -1699,100 +1690,6 @@ html.is-tablet .ss-planets-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 
-/* ═══════════════════════════════════════════════
-   3D SOLAR SYSTEM SIMULATION
-═══════════════════════════════════════════════ */
-.sim-wrap {
-  position: relative; background: #000; border-radius: 20px;
-  overflow: hidden; margin-bottom: 32px;
-  border: 1px solid rgba(76,123,201,0.2);
-}
-.sim-wrap::before {
-  content:''; position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,#c9774c,#c9a84c,#4c7bc9,#8a6cc9);
-  background-size:300% 100%; animation:apod-border 8s linear infinite; z-index:10;
-}
-#simCanvas { display:block; width:100%; height:520px; cursor:grab; }
-#simCanvas:active { cursor:grabbing; }
-
-.sim-ui {
-  position:absolute; bottom:0; left:0; right:0;
-  background:linear-gradient(transparent, rgba(0,0,0,0.85));
-  padding:20px 24px 20px; z-index:5;
-  display:flex; align-items:center; gap:16px; flex-wrap:wrap;
-}
-.sim-planet-btns {
-  display:flex; gap:8px; flex-wrap:wrap; align-items:center;
-}
-.sim-planet-btn {
-  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15);
-  border-radius:99px; padding:5px 14px;
-  font-family:var(--mono); font-size:10px; letter-spacing:.1em;
-  color:var(--text-dim); cursor:pointer; transition:all .2s;
-  white-space:nowrap;
-}
-.sim-planet-btn:hover { border-color:rgba(255,255,255,0.35); color:var(--text); }
-.sim-planet-btn.active { color:#fff; border-color:var(--pb-color, #c9a84c);
-  background:rgba(var(--pb-rgb,201,168,76),0.15); }
-
-.sim-controls {
-  display:flex; align-items:center; gap:10px; margin-left:auto; flex-wrap:wrap;
-}
-.sim-speed-input {
-  background:#0a0d1e; border:1px solid rgba(255,255,255,0.15);
-  border-radius:8px; color:var(--text); font-family:var(--mono);
-  font-size:12px; padding:7px 12px; width:120px; outline:none;
-}
-.sim-speed-input:focus { border-color:rgba(76,123,201,0.5); }
-.sim-unit-sel {
-  background:#0a0d1e; border:1px solid rgba(255,255,255,0.15);
-  border-radius:8px; color:var(--text); font-family:var(--mono);
-  font-size:10px; padding:7px 10px; outline:none; cursor:pointer;
-}
-.sim-btn {
-  border-radius:10px; padding:8px 20px;
-  font-family:var(--mono); font-size:10px; letter-spacing:.12em;
-  cursor:pointer; transition:all .2s; text-transform:uppercase; border:1px solid;
-}
-.sim-btn-start {
-  background:rgba(76,201,122,0.15); border-color:rgba(76,201,122,0.4); color:#4cc97a;
-}
-.sim-btn-start:hover { background:rgba(76,201,122,0.25); }
-.sim-btn-reset {
-  background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.15); color:var(--text-dim);
-}
-.sim-btn-reset:hover { border-color:rgba(255,255,255,0.3); color:var(--text); }
-
-.sim-hud {
-  position:absolute; top:16px; left:20px; z-index:5;
-  font-family:var(--mono); font-size:11px; line-height:2;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.8);
-}
-.sim-hud-row { color:rgba(255,255,255,0.5); }
-.sim-hud-row span { color:#fff; font-weight:700; }
-.sim-hud-arrived {
-  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
-  text-align:center; z-index:6; pointer-events:none;
-  font-family:var(--serif); font-size:2.2rem; color:#fff;
-  text-shadow:0 0 40px rgba(201,168,76,0.8);
-  animation: fadeInUp .6s ease;
-}
-@keyframes fadeInUp { from{opacity:0;transform:translate(-50%,-40%)} to{opacity:1;transform:translate(-50%,-50%)} }
-
-.sim-info { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
-.sim-info-card {
-  background:var(--card); border:1px solid var(--card-border);
-  border-radius:14px; padding:18px 20px;
-}
-.sim-info-card h4 { font-family:var(--serif); font-size:1.1rem; font-weight:400; margin-bottom:10px; }
-.sim-info-card p { font-size:12px; color:var(--text-dim); line-height:1.7; }
-.sim-info-card strong { color:var(--text); }
-
-@media(max-width:680px){
-  #simCanvas { height:340px; }
-  .sim-ui { flex-direction:column; align-items:flex-start; gap:10px; }
-  .sim-controls { margin-left:0; }
-}
 
 
 
@@ -2367,6 +2264,161 @@ img{image-rendering:auto;}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.lg-fx{background-color:rgba(16,21,42,.93)!important;}}
 @media(prefers-reduced-transparency:reduce){.ambient-main-btn,#fxTop,.ambient-panel{background:#141a34!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;} .lg-fx{background-color:rgba(16,21,42,.96)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}}
 @media(prefers-reduced-motion:reduce){.toast,.toast.show{transition:none;} .tab-icon{transition:none;}}
+</style>
+<style id="chronos-dock-css">
+/* ═══════════════════════════════════════════════════════════
+   LIQUID GLASS — panele, paski i suwaki na widokach 3D
+   .gl-cap = grupa przycisków, .gl-panel = okienko, .gl-dock = pasek na dole,
+   .gls = suwak (js/liquid-glass.js → ChronosGlass.slider)
+═══════════════════════════════════════════════════════════ */
+.gl-in{position:relative;z-index:1;}
+.gl-panel,.gl-dock{position:absolute;z-index:4;font-family:var(--sans);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);}
+.gl-dock{left:50%;bottom:16px;width:min(1000px,calc(100% - 32px));transform:translateX(-50%);border-radius:30px;}
+.gl-dock>.gl-in{padding:12px 16px;}
+.gl-panel{border-radius:24px;} .gl-panel>.gl-in{padding:14px 18px;}
+.gl-dock>.lg-fx,.gl-panel>.lg-fx{background-color:rgba(12,17,38,.34);}
+.c3-msg{z-index:6;}
+
+/* grupa przycisków: jedna tafla, aktywny przycisk to kropla szkła */
+.fx-g-ctrl.gl-cap{gap:2px;padding:4px;border-radius:999px;flex-wrap:nowrap;max-width:none;z-index:4;}
+.fx-g-ctrl.gl-cap>button{position:relative;z-index:1;height:34px;min-width:34px;padding:0 13px;border:0;border-radius:999px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+  font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:0;white-space:nowrap;color:rgba(255,255,255,.82);text-shadow:0 1px 3px rgba(0,0,0,.6);transition:color .25s,background .25s,box-shadow .25s;}
+.fx-g-ctrl.gl-cap>button:hover{color:#fff;background:rgba(255,255,255,.08);}
+.fx-g-ctrl.gl-cap>button.on{color:#ffe19a;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.09));box-shadow:inset 0 1px 1px rgba(255,255,255,.3),inset 0 -5px 10px -7px rgba(255,235,190,.45),0 2px 8px -2px rgba(0,0,0,.35);}
+.fx-g-ctrl.gl-cap>button[aria-label]{padding:0;font-size:15px;}
+.gl-cap>button:focus-visible,.gl-btn:focus-visible,.gl-seg button:focus-visible,.sim-planets button:focus-visible{outline:2px solid rgba(255,225,154,.9);outline-offset:1px;}
+.fx-globe-box .fx-g-hint{bottom:72px;}
+
+/* przyciski i pola w pasku */
+.gl-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border:0;border-radius:999px;flex:none;cursor:pointer;white-space:nowrap;
+  font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:0;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);background:rgba(255,255,255,.10);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.30),inset 0 0 0 1px rgba(255,255,255,.09);transition:background .2s,transform .25s cubic-bezier(.34,1.56,.64,1);-webkit-tap-highlight-color:transparent;}
+.gl-btn:hover{background:rgba(255,255,255,.18);} .gl-btn:active{transform:scale(.95);}
+.gl-btn.go{background:rgba(52,178,102,.74);font-weight:600;min-width:112px;} .gl-btn.go:hover{background:rgba(66,198,118,.86);}
+.gl-btn.go.run{background:rgba(255,255,255,.13);color:#ffe19a;} .gl-btn.go.run:hover{background:rgba(255,255,255,.2);}
+.gl-field{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 6px 0 14px;border-radius:999px;min-width:0;background:rgba(6,10,24,.34);box-shadow:inset 0 1px 3px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.10);}
+.gl-field[hidden]{display:none;}
+.gl-field>span{font-size:12px;color:rgba(255,255,255,.66);}
+.gl-field select,.gl-field input{min-width:0;height:100%;border:0;outline:0;background:none;color:#fff;font-family:var(--sans);font-size:14px;font-weight:500;cursor:pointer;text-overflow:ellipsis;}
+.gl-field select option{background:#111830;color:#fff;} .gl-field:focus-within{box-shadow:inset 0 0 0 2px rgba(255,225,154,.75);}
+.gl-field input{width:92px;cursor:text;}
+.gl-seg{display:flex;padding:3px;height:40px;border-radius:999px;background:rgba(6,10,24,.34);box-shadow:inset 0 1px 3px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08);}
+.gl-seg button{border:0;border-radius:999px;padding:0 13px;background:none;color:rgba(255,255,255,.78);font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s;}
+.gl-seg button.on{color:#ffe19a;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.11));box-shadow:inset 0 1px 1px rgba(255,255,255,.32),0 2px 6px -1px rgba(0,0,0,.4);}
+
+/* suwak */
+.gls{--p:0;--tw:46px;--sq:0;position:relative;height:40px;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;}
+.gls-track{position:absolute;left:0;right:0;top:50%;height:7px;margin-top:-3.5px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.17);box-shadow:inset 0 1px 2px rgba(0,0,0,.4);}
+.gls-fill{height:100%;width:calc(var(--p)*(100% - var(--tw)) + var(--tw)/2);border-radius:inherit;background:linear-gradient(90deg,#c9a84c,#ffe19a);}
+.gls-marks>*{position:absolute;top:50%;left:calc(var(--tw)/2 + var(--f)*(100% - var(--tw)));transform:translate(-50%,-50%);pointer-events:none;}
+.gls-marks em{width:3px;height:15px;border-radius:3px;background:rgba(255,255,255,.75);}
+.gls-thumb{position:absolute;top:50%;left:calc(var(--p)*(100% - var(--tw)));width:var(--tw);height:28px;margin-top:-14px;border-radius:999px;background:#fff;
+  box-shadow:0 3px 10px rgba(0,0,0,.42),0 0 0 .5px rgba(0,0,0,.18);transition:transform .34s cubic-bezier(.34,1.5,.5,1),background .22s,box-shadow .22s;}
+.gls-lens{position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .18s;box-shadow:inset 0 1px 2px rgba(255,255,255,.75),inset 0 -2px 6px rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.35);
+  -webkit-backdrop-filter:brightness(1.15);backdrop-filter:brightness(1.15);}
+.gls.act .gls-thumb{background:rgba(255,255,255,.08);box-shadow:0 8px 22px rgba(0,0,0,.42);transform:scale(calc(1.34 + var(--sq)),calc(1.42 - var(--sq)*.7));}
+.gls.act .gls-lens{opacity:1;}
+.gls input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none;}
+.gls:has(input:focus-visible) .gls-thumb{outline:2px solid #ffe19a;outline-offset:3px;}
+.gls-scale{position:relative;height:14px;margin-top:-4px;font-size:11px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.62);}
+.gls-scale span{position:absolute;left:calc(23px + var(--f)*(100% - 46px));transform:translateX(-50%);}
+
+/* kule planet: prawdziwe zdjęcia w miniaturze */
+.ball{position:relative;display:inline-block;width:32px;height:32px;border-radius:50%;flex:none;background:var(--t) 0 50%/200% 100% repeat-x;animation:ballSpin 16s linear infinite paused;}
+.ball::before{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset -.35em -.3em .55em rgba(0,0,0,.72),inset .12em .12em .25em rgba(255,255,255,.28);}
+.ball.sat::after{content:'';position:absolute;inset:-2% -46%;border-radius:50%;border:.2em solid rgba(224,200,150,.9);transform:rotate(-16deg) scaleY(.3);clip-path:polygon(-10% -10%,24% -10%,24% 50%,76% 50%,76% -10%,110% -10%,110% 110%,-10% 110%);}
+@keyframes ballSpin{to{background-position:200% 50%;}}
+button:hover>.ball,button.active>.ball,.ball.on{animation-play-state:running;}
+
+/* ── Symulacja lotu ─────────────────────────────────────── */
+.sim-wrap{position:relative;border-radius:22px;overflow:hidden;margin-bottom:32px;border:1px solid rgba(76,123,201,.22);background:#010309;}
+.c3-sim{height:min(760px,calc(100vh - 110px));min-height:640px;font-size:14px;}
+.c3-sim:fullscreen{height:100vh;border-radius:0;}
+.sim-fade{position:absolute;inset:0;z-index:3;background:#010309;opacity:0;pointer-events:none;transition:opacity .25s;} .sim-fade.on{opacity:1;}
+.c3-l small{display:block;font-size:10.5px;letter-spacing:.02em;color:rgba(255,255,255,.85);}
+.c3-sim .c3-l.pl{font-family:var(--sans);font-size:12.5px;font-weight:500;letter-spacing:.01em;} .c3-sim .c3-l.aim{font-size:14px;font-weight:600;}
+.c3-sim .c3-l.dim{font-family:var(--sans);font-size:11px;letter-spacing:0;color:rgba(255,255,255,.62);}
+.c3-sim .c3-l.now{font-family:var(--sans);letter-spacing:.06em;}
+.sim-hud{left:16px;top:16px;min-width:236px;}
+.sim-status{font-size:15px;font-weight:600;margin-bottom:6px;color:#ffe19a;}
+.sim-hud dl{margin:0;} .sim-hud dl>div{display:flex;justify-content:space-between;gap:18px;line-height:1.75;font-size:13px;}
+.sim-hud dt{color:rgba(255,255,255,.68);} .sim-hud dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;}
+#simCams{top:16px;bottom:auto;}
+.sim-log{position:absolute;right:20px;top:74px;z-index:2;font-family:var(--sans);text-align:right;opacity:0;transition:opacity .4s;pointer-events:none;text-shadow:0 1px 4px #000;} .sim-log.has{opacity:1;}
+.sim-log-h{font-size:11.5px;color:rgba(255,255,255,.6);margin-bottom:6px;}
+.sim-log ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;}
+.sim-log li{display:flex;flex-direction:row-reverse;align-items:center;gap:11px;font-size:13.5px;font-weight:600;color:#fff;} .sim-log li:first-child{animation:simIn .5s cubic-bezier(.2,.9,.3,1);}
+.sim-log li b{display:block;font-size:12px;font-weight:500;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums;} .sim-log li.end{color:#ffe19a;}
+.sim-log .ball{width:22px;height:22px;font-size:10px;margin:0 5px;}
+@keyframes simIn{from{opacity:0;transform:translateX(34px);}}
+.sim-card{left:50%;top:76px;width:min(420px,calc(100% - 32px));visibility:hidden;transform:translate(-50%,-26px) scale(.86);transition:transform .34s cubic-bezier(.5,0,.8,.4),visibility 0s .34s;z-index:5;}
+.sim-card.show{visibility:visible;transform:translate(-50%,0);transition:transform .55s cubic-bezier(.22,1.4,.4,1),visibility 0s;}
+.sim-card>.lg-fx{background-color:rgba(12,17,38,.5);}
+@media(min-width:981px){#simCard{left:16px;top:226px;width:300px;transform:translateX(-24px) scale(.86);transform-origin:0 0;} #simCard.show{transform:none;}}
+.sim-card strong{display:block;font-size:17px;font-weight:600;padding-right:34px;} .sim-card p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.88);}
+.sim-card-x{position:absolute;right:10px;top:10px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:13px;cursor:pointer;} .sim-card-x:hover{background:rgba(255,255,255,.22);}
+.sim-planets{display:flex;justify-content:space-between;gap:4px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;} .sim-planets::-webkit-scrollbar{display:none;}
+.sim-planets button{position:relative;overflow:hidden;flex:1 0 84px;display:flex;flex-direction:column;align-items:center;gap:7px;padding:9px 6px 7px;border:0;border-radius:20px;background:none;cursor:pointer;
+  font-family:var(--sans);font-size:12.5px;font-weight:500;color:rgba(255,255,255,.82);text-shadow:0 1px 3px rgba(0,0,0,.6);transition:background .25s,color .25s,box-shadow .25s;}
+.sim-planets button:hover{background:rgba(255,255,255,.07);color:#fff;} .sim-planets .ball{transition:transform .4s cubic-bezier(.34,1.56,.64,1);}
+.sim-planets button.active{color:#ffe19a;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.07));box-shadow:inset 0 1px 1px rgba(255,255,255,.28),inset 0 -6px 12px -8px rgba(255,235,190,.45),0 3px 10px -3px rgba(0,0,0,.4);}
+.sim-planets button.active .ball{transform:scale(1.13);}
+.sim-route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin:4px 4px 6px;font-size:13px;color:rgba(255,255,255,.82);}
+.gls-marks .ball{display:block;width:17px;height:17px;font-size:8px;}
+.sim-row{display:flex;align-items:center;gap:8px;} .sim-row .gl-field{flex:0 0 auto;} .sim-row .gl-field.wide{flex:1 1 0;min-width:0;} .sim-row .gl-field.wide select{width:100%;} .sim-row .gl-seg{margin-left:auto;}
+.sim-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;}
+.sim-info-card{background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:18px 20px;}
+.sim-info-card p{font-size:13px;color:var(--text-dim);line-height:1.65;margin:0 0 10px;} .sim-info-card strong{color:var(--text);}
+.sim-h{display:flex;align-items:center;gap:14px;font-family:var(--serif);font-size:1.25rem;font-weight:400;margin-bottom:12px;} .sim-h .ball{width:44px;height:44px;} .sim-h .ball.sat{margin:0 16px;}
+.sim-cmp{list-style:none;margin:0 0 10px;padding:0;} .sim-cmp li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:13px;color:var(--text-dim);border-bottom:1px solid rgba(255,255,255,.06);}
+.sim-cmp b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums;text-align:right;} .sim-cmp li.on,.sim-cmp li.on b{color:#ffe19a;}
+
+/* legenda mapy */
+.ss-leg .ball{width:18px;height:18px;font-size:8px;} .ss-leg .ball.sat{margin:0 6px;}
+.ss-leg{font-family:var(--sans);font-size:13px;letter-spacing:0;padding:6px 13px 6px 8px;}
+
+/* ── Mapa: oś czasu ─────────────────────────────────────── */
+.ss-map-hint{font-size:13px;color:var(--text-dim);}
+.c3-solar{height:680px;}
+.c3-solar .fx-g-ctrl{top:16px;bottom:auto;} .c3-solar .c3-info{top:18px;bottom:auto;} .c3-solar .fx-g-hint{bottom:166px;}
+.ss-dock-row{display:flex;align-items:center;gap:14px;} .ss-dock-btns{display:flex;align-items:center;gap:8px;margin-left:auto;}
+.ss-dock-date b{display:block;font-size:16px;font-weight:600;line-height:1.25;} .ss-dock-date b::first-letter{text-transform:uppercase;} .ss-dock-date small{font-size:12.5px;color:rgba(255,255,255,.72);}
+.ss-cal input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;} .ss-cal:focus-within{box-shadow:inset 0 0 0 2px rgba(255,225,154,.75);}
+#ssTimeline{margin-top:4px;}
+.ss-birth form{display:flex;gap:8px;margin-top:12px;} .ss-birth form[hidden]{display:none;}
+.ss-birth input{flex:1;min-width:0;height:40px;padding:0 14px;border:0;border-radius:999px;background:rgba(6,10,24,.42);color:#fff;color-scheme:dark;font-family:var(--sans);font-size:15px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);}
+
+@media(max-width:980px){
+  .sim-row,.ss-dock-row{flex-wrap:wrap;} .sim-row .gl-field.wide{flex:1 1 210px;}
+  .sim-planets{justify-content:flex-start;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent);padding:0 10px;}
+}
+@media(max-width:680px){
+  .gl-dock{bottom:8px;width:calc(100% - 16px);border-radius:26px;} .gl-dock>.gl-in{padding:9px 10px;}
+  .fx-g-ctrl.gl-cap{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 12px);gap:0;}
+  .fx-g-ctrl.gl-cap>button{height:36px;padding:0 10px;font-size:12px;} .fx-g-ctrl.gl-cap>button[aria-label]{min-width:36px;}
+  .c3-sim{height:min(720px,calc(100svh - 84px));min-height:600px;}
+  .sim-hud{left:8px;right:8px;top:8px;border-radius:20px;} .sim-hud>.gl-in{padding:9px 14px;}
+  .sim-hud dl{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;} .sim-hud dl>div{display:block;line-height:1.3;margin-top:3px;font-size:13px;} .sim-hud dt{font-size:11px;} .sim-hud dd{text-align:left;} .sim-hud .more{display:none;}
+  .sim-status{font-size:14px;margin-bottom:0;}
+  #simCams{top:122px;} #simCams>button{padding:0 11px;font-size:15px;} #simCams>button>span{display:none;}
+  .sim-log{top:176px;right:10px;} .sim-log-h{display:none;} .sim-log li{font-size:12.5px;}
+  .sim-card{top:122px;}
+  .sim-planets button{flex:0 0 66px;padding:7px 3px 5px;font-size:11.5px;} .sim-planets .ball{width:28px;height:28px;}
+  .sim-route{gap:8px;margin:0 2px;font-size:12px;}
+  .sim-row{gap:6px;} .sim-row .gl-btn.go{flex:1;} #simResetBtn>span{display:none;} .sim-row .gl-field{flex:0 0 134px;} .sim-row .gl-field.wide{flex:1 1 150px;} .sim-row .gl-field.wide>span{display:none;} .sim-row .own{flex:1 1 100%;} .own input{flex:1;} .sim-row .gl-field.own select{width:auto;flex:none;} .sim-row .gl-field select{width:100%;}
+  .sim-row .gl-seg{margin:0;flex:0 0 auto;order:-1;} .sim-row .gl-btn{order:-2;} .gl-seg button{padding:0 10px;}
+  .c3-solar{height:min(660px,calc(100svh - 84px));min-height:560px;}
+  .c3-solar .c3-info{top:64px;bottom:auto !important;}
+  .ss-dock-row{gap:8px;} .ss-dock-date{flex:1;min-width:0;} .ss-dock-date b{font-size:14px;} .ss-dock-btns{width:100%;margin:0;gap:6px;flex-wrap:wrap;} .ss-dock-btns>*{flex:1 1 auto;padding:0 10px;font-size:13px;} .ss-dock-row .gl-btn.go{min-width:104px;}
+  .ss-dock-btns{flex-wrap:nowrap;} .ss-dock-btns>.gl-btn:not(#ssBirthBtn){flex:0 0 44px;padding:0;} .ss-dock-btns>.gl-btn:not(#ssBirthBtn) span,.ss-dock-btns .gl-field>span{display:none;}
+  .ss-dock-btns .gl-field{flex:1 1 120px;padding-left:10px;} .ss-dock-btns select{width:100%;font-size:13px;}
+  .fx-globe-box .fx-g-hud.bl{bottom:60px;}
+  .ss-map-hint{display:none;}
+  .gl-field input,.ss-birth input{font-size:16px;}   /* mniejszy tekst w polu = iPhone sam przybliża stronę */
+}
+/* pasek sterowania na ekranie: pływające przyciski ustępują mu miejsca */
+@media(max-width:1300px){.dock-on .ambient-main-btn,.dock-on #fxTop,.dock-on .ambient-panel{opacity:0!important;pointer-events:none!important;transition:opacity .25s;}}
+@media(prefers-reduced-motion:reduce){.ball{animation:none;} .gls-thumb,.sim-card,.sim-card.show{transition:none;}}
 </style>
 <style id="chronos-roll-css">
 /* ── Przewijane cyfry: nowa wjeżdża z góry, stara zjeżdża w dół ───────────
@@ -3104,7 +3156,7 @@ html.rl-on .digit-val.tick{transform:none;}
         <div class="c3-labels" id="c3SunLabels"></div>
         <div class="fx-g-hud tl"><span class="fx-live"></span><span id="c3SunMode">SŁOŃCE NA ŻYWO</span> <em id="c3SunClock"></em></div>
         <div class="fx-g-hud tr" id="c3SunHud"></div>
-        <div class="fx-g-ctrl">
+        <div class="lg fx-g-ctrl gl-cap"><span class="lg-fx"></span>
           <button type="button" id="c3SunDay">▶ Cały dzień</button>
           <button type="button" id="c3SunHome">🎯 Widok</button>
           <button type="button" id="c3SunOut" aria-label="Oddal">－</button>
@@ -3933,33 +3985,45 @@ html.rl-on .digit-val.tick{transform:none;}
     </div>
     <div class="ss-map-box">
       <div class="ss-map-top">
-        <div>
-          <div class="ss-map-title">🌌 Pozycje planet</div>
-          <div class="ss-map-date" id="ssMapDate">—</div>
-        </div>
-        <div class="ss-map-controls">
-          <button class="ss-ctrl-btn active" id="ss_play_btn" onclick="ssSolarTogglePlay()">⏸ Na żywo</button>
-          <button class="ss-ctrl-btn" onclick="ssSolarReset()">⟳ Teraz</button>
-          <select class="ss-speed-sel" id="ss_speed">
-            <option value="0">Na żywo</option>
-            <option value="1">×1 dzień/s</option>
-            <option value="7">×1 tydz/s</option>
-            <option value="30">×1 mies/s</option>
-            <option value="365">×1 rok/s</option>
-          </select>
-        </div>
+        <div class="ss-map-title">🌌 Pozycje planet</div>
+        <div class="ss-map-hint">Przesuń suwak, a planety przelecą na swoje miejsca z wybranego dnia</div>
       </div>
       <div class="c3-view c3-solar" id="c3Solar">
         <canvas id="ssCanvas" data-nohd aria-label="Trójwymiarowa mapa Układu Słonecznego z aktualnymi pozycjami planet"></canvas>
         <div class="c3-labels" id="c3SolarLabels"></div>
         <div class="fx-g-hud bl c3-info" id="c3SolarInfo"></div>
-        <div class="fx-g-ctrl">
+        <div class="lg fx-g-ctrl gl-cap"><span class="lg-fx"></span>
           <button type="button" id="c3SolarHome" class="on">🌌 Cały układ</button>
           <button type="button" id="c3SolarNames" class="on">🏷️ Nazwy</button>
           <button type="button" id="c3SolarOut" aria-label="Oddal">－</button>
           <button type="button" id="c3SolarIn" aria-label="Przybliż">＋</button>
         </div>
         <div class="fx-g-hint" id="c3SolarHint">PRZECIĄGNIJ = OBRÓT · SCROLL = ZOOM · KLIKNIJ PLANETĘ</div>
+        <div class="lg gl-panel sim-card ss-birth" id="ssBirth"><span class="lg-fx"></span><div class="gl-in">
+          <button type="button" class="sim-card-x" onclick="ssPanel(false)" aria-label="Zamknij">✕</button>
+          <strong id="ssBirthH"></strong><p id="ssBirthT"></p>
+          <form id="ssBirthForm" onsubmit="ssBirthGo(event)"><input type="date" id="ssBirthInput" min="1950-01-01" required aria-label="Data urodzenia"><button class="gl-btn go">Pokaż planety</button></form>
+        </div></div>
+        <div class="lg gl-dock" id="ssDock"><span class="lg-fx"></span><div class="gl-in">
+          <div class="ss-dock-row">
+            <button type="button" class="gl-btn go run" id="ss_play_btn" onclick="ssSolarTogglePlay()">⏸ Na żywo</button>
+            <div class="ss-dock-date no-roll"><b id="ssMapDate">—</b><small id="ssMapSub">na żywo</small></div>
+            <div class="ss-dock-btns">
+              <label class="gl-btn ss-cal">📅<span> Data</span><input type="date" id="ssDateInput" min="1950-01-01" max="2050-12-31" aria-label="Wybierz datę"></label>
+              <button type="button" class="gl-btn" id="ssBirthBtn" onclick="ssBirthday()">🎂 Urodziny</button>
+              <button type="button" class="gl-btn" onclick="ssSolarReset()">⟳<span> Teraz</span></button>
+              <label class="gl-field"><span>Tempo</span><select id="ss_speed">
+                <option value="0">Na żywo</option>
+                <option value="1">dzień na sekundę</option>
+                <option value="7">tydzień na sekundę</option>
+                <option value="30">miesiąc na sekundę</option>
+                <option value="365">rok na sekundę</option>
+              </select></label>
+            </div>
+          </div>
+          <div id="ssTimeline"></div>
+          <div class="gls-scale" aria-hidden="true" id="ssYears"></div>
+        </div></div>
         <div class="ss-tip" id="ssTip"></div>
         <div class="c3-msg" id="c3SolarMsg">Ładowanie widoku 3D…</div>
       </div>
@@ -4174,34 +4238,57 @@ html.rl-on .digit-val.tick{transform:none;}
 
     <div class="section-head">
       <h2 class="section-title">Symulacja 3D — Lot przez Układ Słoneczny</h2>
-      <p class="section-sub">// Wybierz planetę docelową, ustaw prędkość i ruszaj w drogę</p>
+      <p class="section-sub">// Wybierz planetę i napęd, a potem leć · kilometry i czas lotu prawdziwe, planety powiększone i ustawione w jednym rzędzie</p>
     </div>
 
     <div class="sim-wrap">
-      <canvas id="simCanvas"></canvas>
+      <div class="c3-view c3-sim" id="c3Sim">
+        <canvas id="simCanvas" data-nohd aria-label="Trójwymiarowy lot statkiem kosmicznym między planetami"></canvas>
+        <div class="c3-labels" id="simLabels"></div>
+        <div class="sim-fade" id="simFade"></div>
 
-      <!-- HUD -->
-      <div class="sim-hud" id="simHud">
-        <div class="sim-hud-row">Odległość od Słońca: <span id="simDistSun">—</span></div>
-        <div class="sim-hud-row">Odległość od celu: <span id="simDistTarget">—</span></div>
-        <div class="sim-hud-row">Prędkość: <span id="simSpeedHud">—</span></div>
-        <div class="sim-hud-row">Czas lotu: <span id="simTime">—</span></div>
-      </div>
+        <div class="lg gl-panel sim-hud"><span class="lg-fx"></span><div class="gl-in">
+          <div class="sim-status" id="simStatus" role="status">Przygotowanie…</div>
+          <dl>
+            <div><dt>Do celu</dt><dd id="simDistTarget">—</dd></div>
+            <div><dt>Czas lotu</dt><dd id="simTime">—</dd></div>
+            <div><dt>Prędkość</dt><dd id="simSpeedHud">—</dd></div>
+            <div><dt>Zegar</dt><dd id="simWarp">—</dd></div>
+            <div class="more"><dt>Od Słońca</dt><dd id="simDistSun">—</dd></div>
+            <div class="more"><dt>Sygnał na Ziemię</dt><dd id="simSignal">—</dd></div>
+          </dl>
+        </div></div>
 
-      <!-- Controls overlay -->
-      <div class="sim-ui">
-        <div class="sim-planet-btns" id="simPlanetBtns"></div>
-        <div class="sim-controls">
-          <input type="number" class="sim-speed-input" id="simSpeedInput" value="50000" min="1" placeholder="Prędkość">
-          <select class="sim-unit-sel" id="simUnitSel">
-            <option value="kmh">km/h</option>
-            <option value="kms">km/s</option>
-            <option value="mach">Mach</option>
-            <option value="pct_c">% c</option>
-          </select>
-          <button class="sim-btn sim-btn-start" id="simStartBtn" onclick="simToggle()">▶ Start</button>
-          <button class="sim-btn sim-btn-reset" onclick="simReset()">⟳ Reset</button>
+        <div class="lg fx-g-ctrl gl-cap" id="simCams"><span class="lg-fx"></span>
+          <button type="button" data-cam="ship" class="on" title="Widok za statkiem">🚀<span> Statek</span></button>
+          <button type="button" data-cam="eye" title="Widok z kabiny">👁️<span> Kabina</span></button>
+          <button type="button" data-cam="planet" title="Widok na planetę">🪐<span> Planeta</span></button>
+          <button type="button" data-cam="route" title="Cała trasa z góry">🗺️<span> Trasa</span></button>
+          <button type="button" id="simOut" aria-label="Oddal">－</button>
+          <button type="button" id="simIn" aria-label="Przybliż">＋</button>
+          <button type="button" id="simFull" aria-label="Pełny ekran" title="Pełny ekran">⛶</button>
         </div>
+
+        <div class="sim-log" id="simLogBox"><div class="sim-log-h">Dziennik lotu</div><ul id="simLog"></ul></div>
+
+        <div class="lg gl-panel sim-card" id="simCard" role="status"><span class="lg-fx"></span><div class="gl-in">
+          <button type="button" class="sim-card-x" id="simCardX" aria-label="Zamknij">✕</button>
+          <strong id="simCardH"></strong><p id="simCardT"></p>
+        </div></div>
+
+        <div class="lg gl-dock" id="simDock"><span class="lg-fx"></span><div class="gl-in">
+          <div class="sim-planets" id="simPlanetBtns" role="group" aria-label="Cel lotu"></div>
+          <div class="sim-route"><span id="simBarA">Ziemia</span><div id="simBar"></div><span id="simBarB">Saturn</span></div>
+          <div class="sim-row">
+            <button type="button" class="gl-btn go" id="simStartBtn">▶ Start</button>
+            <button type="button" class="gl-btn" id="simResetBtn" title="Wróć na początek trasy">⟳<span> Od nowa</span></button>
+            <label class="gl-field"><span>Skąd</span><select id="simFrom"></select></label>
+            <label class="gl-field wide"><span>Napęd</span><select id="simDrive"></select></label>
+            <span class="gl-field own" id="simOwn" hidden><input type="number" id="simSpeedInput" value="50000" min="1" inputmode="decimal" aria-label="Własna prędkość"><select id="simUnitSel" aria-label="Jednostka prędkości"><option value="kmh">km/h</option><option value="kms">km/s</option><option value="mach">Mach</option><option value="pct_c">% światła</option></select></span>
+            <div class="gl-seg" id="simTempo" role="group" aria-label="Tempo pokazu"><button type="button" data-k="real" title="Czas rzeczywisty: sekunda na ekranie to sekunda lotu">1:1</button><button type="button" data-k="1" class="on">Film</button><button type="button" data-k="2.5" title="Szybszy film">Film ×2</button></div>
+          </div>
+        </div></div>
+        <div class="c3-msg" id="c3SimMsg">Ładowanie widoku 3D…</div>
       </div>
     </div>
 
@@ -4354,6 +4441,7 @@ html.rl-on .digit-val.tick{transform:none;}
       <div class="about-api-badge"><span class="dot"></span> Orbity planet: NASA JPL</div>
       <div class="about-api-badge"><span class="dot"></span> Widoki 3D: three.js</div>
       <div class="about-api-badge"><span class="dot"></span> Tekstury: NASA · Solar System Scope · NestaEric · Shady Tex (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>)</div>
+      <div class="about-api-badge"><span class="dot"></span> Droga Mleczna: Kevinmloch, ESA/Gaia/DPAC (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY-SA 4.0</a>)</div>
     </div>
 
     <!-- WIADOMOŚĆ OD CLAUDE -->
@@ -5016,14 +5104,6 @@ function removeCustom(lid,domId){
   if(el){el.style.opacity='0';el.style.transform='scale(0.9)';el.style.transition='all .3s';setTimeout(()=>renderCustom(),300);}
 }
 
-function lightenHex(hex,a){
-  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
-  return `rgb(${Math.min(255,r+a)},${Math.min(255,g+a)},${Math.min(255,b+a)})`;
-}
-function darkenHex(hex,a){
-  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
-  return `rgb(${Math.max(0,r-a)},${Math.max(0,g-a)},${Math.max(0,b-a)})`;
-}
 
 // ═══════════════════════════════════════════════════════════
 //  MOON PHASE
@@ -6521,7 +6601,6 @@ function switchTab(tab) {
   if (tab === 'iss')     initISSTab();
   if (tab === 'about')   initAboutTab();
   if (tab === 'history') initHistoryTab();
-  if (tab === 'sim')     initSimTab();
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -7866,34 +7945,61 @@ const SS_PLANETS = [
   { name:'Wenus',   emoji:'🌕', color:'#e8c860', period:224.70,  a:0.723, type:'Planeta skalista',  moons:0,    size_km:12104,   mass_rel:0.815 },
   { name:'Ziemia',  emoji:'🌍', color:'#4890f0', period:365.25,  a:1.000, type:'Planeta skalista',  moons:1,    size_km:12742,   mass_rel:1.000 },
   { name:'Mars',    emoji:'🔴', color:'#e05030', period:686.97,  a:1.524, type:'Planeta skalista',  moons:2,    size_km:6779,    mass_rel:0.107 },
-  { name:'Jowisz',  emoji:'🟠', color:'#c89060', period:4332.59, a:5.203, type:'Gazowy olbrzym',    moons:95,   size_km:139820,  mass_rel:317.8 },
-  { name:'Saturn',  emoji:'🪐', color:'#d4b870', period:10759.2, a:9.537, type:'Gazowy olbrzym',    moons:146,  size_km:116460,  mass_rel:95.2  },
-  { name:'Uran',    emoji:'🔵', color:'#70d0d8', period:30688.5, a:19.19, type:'Lodowy olbrzym',    moons:27,   size_km:50724,   mass_rel:14.5  },
+  { name:'Jowisz',  emoji:'🟠', color:'#c89060', period:4332.59, a:5.203, type:'Gazowy olbrzym',    moons:115,  size_km:139820,  mass_rel:317.8 },
+  { name:'Saturn',  emoji:'🪐', color:'#d4b870', period:10759.2, a:9.537, type:'Gazowy olbrzym',    moons:292,  size_km:116460,  mass_rel:95.2  },
+  { name:'Uran',    emoji:'🔵', color:'#70d0d8', period:30688.5, a:19.19, type:'Lodowy olbrzym',    moons:29,   size_km:50724,   mass_rel:14.5  },
   { name:'Neptun',  emoji:'💙', color:'#4060d8', period:60182,   a:30.07, type:'Lodowy olbrzym',    moons:16,   size_km:49244,   mass_rel:17.1  },
 ];
 
-function ssSolarTogglePlay() {
-  const btn = document.getElementById('ss_play_btn');
-  const speed = parseInt(document.getElementById('ss_speed').value);
+// Oś czasu mapy: 1950–2050 (dokładność wzorów JPL użytych w widoku 3D)
+const SS_T0 = new Date(1950, 0, 1, 12).getTime(), SS_DAYS = Math.round((new Date(2050, 11, 31, 12) - SS_T0) / 86400000);
+const ssDayAt = v => new Date(1950, 0, 1 + v, 12), ssDayOf = d => Math.round((d.getTime() - SS_T0) / 86400000);
+let ssBar = null, ssTween = 0;
+const ssSpeed = () => parseInt(document.getElementById('ss_speed').value) || 0;
+const ssWake = () => { const v = window.__chronos3D && window.__chronos3D.views.c3Solar; if (v) v.wake(0.5); };
 
-  if (speed === 0) {
-    // Live mode
-    ssPlaying = !ssPlaying;
-    btn.textContent = ssPlaying ? '⏸ Na żywo' : '▶ Wznów';
-    btn.classList.toggle('active', ssPlaying);
-    ssStartLoop();
-  } else {
-    ssPlaying = !ssPlaying;
-    btn.textContent = ssPlaying ? '⏸ Pauza' : '▶ Animuj';
-    btn.classList.toggle('active', ssPlaying);
-    ssStartLoop();
-  }
+function ssSyncBtn() {
+  const btn = document.getElementById('ss_play_btn'), live = ssSpeed() === 0;
+  btn.textContent = ssPlaying ? (live ? '⏸ Na żywo' : '⏸ Pauza') : (live ? '▶ Na żywo' : '▶ Animuj');
+  btn.classList.toggle('run', ssPlaying);
 }
-
+function ssSolarTogglePlay() {
+  cancelAnimationFrame(ssTween);
+  if (!ssPlaying && ssSpeed() && ssDayOf(ssDate) >= SS_DAYS) ssDate = new Date();
+  ssPlaying = !ssPlaying; ssSyncBtn(); ssStartLoop();
+}
 function ssSolarReset() {
-  ssDate = new Date();
-  ssSolarUpdateDate();
-  ssUpdateHeroStats();
+  document.getElementById('ss_speed').value = '0'; ssPanel(false);
+  ssGoTo(Date.now(), () => { ssPlaying = true; ssSyncBtn(); ssStartLoop(); });
+}
+// Płynny przelot planet do wybranego dnia
+function ssGoTo(ms, done) {
+  cancelAnimationFrame(ssTween); ssPlaying = false; ssSyncBtn();
+  const a = ssDate.getTime(), t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : Math.min(2200, 700 + Math.abs(ms - a) / 86400000 / 6);
+  const f = t => {
+    const k = Math.min(1, Math.max(0, (t - t0) / dur)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    ssDate = new Date(k < 1 ? a + (ms - a) * e : ms); ssSolarUpdateDate(); ssUpdateHeroStats(); ssWake();
+    if (k < 1) ssTween = requestAnimationFrame(f); else if (done) done();
+  };
+  ssTween = requestAnimationFrame(f);
+}
+function ssPanel(on, h, t, form) {
+  const p = document.getElementById('ssBirth'); p.classList.toggle('show', on); if (!on) return;
+  document.getElementById('ssBirthH').textContent = h; document.getElementById('ssBirthT').textContent = t; document.getElementById('ssBirthForm').hidden = !form;
+}
+function ssBirthday() {
+  const p = document.getElementById('ssBirth'), inp = document.getElementById('ssBirthInput');
+  if (p.classList.contains('show') && !document.getElementById('ssBirthForm').hidden) { ssPanel(false); return; }
+  inp.max = localIso(new Date()); inp.value = birthDateVal || inp.value;
+  ssPanel(true, 'Kiedy się urodziłeś?', 'Zobacz, jak stały planety tego dnia. Data nie jest nigdzie zapisywana ani wysyłana.', true);
+}
+function ssBirthGo(e) {
+  e.preventDefault(); const v = document.getElementById('ssBirthInput').value, d = new Date(v + 'T12:00:00'); if (!v || isNaN(d)) return;
+  birthDateVal = v; const calc = document.getElementById('birthDate'); if (calc && !calc.value) calc.value = v;
+  ssGoTo(d.getTime(), () => {
+    const days = (Date.now() - d) / 86400000, x = n => pld(days / SS_PLANETS.find(p => p.name === n).period, 1);
+    ssPanel(true, 'Tak stały planety, gdy się urodziłeś', 'Od tego dnia Ziemia okrążyła Słońce ' + x('Ziemia') + ' raza, Merkury ' + x('Merkury') + ', Mars ' + x('Mars') + ', Jowisz ' + x('Jowisz') + ', a Saturn ' + x('Saturn') + '.', false);
+  });
 }
 
 // Upływ czasu na mapie. Obraz rysuje js/chronos-3d.js na podstawie ssDate.
@@ -7904,13 +8010,14 @@ function ssStartLoop() {
 }
 function ssAnimLoop(ts) {
   if (!ssPlaying || !document.getElementById('pane_solar').classList.contains('active')) { ssLoopOn = false; return; }
-  const speed = parseInt(document.getElementById('ss_speed').value) || 0;
+  const speed = ssSpeed();
 
   if (speed === 0) {
     ssDate = new Date();                       // na żywo: zegar rzeczywisty
   } else if (ssLastTs) {
     const el = Math.min(0.25, (ts - ssLastTs) / 1000);
     ssDate = new Date(ssDate.getTime() + el * speed * 86400000);
+    if (ssDayOf(ssDate) >= SS_DAYS) { ssDate = ssDayAt(SS_DAYS); ssPlaying = false; ssSyncBtn(); showToast('To koniec osi czasu: 31 grudnia 2050'); }
   }
   ssLastTs = ts;
 
@@ -7920,9 +8027,12 @@ function ssAnimLoop(ts) {
 }
 
 function ssSolarUpdateDate() {
-  const el = document.getElementById('ssMapDate');
-  const t = ssDate.toLocaleDateString('pl-PL', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
-  if (el && el.textContent !== t) el.textContent = t;
+  const sv = (id, t) => { const el = document.getElementById(id); if (el && el.textContent !== t) el.textContent = t; };
+  sv('ssMapDate', ssDate.toLocaleDateString('pl-PL', { weekday:'long', day:'numeric', month:'long', year:'numeric' }));
+  const diff = Math.round((ssDate - Date.now()) / 86400000), n = Math.abs(diff), y = Math.floor(n / 365.25), m = Math.floor(n / 30.44);
+  const w = y ? odm(y, 'rok', 'lata', 'lat') : m ? odm(m, 'miesiąc', 'miesiące', 'miesięcy') : odm(n, 'dzień', 'dni', 'dni');
+  sv('ssMapSub', ssPlaying && ssSpeed() === 0 ? 'na żywo' : !n ? 'dzisiaj' : diff > 0 ? 'za ' + w : w + ' temu');
+  if (ssBar) ssBar.set(ssDayOf(ssDate));
 }
 
 function ssUpdateHeroStats() {
@@ -7960,6 +8070,7 @@ function ssUpdateHeroStats() {
   sv('ssv2_lt',   sig(v2Km));
 }
 
+const ssBall = (p, cls = '') => `<span class="ball ${p.name === 'Saturn' ? 'sat ' : ''}${cls}" style="--t:url(img/planety/mini/${p.name.toLowerCase()}.webp)"></span>`;
 function ssBuildPlanets() {
   const grid = document.getElementById('ssPlanetsGrid');
   if (!grid) return;
@@ -7967,18 +8078,18 @@ function ssBuildPlanets() {
   grid.innerHTML = SS_PLANETS.map(p => `
     <div class="ss-planet-card" style="--pc:${p.color}">
       <div class="ss-planet-header">
-        <span class="ss-planet-emoji">${p.emoji}</span>
+        ${ssBall(p)}
         <div>
           <div class="ss-planet-name">${p.name}</div>
           <div class="ss-planet-type">${p.type}</div>
         </div>
       </div>
       <div class="ss-planet-stats">
-        <div class="ss-planet-stat"><span class="ss-planet-stat-lbl">Odległość od Słońca</span><span class="ss-planet-stat-val">${p.a} AU</span></div>
+        <div class="ss-planet-stat"><span class="ss-planet-stat-lbl">Odległość od Słońca</span><span class="ss-planet-stat-val">${p.a.toLocaleString('pl-PL', { maximumFractionDigits: 3 })} AU</span></div>
         <div class="ss-planet-stat"><span class="ss-planet-stat-lbl">Rok (dni ziemskie)</span><span class="ss-planet-stat-val">${p.period.toLocaleString('pl-PL')}</span></div>
         <div class="ss-planet-stat"><span class="ss-planet-stat-lbl">Średnica</span><span class="ss-planet-stat-val">${p.size_km.toLocaleString('pl-PL')} km</span></div>
         <div class="ss-planet-stat"><span class="ss-planet-stat-lbl">Księżyce</span><span class="ss-planet-stat-val">${p.moons}</span></div>
-        <div class="ss-planet-stat"><span class="ss-planet-stat-lbl">Masa (×Ziemia)</span><span class="ss-planet-stat-val">${p.mass_rel}</span></div>
+        <div class="ss-planet-stat"><span class="ss-planet-stat-lbl">Masa (×Ziemia)</span><span class="ss-planet-stat-val">${p.mass_rel.toLocaleString('pl-PL')}</span></div>
       </div>
       <div class="ss-planet-bar-bg">
         <div class="ss-planet-bar-fill" style="width:${(p.mass_rel/maxMass*100).toFixed(1)}%"></div>
@@ -7990,7 +8101,7 @@ function ssBuildLegend() {
   const lg = document.getElementById('ssLegend');
   if (!lg) return;
   lg.innerHTML = SS_PLANETS.map(p =>
-    `<button type="button" class="ss-leg" data-planet="${p.name}" title="Pokaż z bliska: ${p.name}"><span class="ss-leg-dot" style="background:${p.color}"></span>${p.name}</button>`
+    `<button type="button" class="ss-leg" data-planet="${p.name}" title="Pokaż z bliska: ${p.name}">${ssBall(p)}${p.name}</button>`
   ).join('');
 }
 
@@ -8003,15 +8114,18 @@ function initSolarTab() {
   ssSolarUpdateDate();
   ssUpdateHeroStats();
 
-  // Speed selector
-  document.getElementById('ss_speed').addEventListener('change', () => {
-    const btn = document.getElementById('ss_play_btn');
-    const speed = parseInt(document.getElementById('ss_speed').value);
-    ssPlaying = true; ssLastTs = null;
-    btn.textContent = speed === 0 ? '⏸ Na żywo' : '⏸ Pauza';
-    btn.classList.add('active');
-    ssStartLoop();
-  });
+  document.getElementById('ss_speed').addEventListener('change', () => { cancelAnimationFrame(ssTween); ssPlaying = true; ssLastTs = null; ssSyncBtn(); ssStartLoop(); });
+  ssBar = ChronosGlass.slider(document.getElementById('ssTimeline'), { min: 0, max: SS_DAYS, value: ssDayOf(ssDate), label: 'Data na mapie planet',
+    text: v => ssDayAt(v).toLocaleDateString('pl-PL', { day:'numeric', month:'long', year:'numeric' }),
+    onStart: () => { cancelAnimationFrame(ssTween); ssPlaying = false; ssSyncBtn(); ssPanel(false); },
+    onInput: v => { ssDate = ssDayAt(v); ssSolarUpdateDate(); ssUpdateHeroStats(); ssWake(); } });
+  const frac = d => (ssDayOf(d) / SS_DAYS).toFixed(4);
+  document.getElementById('ssYears').innerHTML = [1950, 1975, 2000, 2025, 2050].map(y => '<span style="--f:' + frac(new Date(y, 0, 1, 12)) + '">' + y + '</span>').join('');
+  ssBar.marks('<em style="--f:' + frac(new Date()) + '" title="Dzisiaj"></em>');
+  const pick = document.getElementById('ssDateInput');
+  pick.addEventListener('click', () => { try { pick.showPicker(); } catch (_) {} });
+  pick.addEventListener('focus', () => { pick.value = localIso(ssDate); });
+  pick.addEventListener('change', () => { const d = new Date(pick.value + 'T12:00:00'), v = ssDayOf(d); if (v >= 0 && v <= SS_DAYS) { ssPanel(false); ssGoTo(d.getTime()); } });
 
   // Start live loop
   ssStartLoop();
@@ -9053,523 +9167,6 @@ function initAboutTab() {
 
 
 // ═══════════════════════════════════════════════════════════
-//  3D SOLAR SYSTEM SIMULATION — Pure Canvas 2D + Perspective
-// ═══════════════════════════════════════════════════════════
-let simInited=false, simRunning=false;
-let simCamPos=0, simTargetDist=0, simElapsed=0, simLastTs=null;
-let simTarget=null, simRAF=null;
-let simFlightLog=[];      // [{name, time, color}]
-let simPassedPlanets=new Set();
-let simCamPosPrev=0;
-
-// Camera rotation state
-let simRotX=-0.25, simRotY=0.2;
-let simDrag=false, simDragLast={x:0,y:0};
-const simZoom=1.0;
-let simCamDist=0;       // current camera Z (smoothly animated)
-let simCamDistTarget=0; // target camera Z (set by scroll)
-const SIM_FOV=650;  // base field of view
-
-const SIM_PLANETS=[
-  // Rozmiary: proporcjonalne do rzeczywistych (skala ~1 unit = 1000 km promienia)
-  // Mercury=2440km, Venus=6051km, Earth=6371km, Mars=3390km
-  // Jupiter=69911km, Saturn=58232km, Uranus=25362km, Neptune=24622km
-  {name:'Merkury',emoji:'🪨',color:'#a0a0b0',dist_km:57909000,   r:2.4,  r_km:2440,  rings:false},
-  {name:'Wenus',  emoji:'🌕',color:'#e8c850',dist_km:108200000,  r:3.6,  r_km:6051,  rings:false},
-  {name:'Ziemia', emoji:'🌍',color:'#4880f0',dist_km:149600000,  r:3.8,  r_km:6371,  rings:false},
-  {name:'Mars',   emoji:'🔴',color:'#d04020',dist_km:227900000,  r:2.8,  r_km:3390,  rings:false},
-  {name:'Jowisz', emoji:'🟠',color:'#c08040',dist_km:778500000,  r:9.5,  r_km:69911, rings:false},
-  {name:'Saturn', emoji:'🪐',color:'#d4b850',dist_km:1432000000, r:8.0,  r_km:58232, rings:true },
-  {name:'Uran',   emoji:'🔵',color:'#60d0d8',dist_km:2867000000, r:5.2,  r_km:25362, rings:false},
-  {name:'Neptun', emoji:'💙',color:'#4050d0',dist_km:4515000000, r:5.0,  r_km:24622, rings:false},
-];
-
-// Scale distance to scene units — LINEAR (proportional to real distances)
-// 1 AU (149,597,870 km) = 12 scene units
-// Neptune (30 AU) = ~361 units from Sun
-const AU_KM = 149597870;
-// Jednolita skala liniowa — 25 units/AU
-// Mercury: 9.7, Earth: 25, Jupiter: 130, Neptune: 752
-// Sun visual radius=3 → Mercury (9.7) wyraźnie poza Słońcem
-function s3d(km){ return km<=0 ? 0 : km/AU_KM*25; }
-
-// 3D → 2D perspective projection
-function project(x,y,z, cx,cy, fov=SIM_FOV) {
-  // Offset by camera position so ship stays centered
-  const camD = s3d(simCamPos);
-  x -= camD;  // translate all objects relative to ship position
-
-  // Rotate by simRotY (around Y) then simRotX (around X)
-  const cosY=Math.cos(simRotY), sinY=Math.sin(simRotY);
-  const x1=x*cosY+z*sinY, z1=-x*sinY+z*cosY;
-  const cosX=Math.cos(simRotX), sinX=Math.sin(simRotX);
-  const y2=y*cosX-z1*sinX, z2=y*sinX+z1*cosX;
-  const depth=z2+fov+simCamDist;
-  if(depth<=20) return null;
-  const scale=fov/depth; // pure perspective — camera moves, scale preserved
-  return {sx:cx+x1*scale, sy:cy+y2*scale, scale, depth};
-}
-
-// Generate starfield once
-const SIM_STARS=(function(){
-  const s=[];
-  for(let i=0;i<800;i++) s.push({
-    x:(Math.random()-0.5)*2000, y:(Math.random()-0.5)*2000, z:(Math.random()-0.5)*2000,
-    r:Math.random()*1.5+0.3, o:Math.random()*0.7+0.3
-  });
-  return s;
-})();
-
-function simDraw(canvas){
-  const W=canvas.width||1200, H=canvas.height||520;
-  const ctx=canvas.getContext('2d');
-  if(!ctx){return;}
-  const cx=W/2, cy=H/2;
-
-  // Background — clear and fill
-  ctx.clearRect(0,0,W,H);
-  const bg=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*0.8);
-  bg.addColorStop(0,'#040818'); bg.addColorStop(1,'#010208');
-  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
-
-  // Stars
-  SIM_STARS.forEach(s=>{
-    const p=project(s.x,s.y,s.z,cx,cy);
-    if(!p||p.sx<0||p.sx>W||p.sy<0||p.sy>H) return;
-    ctx.globalAlpha=s.o*Math.min(1,p.scale*2);
-    ctx.fillStyle='#fff';
-    ctx.beginPath(); ctx.arc(p.sx,p.sy,s.r*Math.min(1,p.scale),0,Math.PI*2); ctx.fill();
-  });
-  ctx.globalAlpha=1;
-
-  // Collect objects to depth-sort
-  const objs=[];
-
-  // Orbit rings — draw visible arcs, skip points behind camera
-  SIM_PLANETS.forEach(p=>{
-    const d = s3d(p.dist_km);
-    ctx.beginPath();
-    ctx.strokeStyle='rgba(70,100,165,0.45)'; ctx.lineWidth=1;
-    let penDown=false;
-    for(let i=0;i<=120;i++){
-      const a=i/120*Math.PI*2;
-      const pr=project(Math.cos(a)*d, 0, Math.sin(a)*d, cx, cy);
-      if(!pr){ penDown=false; continue; }
-      if(!penDown){ ctx.moveTo(pr.sx,pr.sy); penDown=true; }
-      else { ctx.lineTo(pr.sx,pr.sy); }
-    }
-    ctx.stroke();
-  });
-
-  // Sun
-  const sunP=project(0,0,0,cx,cy);
-  if(sunP){
-    const sr=3*sunP.scale*simZoom; // Sun visual radius
-    const sg=ctx.createRadialGradient(sunP.sx,sunP.sy,0,sunP.sx,sunP.sy,sr*2);
-    sg.addColorStop(0,'rgba(255,240,100,0.4)'); sg.addColorStop(1,'rgba(255,120,0,0)');
-    ctx.fillStyle=sg; ctx.beginPath(); ctx.arc(sunP.sx,sunP.sy,sr*2,0,Math.PI*2); ctx.fill();
-    const sg2=ctx.createRadialGradient(sunP.sx-sr*.2,sunP.sy-sr*.2,0,sunP.sx,sunP.sy,sr);
-    sg2.addColorStop(0,'#fff8d0'); sg2.addColorStop(0.4,'#ffcc40'); sg2.addColorStop(1,'#ff6600');
-    ctx.fillStyle=sg2; ctx.beginPath(); ctx.arc(sunP.sx,sunP.sy,sr,0,Math.PI*2); ctx.fill();
-    objs.push({depth:sunP.depth, draw:()=>{}});
-  }
-
-  // Planets
-  SIM_PLANETS.forEach(p=>{
-    // Use calibrated distance with minimum clearance from Sun
-    const d=s3d(p.dist_km);
-    const px=d, pz=0; // planets on X axis
-    const pp=project(px,0,pz,cx,cy);
-    if(!pp) return;
-
-    const pr=Math.max(1.5, Math.min(60, p.r*pp.scale*simZoom)); // max 60px
-
-    objs.push({depth:pp.depth, draw:()=>{
-      // Glow — proportional to planet size
-      const glowR = pr * (p.r_km > 30000 ? 1.8 : 1.4); // gas giants bigger glow
-      const gl=ctx.createRadialGradient(pp.sx,pp.sy,0,pp.sx,pp.sy,glowR);
-      gl.addColorStop(0,p.color+'50'); gl.addColorStop(1,p.color+'00');
-      ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(pp.sx,pp.sy,glowR,0,Math.PI*2); ctx.fill();
-
-      // Planet body
-      const pg=ctx.createRadialGradient(pp.sx-pr*.3,pp.sy-pr*.3,0,pp.sx,pp.sy,pr);
-      pg.addColorStop(0,lightenHex(p.color,40)); pg.addColorStop(0.6,p.color); pg.addColorStop(1,darkenHex(p.color,40));
-      ctx.fillStyle=pg; ctx.beginPath(); ctx.arc(pp.sx,pp.sy,pr,0,Math.PI*2); ctx.fill();
-
-      // Saturn rings
-      if(p.rings){
-        ctx.save(); ctx.translate(pp.sx,pp.sy);
-        ctx.scale(1,0.35);
-        ctx.strokeStyle='rgba(212,184,112,0.65)'; ctx.lineWidth=pr*0.5;
-        ctx.beginPath(); ctx.arc(0,0,pr*2,0,Math.PI*2); ctx.stroke();
-        ctx.strokeStyle='rgba(212,184,112,0.3)'; ctx.lineWidth=pr*0.3;
-        ctx.beginPath(); ctx.arc(0,0,pr*2.7,0,Math.PI*2); ctx.stroke();
-        ctx.restore();
-      }
-
-      // Label — scales with camera distance (perspective)
-      const fontSize = Math.min(14, Math.round(9 * pp.scale)); // max 14px, tighter scale
-      if(fontSize >= 7){ // only show when readable
-        const labelAlpha = Math.min(1, Math.max(0, (fontSize-6)/6));
-        ctx.save();
-        ctx.globalAlpha = labelAlpha;
-        ctx.font = `${Math.max(5, fontSize)}px Space Mono`;
-        ctx.fillStyle = p.color;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'top';
-        // Emoji + name
-        const label = p.name;
-        ctx.fillText(label, pp.sx, pp.sy + pr + 4);
-        ctx.restore();
-      }
-
-      // Distance if in flight — also scales
-      if(simRunning&&simTarget&&simTarget.name===p.name){
-        const distLeft=Math.max(0,simTargetDist-simCamPos);
-        const df = Math.min(13, Math.round(11*pp.scale));
-        if(df>=5){
-          ctx.save();
-          ctx.globalAlpha=Math.min(1,(df-4)/8);
-          ctx.font=`${Math.max(5,df)}px Space Mono`;
-          ctx.fillStyle='rgba(255,255,255,0.7)';
-          ctx.textAlign='center';
-          ctx.fillText('▶ '+simFormatDist(distLeft), pp.sx, pp.sy+pr+fontSize+8);
-          ctx.restore();
-        }
-      }
-    }});
-  });
-
-  // Ship is always at center of screen (camera follows it)
-  if(simCamPos>0||simRunning){
-    // Draw crosshair at center
-    ctx.strokeStyle='rgba(76,201,122,0.5)'; ctx.lineWidth=1;
-    ctx.beginPath(); ctx.moveTo(cx-20,cy); ctx.lineTo(cx-8,cy); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(cx+8,cy);  ctx.lineTo(cx+20,cy); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(cx,cy-20); ctx.lineTo(cx,cy-8); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(cx,cy+8);  ctx.lineTo(cx,cy+20); ctx.stroke();
-    // Ship dot at center
-    ctx.fillStyle='rgba(76,201,122,0.9)';
-    ctx.beginPath(); ctx.arc(cx,cy,5,0,Math.PI*2); ctx.fill();
-    ctx.strokeStyle='#4cc97a'; ctx.lineWidth=1.5;
-    ctx.beginPath(); ctx.arc(cx,cy,9,0,Math.PI*2); ctx.stroke();
-  }
-
-  // Draw depth-sorted objects
-  objs.sort((a,b)=>b.depth-a.depth);
-  objs.forEach(o=>o.draw());
-  ctx.globalAlpha=1;
-}
-
-
-function simDrawLog(canvas){
-  if(!simFlightLog.length) return;
-  const ctx=canvas.getContext('2d');
-  const W=canvas.width, pad=16, lineH=26;
-  const x=W-pad, y=20;
-  const now=performance.now();
-
-  ctx.save();
-
-  // Header
-  ctx.font='9px Space Mono';
-  ctx.fillStyle='rgba(255,255,255,0.3)';
-  ctx.textAlign='right';
-  ctx.fillText('DZIENNIK LOTU', x, y);
-
-  simFlightLog.forEach((entry,i)=>{
-    const age=(now-(entry.ts||now))/1000; // seconds since entry added
-    const ANIM=0.5; // animation duration seconds
-
-    // Slide-in from right + fade-in
-    const progress=Math.min(1, age/ANIM);
-    const eased=1-Math.pow(1-progress,3); // ease-out cubic
-    const slideX=(1-eased)*40;            // slides 40px from right
-    const alpha=eased;
-
-    ctx.save();
-    ctx.globalAlpha=alpha;
-    ctx.translate(slideX, 0);
-
-    const ey=y+20+i*lineH;
-
-    // Colored dot
-    ctx.fillStyle=entry.color;
-    ctx.beginPath();
-    ctx.arc(x-2, ey-5, 4.5, 0, Math.PI*2);
-    ctx.fill();
-
-    // Planet name
-    ctx.font='bold 12px Space Mono';
-    ctx.fillStyle=entry.color;
-    ctx.textAlign='right';
-    ctx.fillText(entry.name, x-13, ey);
-
-    // Time — slightly larger
-    ctx.font='11px Space Mono';
-    ctx.fillStyle='rgba(201,168,76,0.85)';
-    ctx.fillText('@ '+entry.time, x-13, ey+14);
-
-    ctx.restore();
-  });
-
-  ctx.restore();
-}
-
-function simRenderLoop(){
-  simRAF=requestAnimationFrame(simRenderLoop);
-  const canvas=document.getElementById('simCanvas');
-  if(!canvas) return;
-
-  // Smooth camera zoom — lerp toward target
-  simCamDist += (simCamDistTarget - simCamDist) * 0.10;
-
-  if(simRunning&&simTarget){
-    const now=performance.now();
-    const dt=simLastTs?Math.min((now-simLastTs)/1000,0.1):0;
-    simLastTs=now;
-    const speedKmh=simGetSpeedKmh();
-    simCamPos=Math.min(simCamPos+speedKmh/3600*dt, simTargetDist);
-    simElapsed+=dt;
-
-    // Detect planet crossings — simCamPosPrev → simCamPos
-    SIM_PLANETS.forEach(p=>{
-      if(simPassedPlanets.has(p.name)) return;
-      if(p.name===simTarget.name) return;
-      // Trigger when planet's dist falls within [prev, current] range
-      // Works even if ship jumps multiple planets in one frame (high speed)
-      const lo=Math.min(simCamPosPrev,simCamPos), hi=Math.max(simCamPosPrev,simCamPos);
-      if(lo < p.dist_km && p.dist_km <= hi){
-        simPassedPlanets.add(p.name);
-        simFlightLog.unshift({
-          name:  p.name,
-          color: p.color,
-          time:  simFormatTime(simElapsed),
-          ts:    performance.now(), // for entry animation
-        });
-        if(simFlightLog.length>8) simFlightLog.pop();
-
-      }
-    });
-    simCamPosPrev=simCamPos;
-
-    if(simCamPos>=simTargetDist*0.999){
-      simRunning=false; simLastTs=null;
-      const btn=document.getElementById('simStartBtn');
-      if(btn){btn.textContent='▶ Start';btn.style.cssText='';}
-      // Add target planet to log as final entry (with ★ marker)
-      if(!simPassedPlanets.has('__target__')){
-        simPassedPlanets.add('__target__');
-        simFlightLog.unshift({
-          name:  '★ ' + simTarget.name,
-          color: simTarget.color,
-          time:  simFormatTime(simElapsed),
-          ts:    performance.now(),
-        });
-      }
-      showToast(`🚀 Dotarłeś do ${simTarget.name}! Czas: ${simFormatTime(simElapsed)}`);
-    }
-  } else { simLastTs=null; }
-
-  try { simDraw(canvas); } catch(e) { console.error('[Sim] Draw:', e.message); }
-  try { simDrawLog(canvas); } catch(e) { console.error('[Sim] Log:', e.message); }
-  simUpdateHud();
-}
-
-function simGetSpeedKmh(){
-  const v=parseFloat(document.getElementById('simSpeedInput')?.value)||50000;
-  const u=document.getElementById('simUnitSel')?.value||'kmh';
-  if(u==='kms')  return v*3600;
-  if(u==='mach') return v*1234.8;
-  if(u==='pct_c')return v/100*1079252848;
-  return v;
-}
-function simFormatDist(km){
-  if(km>=1e9)  return (km/1e9).toFixed(2).replace('.',',')+' mld km';
-  if(km>=1e6)  return (km/1e6).toFixed(1).replace('.',',')+' mln km';
-  if(km>=1000) return (km/1000).toFixed(0)+' tys. km';
-  return km.toFixed(0).replace('.',',')+' km';
-}
-function simFormatTime(s){
-  if(s<1)    { const ms=Math.floor(s*1000); return '0s '+String(ms).padStart(3,'0')+'ms'; }
-  if(s<60)   { const ms=Math.floor((s%1)*1000); return Math.floor(s)+'s '+String(ms).padStart(3,'0')+'ms'; }
-  if(s<3600) { const ms=Math.floor((s%1)*1000); return Math.floor(s/60)+'min '+Math.floor(s%60)+'s '+String(ms).padStart(3,'0')+'ms'; }
-  const h=Math.floor(s/3600), m=Math.floor(s%3600/60), sec=Math.floor(s%60);
-  if(h<24) return h+'h '+m+'min '+sec+'s';
-  return Math.floor(h/24)+'d '+( h%24)+'h '+m+'min';
-}
-function simUpdateHud(){
-  function sv(id,v){const e=document.getElementById(id);if(e)e.textContent=v;}
-  const spd=simGetSpeedKmh();
-  sv('simDistSun',    simCamPos>0?simFormatDist(simCamPos):'Na Słońcu');
-  sv('simDistTarget', simTarget?simFormatDist(Math.max(0,simTargetDist-simCamPos)):'—');
-  sv('simSpeedHud',   spd>=1e6?(spd/1e6).toFixed(2).replace('.',',')+' mln km/h':spd>=1000?(spd/1000).toFixed(0).replace('.',',')+' tys. km/h':spd.toFixed(0).replace('.',',')+' km/h');
-  sv('simTime',       simFormatTime(simElapsed));
-}
-
-function simSelectPlanet(idx){
-  // Only reset passed-planets set, NOT the log (log clears only on Reset)
-  simPassedPlanets=new Set(); simCamPosPrev=0;
-  simTarget=SIM_PLANETS[idx];
-  simTargetDist=simTarget.dist_km;
-  document.querySelectorAll('.sim-planet-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));
-  simBuildInfoCards();
-}
-function simToggle(){
-  if(!simTarget){showToast('Wybierz planetę docelową!');return;}
-  if(!simRunning){
-    simCamPos=0; simCamPosPrev=0;
-    simTargetDist=simTarget.dist_km;
-  }
-  simRunning=!simRunning;
-  const btn=document.getElementById('simStartBtn');
-  if(btn){
-    btn.textContent=simRunning?'⏸ Pauza':'▶ Start';
-    btn.style.background=simRunning?'rgba(201,168,76,0.15)':'rgba(76,201,122,0.15)';
-    btn.style.borderColor=simRunning?'rgba(201,168,76,0.5)':'rgba(76,201,122,0.4)';
-    btn.style.color=simRunning?'#c9a84c':'#4cc97a';
-  }
-}
-function simReset(){
-  simRunning=false; simCamPos=0; simElapsed=0; simLastTs=null; simCamPosPrev=0;
-  simFlightLog=[]; simPassedPlanets=new Set();
-  simCamDistTarget=0;
-  const btn=document.getElementById('simStartBtn');
-  if(btn){btn.textContent='▶ Start';btn.style.cssText='';}
-}
-
-function simBuildInfoCards(){
-  const wrap=document.getElementById('simInfoCards');
-  if(!wrap||!simTarget) return;
-  const p=simTarget;
-  const FACTS={
-    'Merkury':'Brak atmosfery. Temperatura od -180°C do +430°C. Rok trwa tylko 88 dni ziemskich.',
-    'Wenus':'Najgorętsza planeta (465°C). Atmosfera z gęstego CO₂. Dzień trwa dłużej niż rok.',
-    'Ziemia':'Jedyna znana planeta z życiem. 71% powierzchni to oceany. 1 księżyc.',
-    'Mars':'Największy wulkan w Układzie — Olympus Mons (27 km). 2 małe księżyce.',
-    'Jowisz':'Masa = 2.5× wszystkich pozostałych planet razem. 95 księżyców. Wielka Czerwona Plama trwa 350+ lat.',
-    'Saturn':'Gęstość mniejsza niż wody — unosiłby się na oceanie. Pierścienie mają 270 000 km szerokości.',
-    'Uran':'Obraca się na boku (oś 98°). Najzimniejsza atmosfera (-224°C). 27 księżyców.',
-    'Neptun':'Wiatry do 2100 km/h. 16 księżyców. Voyager 2 odwiedził go w 1989 — jedyny statek.',
-  };
-  const LIGHT_MIN={'Merkury':3.2,'Wenus':6,'Ziemia':8.3,'Mars':12.7,'Jowisz':43,'Saturn':80,'Uran':160,'Neptun':252};
-  const days=(p.dist_km/(simGetSpeedKmh()*24)).toFixed(1);
-  wrap.innerHTML=`
-    <div class="sim-info-card"><h4>${p.emoji} ${p.name}</h4><p>${FACTS[p.name]||'Fascynująca planeta!'}</p></div>
-    <div class="sim-info-card"><h4>📏 Odległość od Słońca</h4><p>
-      <strong>${simFormatDist(p.dist_km)}</strong><br>
-      Światło słoneczne: <strong>${LIGHT_MIN[p.name]} min</strong><br>
-      Przy Twojej prędkości: <strong>~${days} dni</strong>
-    </p></div>
-    <div class="sim-info-card"><h4>🎮 Sterowanie</h4><p>
-      <strong>Przeciągnij</strong> myszą → obrót 3D<br>
-      <strong>Scroll</strong> → zoom in/out<br>
-      Wybierz planetę → ustaw prędkość → ▶ Start
-    </p></div>`;
-}
-
-function initSimTab(){
-  if(simInited) return;
-  simInited=true;
-
-  // Wait one frame so the tab's display:block takes effect
-  requestAnimationFrame(function(){
-  requestAnimationFrame(function(){
-
-  const canvas=document.getElementById('simCanvas');
-  if(!canvas){console.error('[Sim] No canvas');return;}
-
-  // Use window width as reliable fallback
-  const W=Math.max(
-    canvas.parentElement.clientWidth,
-    canvas.parentElement.offsetWidth,
-    document.querySelector('.container')?.clientWidth||0,
-    window.innerWidth*0.9,
-    600
-  )|0;
-  const H=520;
-  // Force fixed dimensions that we know will work
-  const FW = 1200, FH = 520;
-  canvas.width=FW; canvas.height=FH;
-  canvas.style.width='100%';
-  canvas.style.height=FH+'px';
-  canvas.style.display='block';
-
-  // Immediate test draw — if you see this, canvas works
-  {
-    const testCtx=canvas.getContext('2d');
-    testCtx.fillStyle='#040818'; testCtx.fillRect(0,0,FW,FH);
-    testCtx.fillStyle='rgba(255,255,255,0.3)'; testCtx.font='16px monospace';
-    testCtx.fillText('Inicjalizacja symulacji...', FW/2-100, FH/2);
-  }
-
-  // Mouse controls
-  canvas.addEventListener('mousedown', e=>{
-    simDrag=true;
-    simDragLast={x:e.clientX,y:e.clientY};
-    canvas.style.cursor='grabbing';
-  });
-  window.addEventListener('mouseup',()=>{simDrag=false;canvas.style.cursor='grab';});
-  window.addEventListener('mousemove',e=>{
-    if(!simDrag)return;
-    const dx=e.clientX-simDragLast.x, dy=e.clientY-simDragLast.y;
-    simRotY+=dx*0.005; simRotX=Math.max(-1.2,Math.min(1.2,simRotX+dy*0.005));
-    simDragLast={x:e.clientX,y:e.clientY};
-  });
-  canvas.addEventListener('wheel', e => {
-    e.preventDefault();
-    // Move camera closer/farther — perspective zoom preserves scale
-    simCamDistTarget = Math.max(-SIM_FOV+80, Math.min(8000, simCamDistTarget + e.deltaY * 2.5));
-  }, {passive:false});
-
-  // Touch support
-  let lastTouchDist=0, lastTouch={x:0,y:0};
-  canvas.addEventListener('touchstart',e=>{
-    e.preventDefault();
-    if(e.touches.length===1){simDrag=true;lastTouch={x:e.touches[0].clientX,y:e.touches[0].clientY};}
-    if(e.touches.length===2){lastTouchDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}
-  },{passive:false});
-  canvas.addEventListener('touchmove',e=>{
-    e.preventDefault();
-    if(e.touches.length===1&&simDrag){
-      const dx=e.touches[0].clientX-lastTouch.x, dy=e.touches[0].clientY-lastTouch.y;
-      simRotY+=dx*0.005; simRotX=Math.max(-1.2,Math.min(1.2,simRotX+dy*0.005));
-      lastTouch={x:e.touches[0].clientX,y:e.touches[0].clientY};
-    }
-    if(e.touches.length===2){
-      const d2=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-      simCamDistTarget=Math.max(-SIM_FOV+80,Math.min(8000,simCamDistTarget+(lastTouchDist-d2)*5));
-      lastTouchDist=d2;
-    }
-  },{passive:false});
-  canvas.addEventListener('touchend',()=>{simDrag=false;});
-
-  // Planet buttons
-  const btnWrap=document.getElementById('simPlanetBtns');
-  if(btnWrap) btnWrap.innerHTML=SIM_PLANETS.map((p,i)=>
-    `<button class="sim-planet-btn" onclick="simSelectPlanet(${i})">${p.emoji} ${p.name}</button>`
-  ).join('');
-  simSelectPlanet(2);
-
-  // Resize
-  window.addEventListener('resize',()=>{
-    const c=document.getElementById('simCanvas');
-    if(!c)return;
-    const W2=Math.max(window.innerWidth*0.9,600)|0;
-    c.width=W2; c.style.width=W2+'px';
-  });
-
-  // Start render
-  simRenderLoop();
-
-  }); // end rAF 2
-  }); // end rAF 1
-}
-
-
-
-
-// ═══════════════════════════════════════════════════════════
 //  HISTORIA TAB
 // ═══════════════════════════════════════════════════════════
 const HIST_EVENTS = [
@@ -10353,7 +9950,7 @@ function initTilt() {
 // ═════════════════════════════════════════════════════════════
 function initRipple() {
   if (REDUCED) return;
-  const SEL = '.sim-btn, .sim-planet-btn, .hist-filter, .aqi-fetch-btn, .fx-g-ctrl button';
+  const SEL = '.hist-filter, .aqi-fetch-btn, .fx-g-ctrl button, .gl-btn, .sim-planets button';
   document.addEventListener('pointerdown', e => {
     const b = e.target && e.target.closest ? e.target.closest(SEL) : null; if (!b) return;
     const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2;
@@ -10480,65 +10077,6 @@ function initKeys() {
     d.innerHTML = '⌨ ZAKŁADKI: <kbd>1</kbd> – <kbd>' + n + '</kbd> &nbsp;·&nbsp; SPRÓBUJ: ↑ ↑ ↓ ↓ ← → ← → B A';
     f.appendChild(d);
   }
-}
-
-// ═════════════════════════════════════════════════════════════
-//  9. Symulacja: świetlisty ślad lotu i płomień silnika
-// ═════════════════════════════════════════════════════════════
-function hookSim() {
-  if (typeof window.simDrawLog !== 'function' || window.simDrawLog.__fx) return;
-  const orig = window.simDrawLog, parts = [];
-  const wrapped = function (canvas) {
-    safe(() => simFx(canvas, parts), 'simFx');
-    return orig.apply(this, arguments);
-  };
-  wrapped.__fx = true;
-  window.simDrawLog = wrapped;
-}
-function simFx(canvas, parts) {
-  if (typeof simCamPos === 'undefined' || typeof project !== 'function' || typeof s3d !== 'function') return;
-  const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height, cx = W / 2, cy = H / 2;
-  const camD = s3d(simCamPos);
-  ctx.save(); ctx.lineCap = 'round';
-  if (simCamPos > 0) {
-    const N = 56; let prev = null;
-    for (let i = 0; i <= N; i++) {
-      const p = project(camD * i / N, 0, 0, cx, cy);
-      if (!p) { prev = null; continue; }
-      if (prev) {
-        const a = 0.04 + 0.6 * (i / N);
-        ctx.strokeStyle = 'rgba(76,201,122,' + (a * 0.28).toFixed(3) + ')'; ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.moveTo(prev.sx, prev.sy); ctx.lineTo(p.sx, p.sy); ctx.stroke();
-        ctx.strokeStyle = 'rgba(150,255,190,' + a.toFixed(3) + ')'; ctx.lineWidth = 1.3; ctx.stroke();
-      }
-      prev = p;
-    }
-  }
-  const running = (typeof simRunning !== 'undefined') && simRunning;
-  if (running) {
-    const back = project(camD - 8, 0, 0, cx, cy);
-    let dx = -1, dy = 0;
-    if (back) { dx = back.sx - cx; dy = back.sy - cy; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l; }
-    for (let k = 0; k < 3; k++) {
-      const s = 70 + Math.random() * 90;
-      parts.push({ x: cx + dx * 6, y: cy + dy * 6, vx: dx * s + (Math.random() - 0.5) * 34, vy: dy * s + (Math.random() - 0.5) * 34, life: 1 });
-    }
-  }
-  if (parts.length) {
-    ctx.globalCompositeOperation = 'lighter';
-    const dt = 1 / 60;
-    for (let i = parts.length - 1; i >= 0; i--) {
-      const q = parts[i];
-      q.x += q.vx * dt; q.y += q.vy * dt; q.life -= dt * 1.7;
-      if (q.life <= 0) { parts.splice(i, 1); continue; }
-      const r = 1.2 + 3.2 * (1 - q.life);
-      ctx.fillStyle = 'rgba(' + ((140 + 115 * q.life) | 0) + ',' + ((200 + 55 * q.life) | 0) + ',' + ((120 + 60 * (1 - q.life)) | 0) + ',' + (q.life * 0.45).toFixed(3) + ')';
-      ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, 6.2832); ctx.fill();
-    }
-    if (parts.length > 200) parts.splice(0, parts.length - 200);
-  }
-  ctx.restore();
 }
 
 // ═════════════════════════════════════════════════════════════
@@ -10815,7 +10353,7 @@ function buildGlobeDOM() {
       '</div>' +
       '<div class="fx-g-hud tr" id="fxGSun">—</div>' +
       '<div class="fx-g-hud bl" id="fxGData">—</div>' +
-      '<div class="fx-g-ctrl">' +
+      '<div class="lg fx-g-ctrl gl-cap"><span class="lg-fx"></span>' +
         '<button type="button" id="fxGFollow" class="on">🎯 Śledź ISS</button>' +
         '<button type="button" id="fxGClouds" class="on">☁️ Chmury</button>' +
         '<button type="button" id="fxGGrid" class="on">🧭 Siatka</button>' +
@@ -10832,6 +10370,7 @@ function buildGlobeDOM() {
   while (tmp.firstChild) frag.appendChild(tmp.firstChild);
   if (slot && slot.parentNode) slot.parentNode.replaceChild(frag, slot);
   else pane.appendChild(frag);
+  if (window.ChronosGlass) ChronosGlass.scan();
   G.built = true;
   return true;
 }
@@ -11236,7 +10775,7 @@ function buildMoonDOM() {
       '<div class="fx-g-hud tl"><span class="fx-live" style="background:#c8d2ea"></span>KSIĘŻYC NA ŻYWO <em id="fxMTex">· ładowanie tekstury…</em></div>' +
       '<div class="fx-g-hud tr" id="fxMPhase">—</div>' +
       '<div class="fx-g-hud bl" id="fxMData">—</div>' +
-      '<div class="fx-g-ctrl">' +
+      '<div class="lg fx-g-ctrl gl-cap"><span class="lg-fx"></span>' +
         '<button type="button" id="fxMEarth" class="on">🌍 Widok z Ziemi</button>' +
         '<button type="button" id="fxMLabels" class="on">🏷️ Nazwy</button>' +
         '<button type="button" id="fxMZoomOut" aria-label="Oddal">－</button>' +
@@ -11247,6 +10786,7 @@ function buildMoonDOM() {
   const frag = document.createDocumentFragment();
   while (tmp.firstChild) frag.appendChild(tmp.firstChild);
   box.parentNode.insertBefore(frag, box);
+  if (window.ChronosGlass) ChronosGlass.scan();
   MN.built = true;
   return true;
 }
@@ -11402,7 +10942,6 @@ function boot() {
   safe(initRipple, 'ripple');
   safe(initSky, 'sky');
   safe(initKeys, 'keys');
-  safe(hookSim, 'sim');
   tabHooks.push(tab => { if (tab === 'iss') { initGlobe(); setTimeout(() => { if (G.inited) { sizeGlobe(); kick(); } }, 60); } else kick(); });
   if (paneActive()) safe(initGlobe, 'globe');
   tabHooks.push(() => { const p = moonPane(); if (p && p.classList.contains('active')) { initMoon(); setTimeout(() => { if (MN.inited) { sizeMoon(); moonKick(); } }, 60); } });
@@ -11571,7 +11110,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   } catch (e) { console.warn('[CHRONOS] roll:', e); }
 })();
 </script>
-<script src="js/chronos-3d.js?v=1"></script>
-<script src="js/liquid-glass.js?v=2"></script>
+<script src="js/liquid-glass.js?v=3"></script>
+<script src="js/chronos-3d.js?v=2"></script>
+<script src="js/symulacja.js?v=1"></script>
 </body>
 </html>

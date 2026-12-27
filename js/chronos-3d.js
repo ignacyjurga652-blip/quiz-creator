@@ -115,7 +115,7 @@ function loadEngine() {
   engineP = new Promise((res, rej) => {
     if (window.THREE) return res(window.THREE);
     const s = document.createElement('script');
-    s.src = BASE + 'three.min.js?v=170';
+    s.src = BASE + 'three.min.js?v=170b';
     s.onload = () => window.THREE ? res(window.THREE) : rej(new Error('brak THREE'));
     s.onerror = () => { engineP = null; rej(new Error('nie wczytano three.min.js')); };
     document.head.appendChild(s);
@@ -142,7 +142,7 @@ class View {
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
     this.scene = new THREE.Scene();
-    this.cam = new THREE.PerspectiveCamera(o.fov, 1, 0.05, 900);
+    this.cam = new THREE.PerspectiveCamera(o.fov, 1, 0.05, o.far || 900);
     this.target = new THREE.Vector3();
     this.th = o.th; this.ph = o.ph; this.dist = this.distT = 50;
     this.vTh = 0; this.vPh = 0; this.labels = []; this.awakeUntil = 0; this.visible = false; this.raf = 0; this.last = 0;
@@ -170,7 +170,10 @@ class View {
     const small = W < 700;
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 2.5 : 2) * this.q);
     this.renderer.setSize(W, H, false);
-    this.cam.aspect = W / H; this.cam.updateProjectionMatrix();
+    this.cam.aspect = W / H;
+    const up = this.o.lift ? this.o.lift() : 0;              // pasek sterowania zasłania dół: przesuń środek obrazu w górę
+    if (up) this.cam.setViewOffset(W, H, 0, up, W, H); else this.cam.clearViewOffset();
+    this.cam.updateProjectionMatrix();
     this.tan = Math.tan(this.o.fov * RAD / 2);
     if (this.o.onResize) this.o.onResize(first);
     this.wake(0.5);
@@ -293,7 +296,7 @@ function lazy(boxId, msgId, build) {
       .catch(e => {
         console.warn('[CHRONOS 3D]', e);
         if (msg) msg.innerHTML = 'Nie udało się uruchomić widoku 3D.<br>Ta przeglądarka może nie obsługiwać WebGL albo ma go wyłączonego.<br>Pozostałe dane na stronie działają normalnie.';
-        box.querySelectorAll('.fx-g-ctrl,.fx-g-hint,.fx-g-hud').forEach(x => x.remove());
+        box.querySelectorAll('.fx-g-ctrl,.fx-g-hint,.fx-g-hud,.gl-dock,.gl-panel').forEach(x => { x.style.display = 'none'; });
       });
   };
   if ('IntersectionObserver' in window) {
@@ -320,6 +323,82 @@ const FORMS = { Merkury: 'Merkurego', Wenus: 'Wenus', Ziemia: 'Ziemi', Mars: 'Ma
 const mapR = au => 10 * Math.sqrt(au);        // ściśnięta skala: Merkury ~6, Ziemia 10, Neptun ~55
 const SUN_R = 2.9;
 
+// Gwiazdy + smuga Drogi Mlecznej
+function starField(V, rad, band) {
+    const R = rng(11), free = band ? 1100 : 2600, n = band ? 4200 : 2600, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), siz = new Float32Array(n);
+    const gp = new THREE.Vector3(-0.09, 0.49, 0.87).normalize(), a = new THREE.Vector3(1, 0, 0).cross(gp).normalize(), b = gp.clone().cross(a), v = new THREE.Vector3();
+    const tint = [[1, .92, .8], [.8, .88, 1], [1, 1, 1], [1, .84, .68]];
+    for (let i = 0; i < n; i++) {
+      if (i < free) { const z = R() * 2 - 1, t = R() * TAU, q = Math.sqrt(1 - z * z); v.set(q * Math.cos(t), z, q * Math.sin(t)); }
+      else { const t = R() * TAU; v.copy(a).multiplyScalar(Math.cos(t)).addScaledVector(b, Math.sin(t)).addScaledVector(gp, (R() + R() + R() - 1.5) * 0.3).normalize(); }
+      v.multiplyScalar(rad).toArray(pos, i * 3);
+      const l = Math.pow(R(), 2.4) * 0.78 + 0.22, c = tint[(R() * 4) | 0], m = i < free ? 1.25 : 0.85;
+      col[i * 3] = c[0] * l * m; col[i * 3 + 1] = c[1] * l * m; col[i * 3 + 2] = c[2] * l * m; siz[i] = 1.25 + l * (i < free ? 2.2 : 0.7);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aC', new THREE.BufferAttribute(col, 3)); g.setAttribute('aS', new THREE.BufferAttribute(siz, 1));
+    const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uP: { value: 1 } },
+      vertexShader: 'attribute vec3 aC;attribute float aS;varying vec3 c;uniform float uP;void main(){c=aC;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=aS*uP;}',
+      fragmentShader: 'varying vec3 c;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(c*(1.-smoothstep(.1,.5,d)),1.);}' });
+    const stars = new THREE.Points(g, m); stars.frustumCulled = false; V.scene.add(stars);
+    V.starPx = m.uniforms.uP;
+  return stars;
+}
+
+// Słońce: ruchoma powierzchnia + poświata
+function sunBody(V, SUN_R) {
+  const S = new THREE.Group(); V.scene.add(S);
+  const sunMat = new THREE.ShaderMaterial({
+    uniforms: { t: { value: 0 }, map: { value: null }, on: { value: 0 }, warm: { value: 0 } },
+    vertexShader: 'varying vec2 u;varying vec3 n;varying vec3 e;void main(){u=uv;vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);e=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',
+    fragmentShader: `uniform sampler2D map;uniform float t;uniform float on;uniform float warm;varying vec2 u;varying vec3 n;varying vec3 e;
+      void main(){float w=t*.006;vec3 a=texture2D(map,u+vec2(w,sin(u.x*12.+t*.3)*.004)).rgb;vec3 b=texture2D(map,vec2(1.-u.x+w*.7,u.y+.13)).rgb;
+      vec3 c=mix(vec3(1.,.66,.2),a*.75+b*.45,on);float f=clamp(dot(n,e),0.,1.);
+      c=c*(.75+.75*f)+vec3(1.,.62,.2)*(.28+.35*pow(1.-f,2.));c=mix(c,c*vec3(1.,.80,.42)+vec3(.20,.13,.10)*f*f,warm);gl_FragColor=vec4(c,1.);}` });
+  const sun = new THREE.Mesh(new THREE.SphereGeometry(SUN_R, 48, 32), sunMat); S.add(sun);
+  loadTex(V, 'slonce.webp', t => { t.wrapS = THREE.RepeatWrapping; t.colorSpace = ''; sunMat.uniforms.map.value = t; sunMat.uniforms.on.value = 1; });
+  const spr = (tex, size, op) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: op, toneMapped: false })); s.scale.setScalar(size); S.add(s); return s; };
+  const g1 = spr(glowTexture([[0, 'rgba(255,214,130,1)'], [0.28, 'rgba(255,170,70,.55)'], [0.5, 'rgba(255,120,30,.16)'], [1, 'rgba(255,90,10,0)']]), SUN_R * 5.2, 0.75);
+  spr(glowTexture([[0, 'rgba(255,180,90,.5)'], [0.4, 'rgba(255,130,50,.12)'], [1, 'rgba(255,90,10,0)']]), SUN_R * 14, 0.5);
+  return { root: S, mesh: sun, mat: sunMat, glow: g1 };
+}
+
+// Planeta: kula z teksturą, nachylona oś, atmosfera, pierścienie Saturna. Światło pada ze Słońca w punkcie (0,0,0).
+function planetBody(V, name, r, color, o) {
+  const b = BODY[name], P = {}, eps = 23.4393 * RAD, up = new THREE.Vector3(0, 1, 0), geo = (V.ball = V.ball || new THREE.SphereGeometry(1, 72, 48));
+  P.root = new THREE.Group(); P.tilt = new THREE.Group(); P.root.add(P.tilt); V.scene.add(P.root);
+  const ra = b.pole[0] * RAD, de = b.pole[1] * RAD, x = Math.cos(de) * Math.cos(ra), y = Math.cos(de) * Math.sin(ra), z = Math.sin(de);
+  const pole = new THREE.Vector3(x, -y * Math.sin(eps) + z * Math.cos(eps), -(y * Math.cos(eps) + z * Math.sin(eps))).normalize();
+  P.tilt.quaternion.setFromUnitVectors(up, pole);
+  const mat = (o && o.mat) || new THREE.MeshStandardMaterial({ color: color, roughness: name === 'Ziemia' ? 0.75 : 1, metalness: 0 });
+  P.mesh = new THREE.Mesh(geo, mat); P.mesh.scale.setScalar(r); P.mesh.rotation.y = (o && o.turn) || 0; P.tilt.add(P.mesh);
+  const jobs = [];
+  if (!(o && o.mat)) jobs.push(() => loadTex(V, (o && o.tex) || b.tex, t => { mat.map = t; mat.color.set('#ffffff'); mat.needsUpdate = true; }));
+  if (b.atm) {
+    const am = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { c: { value: new THREE.Color(b.atm) }, s: { value: new THREE.Vector3() } },
+      vertexShader: 'varying vec3 n;varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;n=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*p;}',
+      fragmentShader: 'uniform vec3 c;varying vec3 n;varying vec3 w;void main(){vec3 e=normalize(cameraPosition-w);float f=1.-clamp(dot(n,e),0.,1.);float l=smoothstep(-.25,.6,dot(n,normalize(-w)));gl_FragColor=vec4(c*pow(f,2.6)*l*(1.-smoothstep(.86,1.,f))*1.5,1.);}' });
+    const a = new THREE.Mesh(geo, am); a.scale.setScalar(r * 1.055); P.tilt.add(a);
+  }
+  if (name === 'Saturn') {
+    const R0 = r * 1.241, R1 = r * 2.274;
+    const rm = P.ring = new THREE.ShaderMaterial({ transparent: true, side: THREE.DoubleSide, depthWrite: false,
+      uniforms: { map: { value: null }, on: { value: 0 }, c: { value: new THREE.Vector3() }, k: { value: 1 }, R: { value: r }, a: { value: R0 }, b: { value: R1 } },
+      vertexShader: 'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
+      // cień Saturna na pierścieniach: czy odcinek do Słońca (0,0,0) przecina kulę planety
+      fragmentShader: `uniform sampler2D map;uniform float on;uniform vec3 c;uniform float k;uniform float R;uniform float a;uniform float b;varying vec3 w;
+        void main(){vec3 q=w-c;float r=length(q)/k;float u=(r-a)/(b-a);if(u<0.||u>1.)discard;vec4 t=mix(vec4(.8,.7,.5,.6),texture2D(map,vec2(u,.5)),on);
+        vec3 L=normalize(-w);float h=dot(q,L);float d=length(q-L*h);float sh=h<0.?smoothstep(R*k*.97,R*k*1.03,d):1.;
+        gl_FragColor=vec4(pow(t.rgb,vec3(1.15))*(.09+.95*sh),t.a);}` });
+    const ring = new THREE.Mesh(new THREE.RingGeometry(R0, R1, 128, 1), rm); ring.rotation.x = -Math.PI / 2; P.tilt.add(ring);
+    jobs.push(() => loadTex(V, (o && o.ringTex) || 'pierscienie.webp', t => { t.colorSpace = ''; rm.uniforms.map.value = t; rm.uniforms.on.value = 1; }));
+  }
+  P.mat = mat; P.load = () => { while (jobs.length) jobs.pop()(); };      // o.lazy: tekstury dopiero na żądanie
+  if (!(o && o.lazy)) P.load();
+  return P;
+}
+
 function buildSolar(box) {
   let focus = null, hover = null, names = true, tween = null, homeDist = 100, lastLon = null;
   const now = () => (typeof ssDate !== 'undefined' ? ssDate.getTime() : Date.now());
@@ -327,80 +406,22 @@ function buildSolar(box) {
     fov: 32, th: 0.6, ph: 0.56, phMin: -1.45, phMax: 1.5,
     idleFps: () => 30,
     minDist: () => focus ? focus.b.r * (focus.name === 'Saturn' ? 5.2 : 3.8) : 9, maxDist: () => 420,
-    onResize: first => { homeDist = fit(V.W < 700 ? 34 : 58); if (first) V.dist = V.distT = homeDist * (REDUCED ? 1 : 1.5), V.distT = homeDist; else if (!focus && !V.touched) V.distT = homeDist; },
+    lift: () => { const d = $('ssDock'); return d ? Math.round(d.offsetHeight * 0.45) : 0; },
+    onResize: first => { homeDist = fit(V.W < 700 ? 34 : 58) * 1.12; if (first) V.dist = V.distT = homeDist * (REDUCED ? 1 : 1.5), V.distT = homeDist; else if (!focus && !V.touched) V.distT = homeDist; },
     onDrag: hideHint, update, late, click, hover: onHover
   });
   function fit(R) { const t = Math.tan(16 * RAD); return Math.max(R / (t * V.W / V.H) * 1.05, R * 0.56 / t) + R * 0.3; }
   const S = V.scene; S.background = new THREE.Color('#02040d');
   const toV = (p, out) => { const k = mapR(p.r) / p.r; return out.set(p.x * k, p.z * k, -p.y * k); };   // ekliptyka → scena (Y = północ)
 
-  // Gwiazdy + smuga Drogi Mlecznej
-  (() => {
-    const R = rng(11), n = 4200, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), siz = new Float32Array(n);
-    const gp = new THREE.Vector3(-0.09, 0.49, 0.87).normalize(), a = new THREE.Vector3(1, 0, 0).cross(gp).normalize(), b = gp.clone().cross(a), v = new THREE.Vector3();
-    const tint = [[1, .92, .8], [.8, .88, 1], [1, 1, 1], [1, .84, .68]];
-    for (let i = 0; i < n; i++) {
-      if (i < 1100) { const z = R() * 2 - 1, t = R() * TAU, q = Math.sqrt(1 - z * z); v.set(q * Math.cos(t), z, q * Math.sin(t)); }
-      else { const t = R() * TAU; v.copy(a).multiplyScalar(Math.cos(t)).addScaledVector(b, Math.sin(t)).addScaledVector(gp, (R() + R() + R() - 1.5) * 0.3).normalize(); }
-      v.multiplyScalar(480).toArray(pos, i * 3);
-      const l = Math.pow(R(), 2.4) * 0.78 + 0.22, c = tint[(R() * 4) | 0], m = i < 1100 ? 1.25 : 0.85;
-      col[i * 3] = c[0] * l * m; col[i * 3 + 1] = c[1] * l * m; col[i * 3 + 2] = c[2] * l * m; siz[i] = 1.25 + l * (i < 1100 ? 2.2 : 0.7);
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aC', new THREE.BufferAttribute(col, 3)); g.setAttribute('aS', new THREE.BufferAttribute(siz, 1));
-    const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uP: { value: 1 } },
-      vertexShader: 'attribute vec3 aC;attribute float aS;varying vec3 c;uniform float uP;void main(){c=aC;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=aS*uP;}',
-      fragmentShader: 'varying vec3 c;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(c*(1.-smoothstep(.1,.5,d)),1.);}' });
-    const stars = new THREE.Points(g, m); stars.frustumCulled = false; S.add(stars);
-    V.starPx = m.uniforms.uP;
-  })();
-
-  // Słońce: ruchoma powierzchnia + poświata
-  const sunMat = new THREE.ShaderMaterial({
-    uniforms: { t: { value: 0 }, map: { value: null }, on: { value: 0 } },
-    vertexShader: 'varying vec2 u;varying vec3 n;varying vec3 e;void main(){u=uv;vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);e=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',
-    fragmentShader: `uniform sampler2D map;uniform float t;uniform float on;varying vec2 u;varying vec3 n;varying vec3 e;
-      void main(){float w=t*.006;vec3 a=texture2D(map,u+vec2(w,sin(u.x*12.+t*.3)*.004)).rgb;vec3 b=texture2D(map,vec2(1.-u.x+w*.7,u.y+.13)).rgb;
-      vec3 c=mix(vec3(1.,.66,.2),a*.75+b*.45,on);float f=clamp(dot(n,e),0.,1.);
-      c=c*(.75+.75*f)+vec3(1.,.62,.2)*(.28+.35*pow(1.-f,2.));gl_FragColor=vec4(c,1.);}` });
-  const sun = new THREE.Mesh(new THREE.SphereGeometry(SUN_R, 48, 32), sunMat); S.add(sun);
-  loadTex(V, 'slonce.webp', t => { t.wrapS = THREE.RepeatWrapping; t.colorSpace = ''; sunMat.uniforms.map.value = t; sunMat.uniforms.on.value = 1; });
-  const spr = (tex, size, op) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: op, toneMapped: false })); s.scale.setScalar(size); S.add(s); return s; };
-  const g1 = spr(glowTexture([[0, 'rgba(255,214,130,1)'], [0.28, 'rgba(255,170,70,.55)'], [0.5, 'rgba(255,120,30,.16)'], [1, 'rgba(255,90,10,0)']]), SUN_R * 5.2, 0.75);
-  spr(glowTexture([[0, 'rgba(255,180,90,.5)'], [0.4, 'rgba(255,130,50,.12)'], [1, 'rgba(255,90,10,0)']]), SUN_R * 14, 0.5);
+  starField(V, 480, true);
+  const SunB = sunBody(V, SUN_R), sun = SunB.mesh, sunMat = SunB.mat, g1 = SunB.glow;
   S.add(new THREE.PointLight(0xfff3df, 4.4, 0, 0)); S.add(new THREE.AmbientLight(0x8fa6d8, 0.32));
 
   // Planety
-  const eps = 23.4393 * RAD, up = new THREE.Vector3(0, 1, 0), geo = new THREE.SphereGeometry(1, 56, 36);
+  const geo = V.ball = new THREE.SphereGeometry(1, 56, 36);
   const list = SS_PLANETS.map((d, idx) => {
-    const b = BODY[d.name], P = { name: d.name, d, b, idx, pos: new THREE.Vector3(), scale: 1, s: { x: 0, y: 0, z: 0 } };
-    P.root = new THREE.Group(); P.tilt = new THREE.Group(); P.root.add(P.tilt); S.add(P.root);
-    const ra = b.pole[0] * RAD, de = b.pole[1] * RAD, x = Math.cos(de) * Math.cos(ra), y = Math.cos(de) * Math.sin(ra), z = Math.sin(de);
-    const pole = new THREE.Vector3(x, -y * Math.sin(eps) + z * Math.cos(eps), -(y * Math.cos(eps) + z * Math.sin(eps))).normalize();
-    P.tilt.quaternion.setFromUnitVectors(up, pole);
-    const mat = new THREE.MeshStandardMaterial({ color: d.color, roughness: d.name === 'Ziemia' ? 0.75 : 1, metalness: 0 });
-    P.mesh = new THREE.Mesh(geo, mat); P.mesh.scale.setScalar(b.r); P.mesh.rotation.y = idx * 1.7; P.tilt.add(P.mesh);
-    loadTex(V, b.tex, t => { mat.map = t; mat.color.set('#ffffff'); mat.needsUpdate = true; });
-    if (b.atm) {
-      const am = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-        uniforms: { c: { value: new THREE.Color(b.atm) }, s: { value: new THREE.Vector3() } },
-        vertexShader: 'varying vec3 n;varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;n=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*p;}',
-        fragmentShader: 'uniform vec3 c;varying vec3 n;varying vec3 w;void main(){vec3 e=normalize(cameraPosition-w);float f=1.-clamp(dot(n,e),0.,1.);float l=smoothstep(-.25,.6,dot(n,normalize(-w)));gl_FragColor=vec4(c*pow(f,2.6)*l*(1.-smoothstep(.86,1.,f))*1.5,1.);}' });
-      const a = new THREE.Mesh(geo, am); a.scale.setScalar(b.r * 1.055); P.tilt.add(a);
-    }
-    if (d.name === 'Saturn') {
-      const R0 = b.r * 1.241, R1 = b.r * 2.274;
-      const rm = P.ring = new THREE.ShaderMaterial({ transparent: true, side: THREE.DoubleSide, depthWrite: false,
-        uniforms: { map: { value: null }, on: { value: 0 }, c: { value: new THREE.Vector3() }, k: { value: 1 }, R: { value: b.r }, a: { value: R0 }, b: { value: R1 } },
-        vertexShader: 'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
-        // cień Saturna na pierścieniach: czy odcinek do Słońca (0,0,0) przecina kulę planety
-        fragmentShader: `uniform sampler2D map;uniform float on;uniform vec3 c;uniform float k;uniform float R;uniform float a;uniform float b;varying vec3 w;
-          void main(){vec3 q=w-c;float r=length(q)/k;float u=(r-a)/(b-a);if(u<0.||u>1.)discard;vec4 t=mix(vec4(.8,.7,.5,.6),texture2D(map,vec2(u,.5)),on);
-          vec3 L=normalize(-w);float h=dot(q,L);float d=length(q-L*h);float sh=h<0.?smoothstep(R*k*.97,R*k*1.03,d):1.;
-          gl_FragColor=vec4(pow(t.rgb,vec3(1.15))*(.09+.95*sh),t.a);}` });
-      const ring = new THREE.Mesh(new THREE.RingGeometry(R0, R1, 128, 1), rm); ring.rotation.x = -Math.PI / 2; P.tilt.add(ring);
-      loadTex(V, 'pierscienie.webp', t => { t.colorSpace = ''; rm.uniforms.map.value = t; rm.uniforms.on.value = 1; });
-    }
+    const b = BODY[d.name], P = Object.assign(planetBody(V, d.name, b.r, d.color, { turn: idx * 1.7 }), { name: d.name, d, b, idx, pos: new THREE.Vector3(), scale: 1, s: { x: 0, y: 0, z: 0 } });
     // Orbita: jaśniejszy „warkocz" tuż za planetą
     const N = 360, op = new Float32Array(N * 3), oa = new Float32Array(N), el = elements(d.name, now()), v = new THREE.Vector3();
     for (let i = 0; i < N; i++) { const E = i / N * TAU, p = orbitPoint(el, E); p.r = Math.hypot(p.x, p.y, p.z); toV(p, v).toArray(op, i * 3); oa[i] = i / N; }
@@ -444,7 +465,7 @@ function buildSolar(box) {
       tween.th0 = V.th; tween.dth = Math.atan2(Math.sin(want - V.th), Math.cos(want - V.th)); tween.ph0 = V.ph; tween.ph1 = 0.3;
       V.distT = P.b.r * (P.name === 'Saturn' ? 11.5 : 7.2) * Math.max(1, 1.15 / (V.W / V.H));
       V.vTh = V.vPh = 0;
-    } else { tween.th0 = V.th; tween.dth = 0; tween.ph0 = V.ph; tween.ph1 = 0.56; V.distT = Math.max(homeDist, fit(58)); }
+    } else { tween.th0 = V.th; tween.dth = 0; tween.ph0 = V.ph; tween.ph1 = 0.56; V.distT = Math.max(homeDist, fit(58) * 1.12); }
     V.wake(3); infoAt = 0;
   }
   function pick(m) {
@@ -787,6 +808,9 @@ function buildSunSky(box) {
   V.play = f => { play = { t: f }; }; V.sunTest = { stop };
   return V.start();
 }
+
+// Części wspólne dla js/symulacja.js
+window.__chronos3D.kit = { View, lazy, loadTex, glowTexture, starField, sunBody, planetBody, BODY, FORMS, rng, clamp, mix, smooth, pl, setText, setHTML, RAD, TAU, REDUCED };
 
 lazy('c3Solar', 'c3SolarMsg', buildSolar);
 lazy('c3Sun', 'c3SunMsg', buildSunSky);
