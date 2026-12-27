@@ -115,7 +115,7 @@ function loadEngine() {
   engineP = new Promise((res, rej) => {
     if (window.THREE) return res(window.THREE);
     const s = document.createElement('script');
-    s.src = BASE + 'three.min.js?v=170b';
+    s.src = BASE + 'three.min.js?v=170c';
     s.onload = () => window.THREE ? res(window.THREE) : rej(new Error('brak THREE'));
     s.onerror = () => { engineP = null; rej(new Error('nie wczytano three.min.js')); };
     document.head.appendChild(s);
