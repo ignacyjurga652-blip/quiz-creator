@@ -48,7 +48,7 @@ function sky(G, scene, far, mw) {
   G.tex('niebo-4k.webp', t => { m.map = t; m.color.setScalar(mw === undefined ? .11 : mw); m.needsUpdate = true; });
   const s = starPoints(G, scene, true, 1); return { g, s, m, update(cam, px) { g.position.copy(cam.position); s.u.px.value = px; } };
 }
-const pxr = G => G.R.getPixelRatio() * Math.max(.8, Math.min(1.6, G.R.domElement.clientHeight / 950));
+const pxr = G => G.R.getPixelRatio() * (G.rs || 1) * Math.max(.8, Math.min(1.6, G.R.domElement.clientHeight / 950));
 function glowTex(G, st) { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), g = x.createRadialGradient(128, 128, 0, 128, 128, 128); st.forEach(s => g.addColorStop(s[0], 'rgba(255,255,255,' + s[1] + ')')); x.fillStyle = g; x.fillRect(0, 0, 256, 256); const t = new G.T.CanvasTexture(c); return t; }
 // Świetlista plamka: [promień jądra, jasność poświaty, ostrość poświaty]. Liczona wzorem, więc bez schodków
 function sprite(G, scene, col, k, size, st, dt) {
@@ -174,7 +174,11 @@ S.skorupa = G => {
   const ru = { sk: { value: null }, band: { value: bt }, tm: { value: 0 } }; G.tex('skala.webp', t => { ru.sk.value = t; }, { linear: 1, rep: 1 });
   const wm = rock(); scene.add(new T.Mesh(g, wm));
   // światła
-  const pt = (c, k, d, x, y, z) => { const l = new T.PointLight(c, k, d, 1.6); l.position.set(x, y, z); scene.add(l); return l; };
+  // Światła w opisie jest kilkanaście, ale w scenie zawsze tyle samo: co klatkę dostają je najbliższe miejsca.
+  // Gdyby zmieniała się ich liczba, karta graficzna musiałaby w locie przebudowywać wszystkie materiały (stąd były zacięcia).
+  const LV = [], lamps8 = Array.from({ length: G.lo ? 6 : 8 }, () => { const l = new T.PointLight('#fff', 0, 10, 1.6); scene.add(l); return l; });
+  const pt = (c, k, d, x, y, z) => { const l = { color: new T.Color(c), intensity: k, distance: d, position: new T.Vector3(x, y, z) }; LV.push(l); return l; };
+  const relight = y => { LV.forEach(l => { l.s = l.intensity > 0 ? Math.abs(l.position.y - y) - l.distance : 1e9; }); LV.sort((a, b) => a.s - b.s); lamps8.forEach((p, i) => { const l = LV[i]; if (!l || l.s > 15) { p.intensity = 0; return; } p.color.copy(l.color); p.position.copy(l.position); p.distance = l.distance; p.intensity = l.intensity; }); };
   const lamp = pt('#ffe9cf', 190, 62, 0, 0, 0), lava = pt('#ff5a18', 420, 60, -4, -6, 9); scene.add(new T.AmbientLight('#6d7fa8', .16));
   const std = (c, o) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: .6, metalness: .3 }, o)), add = (geo, m, x, y, z, p) => { const o = new T.Mesh(geo, m); o.position.set(x || 0, y || 0, z || 0); (p || scene).add(o); return o; };
   // odwiert Kola
@@ -217,7 +221,7 @@ S.skorupa = G => {
     lamp.position.set(x * .6 + 3, y + 5, 13); lamp.intensity = mix(120, 230, smooth(.08, .3, k)) * (1 - .55 * smooth(.74, .79, k) * (1 - smooth(.88, .95, k))); lava.intensity = 420 * (.85 + .15 * Math.sin(t * 2.1) * Math.sin(t * 1.3)); bit.rotation.y = t * 5; bitL.intensity = 24 + 6 * Math.sin(t * 13);
     if (P) { const e = dt ? 1 - Math.exp(-dt * 7) : 1; sx += (P.ptr.x - sx) * e; sy += (P.ptr.y - sy) * e; cam.updateMatrixWorld(); fd.set(sx, -sy, .5).unproject(cam).sub(cam.position).normalize(); const q = (3.2 - cam.position.z) / Math.min(-.2, fd.z); spot.position.copy(cam.position).addScaledVector(fd, q); spot.intensity = 95 * (1 - .82 * smooth(.72, .78, k)) * smooth(.02, .12, k) * (1 - smooth(.90, 1, k)); }
     const inM = k > .70 && k < .97; if (inM && tT < 0) tT = t; if (!inM) tT = -1; { const L = train.len, q = tT < 0 ? 99 : (t - tT) % 17, stop = 6.7 - L * .5 - 6.7, z = q < 4.6 ? stop + 92 * Math.pow(1 - q / 4.6, 2.2) : q < 9.2 ? stop : stop - 3.1 * Math.pow(q - 9.2, 2.05); train.position.x = z; train.visible = sta.visible = Math.abs(126 - y) < 30; train.doors(smooth(4.9, 5.7, q) * (1 - smooth(8.1, 8.9, q))); headL.position.x = z - 9; const sp = q < 4.6 ? 1 - q / 4.6 : q < 9.2 ? 0 : Math.min(1, (q - 9.2) / 3); s.rail = z > -150 && z < 100 ? (.18 + .82 * sp) * smooth(28, 6, Math.abs(126 - y)) : 0; } caveL.intensity = 72 + 14 * Math.sin(t * .9);
-    [bitL, caveL, fosL, headL, street].forEach(l => { l.visible = Math.abs(l.position.y - y) < 34; }); du.y.value = y; du.t.value = t; du.px.value = pxr(G); du.c.value.set(k < .2 ? '#ff7a30' : '#cdbb9c').multiplyScalar(k < .2 ? .9 : .22);
+    relight(y); du.y.value = y; du.t.value = t; du.px.value = pxr(G); du.c.value.set(k < .2 ? '#ff7a30' : '#cdbb9c').multiplyScalar(k < .2 ? .9 : .22);
     fogC.set('#2a0c04').lerp(new T.Color('#07070b'), smooth(.05, .3, k)); scene.fog.color.copy(fogC); scene.background = fogC;
   };
   return s;

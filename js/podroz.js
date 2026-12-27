@@ -124,14 +124,14 @@ const SHIFT = { wnetrze: .10, ziemia: .13, slonce: .12, neptun: .13, czarna: .10
 
 // ── Shadery końcowe ──────────────────────────────────────────
 const VS = 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
-const DOWN = 'uniform sampler2D s;uniform vec2 p;uniform float th;varying vec2 v;void main(){vec3 a=texture2D(s,v).rgb*4.;a+=texture2D(s,v+p*vec2(-1.,-1.)).rgb;a+=texture2D(s,v+p*vec2(1.,-1.)).rgb;a+=texture2D(s,v+p*vec2(-1.,1.)).rgb;a+=texture2D(s,v+p*vec2(1.,1.)).rgb;a/=8.;if(th>0.){a=min(a,vec3(30.));float l=max(a.r,max(a.g,a.b));a*=smoothstep(th*.5,th*1.6,l);}gl_FragColor=vec4(a,1.);}';
+const DOWN = 'uniform sampler2D s;uniform vec2 p;uniform vec2 sc;uniform float th;varying vec2 v;vec3 g(vec2 o){return texture2D(s,clamp(v*sc+p*o,p*.5,sc-p*.5)).rgb;}void main(){vec3 a=g(vec2(0.))*4.;a+=g(vec2(-1.,-1.));a+=g(vec2(1.,-1.));a+=g(vec2(-1.,1.));a+=g(vec2(1.,1.));a/=8.;if(th>0.){a=min(a,vec3(30.));float l=max(a.r,max(a.g,a.b));a*=smoothstep(th*.5,th*1.6,l);}gl_FragColor=vec4(a,1.);}';
 const UP = 'uniform sampler2D s;uniform sampler2D b;uniform vec2 p;uniform float k;varying vec2 v;void main(){vec3 a=texture2D(s,v+p*vec2(-1.,0.)).rgb*2.+texture2D(s,v+p*vec2(1.,0.)).rgb*2.+texture2D(s,v+p*vec2(0.,-1.)).rgb*2.+texture2D(s,v+p*vec2(0.,1.)).rgb*2.+texture2D(s,v+p*vec2(-1.,-1.)).rgb+texture2D(s,v+p*vec2(1.,-1.)).rgb+texture2D(s,v+p*vec2(-1.,1.)).rgb+texture2D(s,v+p*vec2(1.,1.)).rgb;gl_FragColor=vec4(texture2D(b,v).rgb+a/12.*k,1.);}';
-const FIN = `uniform sampler2D A;uniform sampler2D B;uniform sampler2D bl;uniform float m;uniform float ea;uniform float eb;uniform float bk;uniform float w;uniform float t;uniform float vg;uniform float za;uniform float zb;uniform float ca;varying vec2 v;
+const FIN = `uniform sampler2D A;uniform sampler2D B;uniform sampler2D bl;uniform float m;uniform float ea;uniform float eb;uniform float bk;uniform float w;uniform float t;uniform float vg;uniform float za;uniform float zb;uniform float ca;uniform vec2 sa;uniform vec2 sb;uniform vec2 hp;varying vec2 v;
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
-vec3 smp(sampler2D s,vec2 u,float z){vec2 c=(u-.5)*z;return texture2D(s,c+.5).rgb;}
-vec3 warp(sampler2D s,float z){if(w<.002){if(ca<=0.)return smp(s,v,z);vec2 c=v-.5;float o=ca*dot(c,c);vec3 m=smp(s,v,z);return vec3(smp(s,v,z*(1.+o)).r,m.g,smp(s,v,z*(1.-o)).b);}vec3 a=vec3(0.);float j=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);for(int i=0;i<7;i++){a+=smp(s,v,z*(1.-w*(float(i)+j)/7.));}return a/7.;}
+vec3 smp(sampler2D s,vec2 u,float z,vec2 k){vec2 c=(u-.5)*z+.5;return texture2D(s,clamp(c*k,hp,k-hp)).rgb;}
+vec3 warp(sampler2D s,float z,vec2 k){if(w<.002){if(ca<=0.)return smp(s,v,z,k);vec2 c=v-.5;float o=ca*dot(c,c);vec3 m=smp(s,v,z,k);return vec3(smp(s,v,z*(1.+o),k).r,m.g,smp(s,v,z*(1.-o),k).b);}vec3 a=vec3(0.);float j=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);for(int i=0;i<7;i++){a+=smp(s,v,z*(1.-w*(float(i)+j)/7.),k);}return a/7.;}
 void main(){vec2 c=v-.5;vec3 a=vec3(0.);
- if(m<.999)a+=warp(A,za)*ea*(1.-m);if(m>.001)a+=warp(B,zb)*eb*m;
+ if(m<.999)a+=warp(A,za,sa)*ea*(1.-m);if(m>.001)a+=warp(B,zb,sb)*eb*m;
  a+=texture2D(bl,v).rgb*bk;float r=dot(c,c);a*=1.-vg*smoothstep(.10,.62,r);
  a=aces(a*.82);a=mix(a*12.92,1.055*pow(max(a,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,a));
  float n=fract(sin(dot(gl_FragCoord.xy+fract(t)*61.,vec2(12.9898,78.233)))*43758.5453)-.5;a+=n*.016;gl_FragColor=vec4(a,1.);}`;
@@ -146,27 +146,29 @@ class Podroz {
     this.hi = !this.lo && R.capabilities.maxTextureSize >= 8192 && (navigator.deviceMemory || 8) >= 8;
     this.fs = new T.Scene(); this.fc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.quad = new T.Mesh(new T.PlaneGeometry(2, 2)); this.quad.frustumCulled = false; this.fs.add(this.quad);
     const M = (f, u) => new T.ShaderMaterial({ vertexShader: VS, fragmentShader: f, uniforms: u, depthTest: false, depthWrite: false }), V2 = () => ({ value: new T.Vector2() });
-    this.mD = M(DOWN, { s: { value: null }, p: V2(), th: { value: 0 } }); this.mU = M(UP, { s: { value: null }, b: { value: null }, p: V2(), k: { value: 1 } });
-    const n = v => ({ value: v }); this.mF = M(FIN, { A: n(null), B: n(null), bl: n(null), m: n(0), ea: n(1), eb: n(1), bk: n(1), w: n(0), t: n(0), vg: n(.6), za: n(1), zb: n(1), ca: n(this.lo ? 0 : .0035) });
+    this.mD = M(DOWN, { s: { value: null }, p: V2(), sc: { value: new T.Vector2(1, 1) }, th: { value: 0 } }); this.mU = M(UP, { s: { value: null }, b: { value: null }, p: V2(), k: { value: 1 } });
+    const n = v => ({ value: v }); this.mF = M(FIN, { A: n(null), B: n(null), bl: n(null), m: n(0), ea: n(1), eb: n(1), bk: n(1), w: n(0), t: n(0), vg: n(.6), za: n(1), zb: n(1), ca: n(this.lo ? 0 : .0035), sa: { value: new T.Vector2(1, 1) }, sb: { value: new T.Vector2(1, 1) }, hp: V2() });
     this.look = { x: 0, y: 0 }; this.ptr = { x: 0, y: 0 }; this.drag = { x: 0, y: 0, on: false }; this.beat = 0; this.done = {};
     this.base = (document.querySelector('script[src*="js/podroz.js"]').src || '').replace(/js\/podroz\.js.*$/, '') + 'img/podroz/';
-    this.G = { T, R, base: this.base, lo: this.lo, hi: this.hi, tex: (f, cb, o) => this.tex(f, cb, o), bin: f => { this.wait = (this.wait || 0) + 1; return fetch(this.base + f).then(r => { if (!r.ok) throw new Error(f); return r.arrayBuffer(); }).finally(() => { this.wait--; }); }, at, clamp, mix, smooth, REDUCED, ly: u => kmAt(u) / LY, au: u => kmAt(u) / AU };
+    this.wait = this.all = 0; this.pend = {}; this.warm = {}; R.debug.checkShaderErrors = false;      // bez tej kontroli karta składa programy równolegle
+    // ile plików czeka: łącznie i osobno dla każdej sceny
+    this.track = p => { const id = this.making; this.wait++; this.all++; if (id) this.pend[id] = (this.pend[id] || 0) + 1; const end = () => setTimeout(() => { this.wait--; if (id) this.pend[id]--; }); p.then(end, end); return p; };
+    this.G = { T, R, rs: 1, base: this.base, lo: this.lo, hi: this.hi, tex: (f, cb, o) => this.tex(f, cb, o), bin: f => this.track(fetch(this.base + f).then(r => { if (!r.ok) throw new Error(f); return r.arrayBuffer(); })), at, clamp, mix, smooth, REDUCED, ly: u => kmAt(u) / LY, au: u => kmAt(u) / AU };
     this.cache = {}; this.resize(); this.ro = new ResizeObserver(() => { this.resize(); this.paint(); }); this.ro.observe(box);
     $('pdCanvas').addEventListener('webglcontextlost', e => { e.preventDefault(); if (!this.dead) this.fail(); });
   }
   tex(f, cb, o) {
     if (this.lo) f = f === 'skala.webp' ? 'skala-1k.webp' : f.replace(/^(chmury|ksiezyc|mars|jowisz|saturn|niebo)-4k/, '$1-2k');      // telefon: mniejsze tekstury
-    o = o || {}; const T = this.T, got = t => { cb && cb(t); this.dirty = true; };
-    if (this.cache[f]) { this.cache[f].then(got); return this.cache[f]; }
-    this.wait = (this.wait || 0) + 1;
-    return this.cache[f] = new Promise(res => new T.TextureLoader().load(this.base + f, t => {
+    o = o || {}; const T = this.T, got = t => { if (!t || this.dead) return; cb && cb(t); this.dirty = true; };
+    if (this.cache[f]) { this.track(this.cache[f].then(got)); return this.cache[f]; }
+    this.cache[f] = new Promise(res => new T.TextureLoader().load(this.base + f, t => {
       if (!o.linear) t.colorSpace = T.SRGBColorSpace; t.anisotropy = this.lo ? 4 : 8; if (o.rep) t.wrapS = t.wrapT = T.RepeatWrapping; if (o.repX) t.wrapS = T.RepeatWrapping;
-      this.wait--; if (!this.dead) { got(t); } res(t);
-    }, undefined, () => { this.wait--; console.warn('[PODRÓŻ] brak', f); }));
+      res(t);
+    }, undefined, () => { console.warn('[PODRÓŻ] brak', f); res(null); })); this.track(this.cache[f].then(got)); return this.cache[f];
   }
   resize() {
     const W = this.W = this.box.clientWidth || innerWidth, H = this.H = this.box.clientHeight || innerHeight, T = this.T;
-    let pr = Math.min(devicePixelRatio || 1, this.lo ? 1.75 : 2) * this.q; const cap = this.lo ? 2.6e6 : 3840 * 2160; if (W * H * pr * pr > cap) pr = Math.sqrt(cap / (W * H));
+    let pr = Math.min(devicePixelRatio || 1, this.lo ? 1.75 : 2); const cap = this.lo ? 2.6e6 : 3840 * 2160; if (W * H * pr * pr > cap) pr = Math.sqrt(cap / (W * H));
     this.R.setPixelRatio(pr); this.R.setSize(W, H, false); const w = Math.max(2, Math.floor(W * pr)), h = Math.max(2, Math.floor(H * pr)); if (w === this.rw && h === this.rh) return; this.rw = w; this.rh = h;
     [this.A, this.B].concat(this.bd || [], this.bu || []).forEach(x => x && x.dispose());
     const rt = (w, h, o) => new T.WebGLRenderTarget(w, h, Object.assign({ type: T.HalfFloatType, depthBuffer: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter }, o));
@@ -175,7 +177,7 @@ class Podroz {
     Object.values(this.sc).forEach(s => this.fit(s)); this.mob = W < 700; this.box.classList.toggle('mob', this.mob);
   }
   fit(s) { s.cam.aspect = this.W / this.H; if (s.fov) s.cam.fov = this.W < this.H ? Math.min(96, 2 * Math.atan(Math.tan(s.fov * Math.PI / 360) * Math.min(1.75, 1.18 / Math.max(.45, this.W / this.H) * .8)) * 180 / Math.PI) : s.fov; s.cam.updateProjectionMatrix(); s.port = this.W / this.H < 1; }
-  get(id) { let s = this.sc[id]; if (!s) { s = this.sc[id] = window.PodrozSceny[id](this.G); s.id = id; s.labels = (s.labels || []).map(l => this.label(l)); this.fit(s); } return s; }
+  get(id) { let s = this.sc[id]; if (!s) { this.making = id; s = this.sc[id] = window.PodrozSceny[id](this.G); this.making = null; s.id = id; s.labels = (s.labels || []).map(l => this.label(l)); this.fit(s); } return s; }
   label(l) { const e = document.createElement('div'), q = INFO[l.t]; e.className = 'pd-lab ' + (l.cls || '') + (q ? ' hot' : ''); e.innerHTML = '<i></i><span>' + (q ? '<button type="button" class="lg" aria-label="' + l.t + ': czytaj więcej"><span class="lg-fx"></span><em>+</em></button>' : '') + '<div><b>' + l.t + '</b>' + (l.s ? '<small>' + l.s + '</small>' : '') + '</div></span>'; if (q) e.querySelector('button').onclick = () => this.info(l.t, q); $('pdLabels').appendChild(e); l.el = e; l.on = false; l.v = new this.T.Vector3(); return l; }
   pass(m, to) { this.quad.material = m; this.R.setRenderTarget(to || null); this.R.render(this.fs, this.fc); }
 
@@ -188,14 +190,17 @@ class Podroz {
   }
   // obiekt w kadrze ustępuje miejsca napisom: na komputerze w bok, na telefonie w dół
   aside(u) { let x = 0; for (const c of CAP) if (!/c|u/.test(c[3][0])) { const a = at(c[0], c[1]), b = at(c[0], c[2]); x += (c[3][0] === 'l' ? 1 : -1) * smooth(a - .30, a + .30, u) * (1 - smooth(b - .30, b + .30, u)) * (c[6] ? 1 : .8); } return clamp(x, -1, 1); }
+  // Rozdzielczość zmienia się przez rysowanie w mniejszej części tych samych buforów, więc nic nie trzeba budować od nowa.
+  // W chwili przenikania dwóch scen obraz i tak jest rozmyty ruchem, więc wtedy wystarczy go trochę mniej.
+  view(m) { const e = this.q * (m === undefined ? 1 : 1 - (this.lo ? .34 : .28) * smooth(0, .10, m) * (1 - smooth(.90, 1, m))), w = Math.max(16, Math.round(this.rw * e)), h = Math.max(16, Math.round(this.rh * e)); [this.A, this.B].forEach(t => { t.viewport.set(0, 0, w, h); t.scissor.set(0, 0, w, h); t.scissorTest = true; }); this.G.rs = h / this.rh; this.kx = w / this.rw; this.ky = h / this.rh; }
   draw(dt) {
     const sd = this.aside(this.u), W0 = this.W, H0 = this.H; this.shift = s => { const k = SHIFT[s.id]; if (!k) return; if (W0 < 700) s.cam.setViewOffset(W0, H0, 0, -Math.abs(sd) * k * .75 * H0, W0, H0); else s.cam.setViewOffset(W0, H0, -sd * k * W0, 0, W0, H0); };
-    const u = this.u, [a, b, m] = this.pair(u), R = this.R, F = this.mF.uniforms, run = (d, rt) => { const s = this.get(d.id); s.update(u, dt, this.time, this); const lk = s.look === undefined ? 1 : s.look; if (lk) { s.cam.rotateY(-this.look.x * lk); s.cam.rotateX(this.look.y * lk); } this.shift(s); s.cam.updateMatrixWorld(); if (s.post) s.post(this); R.setRenderTarget(rt); R.setClearColor(0, 1); R.clear(); R.render(s.scene, s.cam); return s; };
-    let sa = null, sb = null; if (m < .999) sa = run(a, this.A); if (b && m > .001) sb = run(b, this.B);
+    const u = this.u, [a, b, m0] = this.pair(u), m = b ? (m0 < .02 ? 0 : m0 > .98 ? 1 : (m0 - .02) / .96) : m0, R = this.R; this.view(b && m > 0 && m < 1 ? m : undefined); const F = this.mF.uniforms, run = (d, rt) => { const s = this.get(d.id); if (!this.warm[d.id]) this.warm[d.id] = 2; s.update(u, dt, this.time, this); const lk = s.look === undefined ? 1 : s.look; if (lk) { s.cam.rotateY(-this.look.x * lk); s.cam.rotateX(this.look.y * lk); } this.shift(s); s.cam.updateMatrixWorld(); if (s.post) s.post(this); R.setRenderTarget(rt); R.setClearColor(0, 1); R.clear(); R.render(s.scene, s.cam); return s; };
+    this.mF.uniforms.sa.value.set(this.kx, this.ky); this.mF.uniforms.sb.value.set(this.kx, this.ky); this.mF.uniforms.hp.value.set(.5 / this.rw, .5 / this.rh); let sa = null, sb = null; if (m < .999) sa = run(a, this.A); if (b && m > .001) sb = run(b, this.B);
     // poświata
     const src = (sb && m > .5 ? this.B : sa ? this.A : this.B), D = this.mD.uniforms, U = this.mU.uniforms;
     const pre = src.texture; let s = pre, w = this.rw, h = this.rh;
-    for (let i = 0; i < 6; i++) { D.s.value = s; D.p.value.set(1 / w, 1 / h); D.th.value = i ? 0 : .85; this.pass(this.mD, this.bd[i]); s = this.bd[i].texture; w = this.bd[i].width; h = this.bd[i].height; }
+    for (let i = 0; i < 6; i++) { D.s.value = s; D.p.value.set(1 / w, 1 / h); D.sc.value.set(i ? 1 : this.kx, i ? 1 : this.ky); D.th.value = i ? 0 : .85; this.pass(this.mD, this.bd[i]); s = this.bd[i].texture; w = this.bd[i].width; h = this.bd[i].height; }
     let up = this.bd[5]; for (let i = 4; i >= 0; i--) { U.s.value = up.texture; U.b.value = this.bd[i].texture; U.p.value.set(1 / up.width, 1 / up.height); U.k.value = .92; this.pass(this.mU, this.bu[i]); up = this.bu[i]; }
     F.A.value = this.A.texture; F.B.value = this.B.texture; F.bl.value = up.texture; F.m.value = sb ? (sa ? m : 1) : 0; F.ea.value = sa ? sa.exp || 1 : 1; F.eb.value = sb ? sb.exp || 1 : 1;
     const k = sb && m > .5 ? sb : sa || sb, dip = b && m > .001 && m < .999 ? Math.abs(m - .5) * 2 : 1; F.bk.value = (k.bloom === undefined ? .16 : k.bloom) * .30 * (k.exp || 1) * mix(.25, 1, dip);
@@ -246,11 +251,26 @@ class Podroz {
   ripple(x, y) { if (REDUCED) return; const e = document.createElement('i'); e.className = 'pd-rip'; e.style.left = x + 'px'; e.style.top = y + 'px'; $('pdUi').appendChild(e); setTimeout(() => e.remove(), 900); }
   info(t, d) { const b = $('pdInfo'); if (!t) { this.inf = 0; b.classList.remove('show'); return; } $('pdInfoT').textContent = t; $('pdInfoD').textContent = d; this.inf = this.u || .001; b.classList.add('show'); if (this.au) this.au.fx('klik', .35); if (window.ChronosGlass) ChronosGlass.scan(); }
   // następną scenę buduj zawczasu, gdy nic się nie dzieje
+  // Zwykle wszystko jest gotowe od startu. Przy wolnym internecie reszta scen szykuje się tu, w spokojnych chwilach.
   ahead(ts) {
-    if (ts < (this.nextBuild || 0)) return; this.nextBuild = ts + 350; const i = SCN.findIndex(s => this.u < s.b), n = [SCN[i + 1], SCN[i + 2]].find(s => s && !this.sc[s.id]) || (this.time > 12 && SCN.find(s => !this.sc[s.id]));
-    if (n && Math.abs(this.vel) < 1.6) { const s = this.get(n.id); s.update(n.a, 0, this.time, this); this.R.compile(s.scene, s.cam); }
+    if (this.full || ts < (this.nextBuild || 0) || this.busy) return; this.nextBuild = ts + 300; const i = SCN.findIndex(s => this.u < s.b), q = SCN.slice(i).concat(SCN.slice(0, i)).filter(s => this.warm[s.id] !== 1); if (!q.length) { this.full = true; return; }
+    const n = q.find(s => !this.pend[s.id]); if (n && Math.abs(this.vel) < .9) { this.busy = true; this.heat(n.id).finally(() => { this.busy = false; }); }
   }
-  adapt(ms) { this.slow = ms > 27 ? this.slow + 1 : Math.max(0, this.slow - .6); if (this.slow > 26 && this.q > .5) { this.q *= .82; this.slow = 0; this.resize(); } }
+  // słabsza karta: trochę mniej pikseli, a gdy długo jest płynnie, ostrożny powrót do ostrzejszego obrazu
+  adapt(ms) {
+    if (ms > 140) return; this.slow = ms > 27 ? this.slow + 1 : Math.max(0, this.slow - .6); this.calm = ms > 24 ? 0 : (this.calm || 0) + ms;
+    if (this.slow > 26 && this.q > .5) { if (this.up) { this.top = this.q * .9; this.up = 0; } this.q = Math.max(.5, this.q * .85); this.slow = 0; }
+    else if (this.calm > 9000 && this.q < (this.top || 1)) { this.q = Math.min(this.top || 1, this.q * 1.12); this.up = 1; this.calm = 0; }
+  }
+  // Rozgrzewka sceny: programy cieni, tekstury i siatki trafiają do karty graficznej, zanim kamera tam doleci
+  async heat(id) {
+    const S = SCN.filter(s => s.id === id), s = this.get(id), R = this.R; if (this.warm[id] === 1) return; const mid = (S[0].a + S[S.length - 1].b) / 2;
+    s.update(mid, 0, this.time, this); s.cam.updateMatrixWorld(); R.setRenderTarget(this.A);      // program zależy od bufora, do którego się rysuje
+    try { if (!this.fast) await R.compileAsync(s.scene, s.cam); } catch (_) {} if (this.dead) return;
+    const hid = [], cul = []; s.scene.traverse(o => { if (!o.isLight) { if (!o.visible) { hid.push(o); o.visible = true; } if (o.frustumCulled) { cul.push(o); o.frustumCulled = false; } } });
+    const go = () => { this.view(); if (s.post) s.post(this); R.setRenderTarget(this.A); R.clear(); R.render(s.scene, s.cam); R.setRenderTarget(null); };
+    go(); hid.forEach(o => { o.visible = false; }); cul.forEach(o => { o.frustumCulled = true; }); this.warm[id] = 1;
+  }
 
   // ── Interfejs ───────────────────────────────────────────────
   ui(force) {
@@ -274,9 +294,15 @@ class Podroz {
   }
   fail() { this.box.classList.add('err'); $('pdLoadT').textContent = 'Nie udało się uruchomić podróży. Ta przeglądarka może nie obsługiwać grafiki 3D albo ma ją wyłączoną.'; }
   async start() {
-    this.build(); $('pdScroll').scrollTop = 0; const s = this.get(SCN[0].id); s.update(0, 0, 0, this); this.R.compile(s.scene, s.cam);
-    for (const i of [1, 2]) { await new Promise(r => setTimeout(r, 30)); if (this.dead) return; const q = this.get(SCN[i].id); q.update(SCN[i].a, 0, 0, this); this.R.compile(q.scene, q.cam); } const t0 = performance.now(); while (this.wait > 0 && performance.now() - t0 < 9000 && !this.dead) await new Promise(r => setTimeout(r, 60));
-    if (this.dead) return; this.ready = true; this.ui(true); this.raf = requestAnimationFrame(t => this.frame(t)); this.box.classList.add('go'); $('pdScroll').focus({ preventScroll: true });
+    this.build(); $('pdScroll').scrollTop = 0; const ids = [...new Set(SCN.map(s => s.id))], nap = ms => new Promise(r => setTimeout(r, ms)), t0 = performance.now(), sec = () => (performance.now() - t0) / 1000; let pr = 0;
+    const show = k => { pr = Math.max(pr, k); $('pdProg').style.transform = 'scaleX(' + pr.toFixed(3) + ')'; $('pdLoadP').textContent = Math.round(pr * 100) + '%'; };
+    // 1. zbuduj sceny (od razu ruszają pobierania), 2. poczekaj na pliki, 3. wgraj wszystko do karty
+    for (let i = 0; i < ids.length; i++) { this.get(ids[i]); show(.15 * (i + 1) / ids.length); await nap(8); if (this.dead) return; }
+    const files = () => 1 - this.wait / Math.max(1, this.all), need = ids.slice(0, 4), T0 = 22;
+    while (this.wait > 0 && (sec() < T0 || (need.some(i => this.pend[i]) && sec() < 60))) { show(.15 + .50 * files()); await nap(50); if (this.dead) return; }
+    const ok = ids.filter(i => !this.pend[i] || need.includes(i)); for (let i = 0; i < ok.length; i++) { $('pdLoadT').textContent = 'Rozgrzewamy silniki…'; await this.heat(ok[i]); if (this.dead) return; show(.65 + .33 * (i + 1) / ok.length); await nap(8); if (this.dead) return; }
+    this.full = ok.length === ids.length; const c = CHAP.findIndex(q => q.sc !== CHAP[0].sc); this.u = CHAP[c].a; this.draw(0); this.u = 0; this.draw(0); show(1);      // także przenikanie i poświata
+    this.ready = true; this.ui(true); this.raf = requestAnimationFrame(t => this.frame(t)); this.box.classList.add('go'); $('pdScroll').focus({ preventScroll: true });
   }
   dispose() {
     this.dead = true; cancelAnimationFrame(this.raf); this.ro.disconnect(); if (this.au) this.au.end(); $('pdInfo').classList.remove('show');
@@ -296,7 +322,7 @@ async function open(withSound) {
   const au = withSound && window.ChronosDzwiek ? ChronosDzwiek.create() : null;   // dźwięk wolno włączyć tylko w chwili kliknięcia
   const root = document.querySelector('script[src*="js/podroz.js"]').src.replace(/podroz\.js.*$/, '');
   try {
-    if (!window.THREE || !window.THREE.Data3DTexture) await load(root + 'three.min.js?v=170d'); if (!window.PodrozSceny) { await load(root + 'podroz-sceny.js?v=2'); await load(root + 'podroz-sceny2.js?v=1'); await load(root + 'podroz-miasto.js?v=1'); } if (box.hidden) { au && au.end(); return; }
+    if (!window.THREE || !window.THREE.Data3DTexture) await load(root + 'three.min.js?v=170d'); if (!window.PodrozSceny) { await load(root + 'podroz-sceny.js?v=3'); await load(root + 'podroz-sceny2.js?v=2'); await load(root + 'podroz-miasto.js?v=1'); } if (box.hidden) { au && au.end(); return; }
     P = new Podroz(box); P.au = au; window.__podroz = P; syncSnd(); await P.start();
   } catch (e) { console.warn('[PODRÓŻ]', e); if (P) P.fail(); else { au && au.end(); box.classList.add('err'); $('pdLoadT').textContent = 'Nie udało się uruchomić podróży. Ta przeglądarka może nie obsługiwać grafiki 3D albo ma ją wyłączoną.'; } }
 }

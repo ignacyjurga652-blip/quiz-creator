@@ -2440,10 +2440,11 @@ button:hover>.ball,button.active>.ball,.ball.on{animation-play-state:running;}
 .jr-banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);} .jr-banner:hover>img{transform:scale(1.05);} .jr-banner::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(3,3,10,.86),rgba(3,3,10,.5) 46%,rgba(3,3,10,.06));}
 .jr-b-txt{position:relative;z-index:2;flex:1;} .jr-b-txt strong{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.55rem,3vw,2.3rem);line-height:1.1;} .jr-b-txt small{display:block;margin-top:6px;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.85);}
 .jr-b-go{position:relative;z-index:2;flex:none;padding:13px 24px;} .jr-b-go em{position:relative;z-index:1;font-style:normal;font-weight:600;font-size:15px;}
+.jr-banner{min-height:150px;} .jr-b-go{align-self:flex-end;} .jr-new{position:absolute;z-index:2;top:12px;right:14px;display:flex;align-items:center;gap:7px;padding:5px 13px 5px 10px;border-radius:999px;} .jr-new em{position:relative;z-index:1;font-style:normal;font-weight:600;font-size:13px;line-height:1.35;color:#ffe9b0;text-shadow:0 1px 3px rgba(0,0,0,.6);} .jr-new i{position:relative;z-index:1;width:8px;height:8px;border-radius:50%;background:#ffd35c;animation:jrNew 2.2s ease-out infinite;} @keyframes jrNew{0%{box-shadow:0 0 0 0 rgba(255,211,92,.7);}70%,100%{box-shadow:0 0 0 9px rgba(255,211,92,0);}} @media(prefers-reduced-motion:reduce){.jr-new i{animation:none;}}
 @media(max-width:820px){.jr-list{grid-template-columns:repeat(2,1fr);}}
 @media(max-width:560px){.jr-go{width:100%;} .jr-snd{height:50px;} .jr-hero{min-height:560px;border-radius:22px;} .jr-banner{padding:18px;gap:12px;} .jr-b-go{padding:11px 17px;}}
 </style>
-<link rel="stylesheet" href="css/podroz.css?v=2">
+<link rel="stylesheet" href="css/podroz.css?v=3">
 <style id="chronos-roll-css">
 /* ── Przewijane cyfry: nowa wjeżdża z góry, stara zjeżdża w dół ───────────
    Własne znaczniki (rl-x/rl-w/rl-d/rl-n), więc reguły typu „.karta span" ich nie dotyczą.
@@ -2689,6 +2690,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <img src="img/podroz/okladka-m.webp" alt="" decoding="async" width="960" height="300">
     <span class="jr-b-txt"><strong>Podróż przez cały kosmos</strong><small>Od jądra Ziemi po krańce Wszechświata, na pełnym ekranie</small></span>
     <span class="lg jr-b-go"><span class="lg-fx"></span><em>Zobacz</em></span>
+    <span class="lg jr-new"><span class="lg-fx"></span><i></i><em>Nowość</em></span>
   </button>
 
   <!-- YEAR PROGRESS -->
@@ -11202,13 +11204,13 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     <div class="lg pd-home"><span class="lg-fx"></span><button type="button" class="go1" id="pdEnd">Zakończ podróż</button><button type="button" id="pdAgain">Jeszcze raz</button><button type="button" id="pdStay">Zostań tutaj</button></div>
     <div class="pd-bar"><i id="pdBar"></i></div>
   </div>
-  <div class="pd-load"><i></i><p id="pdLoadT"></p><button type="button" id="pdSkip">Wróć na stronę</button></div>
+  <div class="pd-load no-roll"><i></i><p id="pdLoadT"></p><div class="pd-prog"><span><b id="pdProg"></b></span><em id="pdLoadP">0%</em></div><button type="button" id="pdSkip">Wróć na stronę</button></div>
 </div>
 <script src="js/liquid-glass.js?v=3"></script>
 <script src="js/chronos-3d.js?v=4"></script>
 <script src="js/symulacja.js?v=1"></script>
 <script src="js/podroz-dzwiek.js?v=1"></script>
-<script src="js/podroz.js?v=2"></script>
+<script src="js/podroz.js?v=3"></script>
 <script>document.getElementById('jrGo').onclick = () => ChronosPodroz.open(document.getElementById('jrSnd').checked);</script>
 </body>
 </html>
