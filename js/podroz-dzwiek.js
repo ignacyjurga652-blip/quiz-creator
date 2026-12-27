@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   CHRONOS — dźwięk podróży
+   CHRONOSFERA — dźwięk podróży
    Muzyka: Scott Buckley (CC BY 4.0, www.scottbuckley.com.au), fragmenty dobrane do scen.
    Utwory przenikają się przy zmianie sceny. Głośność i barwa zależą od rozdziału i prędkości lotu.
    Do tego odgłosy miejsc (dudnienie, metro, ulica, wiatr) i reakcje na kliknięcia.

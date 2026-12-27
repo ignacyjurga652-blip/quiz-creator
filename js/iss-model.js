@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   CHRONOS — model Międzynarodowej Stacji Kosmicznej (używa go js/iss.js)
+   CHRONOSFERA — model Międzynarodowej Stacji Kosmicznej (używa go js/iss.js)
    Jednostka: metr. +Z = kierunek lotu, +Y = w górę (od Ziemi), +X = lewa burta.
    Części z tego samego materiału są sklejone w jedną siatkę, więc całość to kilkanaście wywołań rysowania.
 ═══════════════════════════════════════════════════════════ */

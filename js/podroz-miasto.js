@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   CHRONOS — modele do podróży: metro ze stacją, samochody, autobus, ludzie, drzewa, latarnie, samolot
+   CHRONOSFERA — modele do podróży: metro ze stacją, samochody, autobus, ludzie, drzewa, latarnie, samolot
    Wszystko składane z brył w kodzie. Każda bryła ma kolor, połysk i własne świecenie.
 ═══════════════════════════════════════════════════════════ */
 (function () {

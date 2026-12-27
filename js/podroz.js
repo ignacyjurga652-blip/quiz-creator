@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   CHRONOS — PODRÓŻ: od środka Ziemi po krańce Wszechświata
+   CHRONOSFERA — PODRÓŻ: od środka Ziemi po krańce Wszechświata
    Scroll prowadzi kamerę. Ten plik: przewijanie, dwa bufory obrazu z przenikaniem,
    poświata (bloom), licznik odległości, napisy, dźwięk. Sceny: js/podroz-sceny.js
    Wszystko wczytuje się dopiero po kliknięciu „Zacznij podróż".

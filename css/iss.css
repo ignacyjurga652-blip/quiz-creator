@@ -1,4 +1,4 @@
-/* CHRONOS — widok stacji ISS (js/iss.js) */
+/* CHRONOSFERA — widok stacji ISS (js/iss.js) */
 .iss-box{border-radius:22px;}
 .c3-iss{height:min(760px,calc(100vh - 110px));min-height:620px;font-size:14px;background:#000;}
 .c3-iss:fullscreen{height:100vh;border-radius:0;}

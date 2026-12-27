@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   CHRONOS — sceny podróży, część 2: Słońce, Neptun, Mgławica Oriona, czarna dziura
+   CHRONOSFERA — sceny podróży, część 2: Słońce, Neptun, Mgławica Oriona, czarna dziura
    Mgławica i czarna dziura to obrazy liczone promień po promieniu (w mniejszej rozdzielczości, potem nakładane).
 ═══════════════════════════════════════════════════════════ */
 (function () {

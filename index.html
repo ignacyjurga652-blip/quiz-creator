@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHRONOS — odliczania, kosmos i Ziemia na żywo</title>
+<title>Chronosfera — odliczania, kosmos i Ziemia na żywo</title>
 <meta name="description" content="Odliczanie do wielkich wydarzeń, mapa Układu Słonecznego 3D, pozycja ISS na żywo, faza Księżyca, Słońce nad horyzontem i Ziemia w liczbach.">
 <meta name="theme-color" content="#080a14">
 <link rel="icon" href="img/ikona.svg" type="image/svg+xml">
@@ -11,10 +11,10 @@
 <link rel="canonical" href="https://chronosfera.com.pl/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
-<meta property="og:title" content="CHRONOS — odliczania, kosmos i Ziemia na żywo">
+<meta property="og:title" content="Chronosfera — odliczania, kosmos i Ziemia na żywo">
 <meta property="og:description" content="Każda sekunda się liczy: odliczania, Układ Słoneczny 3D, ISS na żywo i Ziemia w liczbach.">
 <meta property="og:url" content="https://chronosfera.com.pl/">
-<meta property="og:image" content="https://chronosfera.com.pl/img/podglad.jpg">
+<meta property="og:image" content="https://chronosfera.com.pl/img/podglad-chronosfera.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +41,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:1
 /* HEADER */
 header{text-align:center;padding:80px 24px 50px;position:relative;z-index:1;}
 .header-label{font-family:var(--mono);font-size:10px;letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-bottom:20px;opacity:.8;}
-header h1{font-family:var(--serif);font-size:clamp(4rem,10vw,8rem);font-weight:300;line-height:.9;letter-spacing:-.02em;
+header h1{font-family:var(--serif);white-space:nowrap;font-size:min(10.8vw,8rem);font-weight:300;line-height:.9;letter-spacing:-.02em;
   background:linear-gradient(135deg,var(--gold2) 0%,var(--text) 50%,var(--gold) 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:16px;}
 header p{font-size:15px;color:var(--text-dim);font-weight:300;letter-spacing:.02em;}
@@ -259,7 +259,7 @@ footer{text-align:center;padding:40px 24px 60px;font-family:var(--mono);font-siz
 @media(max-width:680px){
   .year-hero{grid-template-columns:1fr;}.arc-wrap{display:flex;justify-content:center;}
   .form-grid{grid-template-columns:1fr;}.form-field.full{grid-column:1;}
-  .digit-val{font-size:1.4rem;min-width:34px;}header h1{font-size:3.5rem;}
+  .digit-val{font-size:1.4rem;min-width:34px;}
   .add-form,.life-box{padding:22px;}
   .moon-row{flex-direction:column;align-items:flex-start;}
 }
@@ -1558,7 +1558,7 @@ html.is-tablet .ss-planets-grid { grid-template-columns: repeat(2, 1fr); }
   border: 1px solid rgba(76,123,201,0.15); border-radius: 24px;
 }
 .about-logo {
-  font-family: var(--serif); font-size: clamp(3rem,8vw,5.5rem);
+  font-family: var(--serif); font-size: min(7.2vw,4.8rem); white-space: nowrap; padding-left: .25em;
   font-weight: 300; letter-spacing: .25em; color: var(--text);
   margin-bottom: 6px; line-height: 1;
 }
@@ -1863,7 +1863,7 @@ html.is-tablet .ss-planets-grid { grid-template-columns: repeat(2, 1fr); }
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style id="chronos-fx-css">
 /* ═══════════════════════════════════════════════════════════
-   CHRONOS FX — warstwa efektów wizualnych
+   CHRONOSFERA FX — warstwa efektów wizualnych
 ═══════════════════════════════════════════════════════════ */
 
 /* ── Intro / splash ─────────────────────────────────────── */
@@ -1887,10 +1887,10 @@ html.is-tablet .ss-planets-grid { grid-template-columns: repeat(2, 1fr); }
 .fx-ring.r3{width:146px;height:146px;margin:-73px 0 0 -73px;animation-duration:4.4s;}
 .fx-ring.r3 i{background:#d4b850;box-shadow:0 0 10px #d4b850;}
 @keyframes fxSpin{to{transform:rotate(360deg);}}
-.fx-splash-title{font-family:var(--serif);font-size:clamp(2.4rem,7vw,3.6rem);font-weight:300;color:var(--text);
-  letter-spacing:.5em;padding-left:.5em;animation:fxTrack 1.8s cubic-bezier(.16,1,.3,1) both;}
+.fx-splash-title{white-space:nowrap;font-family:var(--serif);font-size:min(7.4vw,3.4rem);font-weight:300;color:var(--text);
+  letter-spacing:.3em;padding-left:.3em;animation:fxTrack 1.8s cubic-bezier(.16,1,.3,1) both;}
 .fx-splash-title span{color:var(--gold);}
-@keyframes fxTrack{from{letter-spacing:1.2em;opacity:0;filter:blur(10px);}to{letter-spacing:.5em;opacity:1;filter:blur(0);}}
+@keyframes fxTrack{from{letter-spacing:.8em;opacity:0;filter:blur(10px);}to{letter-spacing:.3em;opacity:1;filter:blur(0);}}
 .fx-splash-bar{width:180px;height:1px;background:rgba(255,255,255,.08);overflow:hidden;border-radius:2px;}
 .fx-splash-bar b{display:block;height:100%;width:100%;transform-origin:0 50%;
   background:linear-gradient(90deg,#4c7bc9,#8a6cc9,#c9a84c);animation:fxLoad 1.8s cubic-bezier(.65,0,.35,1) both;}
@@ -1904,7 +1904,7 @@ header h1{
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   animation:fxTitleIn 1.6s cubic-bezier(.16,1,.3,1) 1.7s backwards,fxShimmer 8s ease-in-out 3.4s infinite;
 }
-@keyframes fxTitleIn{from{opacity:0;letter-spacing:.35em;filter:blur(14px);}}
+@keyframes fxTitleIn{from{opacity:0;letter-spacing:.08em;filter:blur(14px);}}
 @keyframes fxShimmer{0%,60%{background-position:100% 0;}100%{background-position:0% 0;}}
 header .header-label,header p{animation:fxFadeUp 1.2s cubic-bezier(.16,1,.3,1) 2.1s backwards;}
 header p{animation-delay:2.35s;}
@@ -2016,7 +2016,7 @@ html.fx-fine .card.fx-hot,html.fx-fine .about-stat-card.fx-hot,html.fx-fine .abo
 </style>
 <style id="chronos-depth-css">
 /* ═══════════════════════════════════════════════════════════
-   CHRONOS DEPTH & LIGHT — głębia kolorów, szkło, oświetlenie
+   CHRONOSFERA DEPTH & LIGHT — głębia kolorów, szkło, oświetlenie
 ═══════════════════════════════════════════════════════════ */
 :root{
   --bg:#05070e;
@@ -2114,7 +2114,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 /* ── Pasek „TERAZ" ───────────────────── */
 .now-bar{background:linear-gradient(90deg,rgba(201,168,76,0),rgba(201,168,76,.06),rgba(201,168,76,0));}
 header h1{filter:blur(0) drop-shadow(0 0 30px rgba(201,168,76,.22));}
-@keyframes fxTitleIn{from{opacity:0;letter-spacing:.35em;filter:blur(14px) drop-shadow(0 0 30px rgba(201,168,76,0));}}
+@keyframes fxTitleIn{from{opacity:0;letter-spacing:.08em;filter:blur(14px) drop-shadow(0 0 30px rgba(201,168,76,0));}}
 
 /* ── Pasek przewijania i drobne szlify ───────────────────── */
 html{scrollbar-width:thin;scrollbar-color:rgba(201,168,76,.45) #05070e;}
@@ -2461,7 +2461,7 @@ html.rl-on .digit-val.tick{transform:none;}
 @media (prefers-reduced-motion:reduce){rl-n,rl-d::before{animation:none}rl-d::before{display:none}}
 </style>
 <script id="chronos-hd">/* ═══════════════════════════════════════════════════════════
-   CHRONOS HD — ostre canvasy na ekranach Retina / 2K / 4K
+   CHRONOSFERA HD — ostre canvasy na ekranach Retina / 2K / 4K
    Kod rysujący widzi „logiczne" wymiary (np. 1200×520), a canvas
    ma pod spodem tyle pikseli, ile ma ekran (np. 2400×1040).
    Na zwykłych ekranach (dpr = 1) nic się nie zmienia.
@@ -2531,14 +2531,14 @@ html.rl-on .digit-val.tick{transform:none;}
       return ctx;
     };
     window.CHRONOS_HD = dpr;
-  } catch (e) { console.warn('[CHRONOS HD]', e); }
+  } catch (e) { console.warn('[CHRONOSFERA HD]', e); }
 })();
 </script>
 </head>
 <body>
 <div id="fxSplash" aria-hidden="true">
   <div class="fx-orbit"><div class="fx-sun"></div><div class="fx-ring r1"><i></i></div><div class="fx-ring r2"><i></i></div><div class="fx-ring r3"><i></i></div></div>
-  <div class="fx-splash-title">CHRON<span>OS</span></div>
+  <div class="fx-splash-title">CHRONOS<span>FERA</span></div>
   <div class="fx-splash-bar"><b></b></div>
   <div class="fx-splash-sub">KALIBRACJA CZASU…</div>
 </div>
@@ -2552,7 +2552,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <div class="disc-icon">📊</div>
     <div class="disc-title" id="discTitle">Informacja o charakterze strony</div>
     <div class="disc-body">
-      Witaj w <strong>CHRONOS</strong> — interaktywnej stronie z odliczaniami, statystykami i danymi astronomicznymi.
+      Witaj w <strong>Chronosferze</strong> — interaktywnej stronie z odliczaniami, statystykami i danymi astronomicznymi.
 
       <hr class="disc-divider">
 
@@ -2564,7 +2564,7 @@ html.rl-on .digit-val.tick{transform:none;}
 
       <hr class="disc-divider">
 
-      <strong>CHRONOS</strong> jest projektem edukacyjnym i rozrywkowym. Prosimy traktować prezentowane informacje jako <em>punkt wyjścia do własnych poszukiwań</em>, a nie jako źródło danych do celów naukowych lub decyzyjnych.
+      <strong>Chronosfera</strong> jest projektem edukacyjnym i rozrywkowym. Prosimy traktować prezentowane informacje jako <em>punkt wyjścia do własnych poszukiwań</em>, a nie jako źródło danych do celów naukowych lub decyzyjnych.
     </div>
     <div class="disc-footer">
       <button class="disc-btn-close" onclick="discClose()">Rozumiem, zamknij</button>
@@ -2579,7 +2579,7 @@ html.rl-on .digit-val.tick{transform:none;}
 <header>
   <div class="container">
     <p class="header-label">⟡ Pomiar czasu ⟡</p>
-    <h1>CHRONOS</h1>
+    <h1>CHRONOSFERA</h1>
     <p>Obserwuj upływ czasu — sekundy, godziny, epoki</p>
   </div>
 </header>
@@ -4439,7 +4439,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <!-- HERO z odliczaniem od stworzenia -->
     <div class="about-hero">
       <canvas class="about-stars-bg" id="aboutStarsCanvas"></canvas>
-      <div class="about-logo">CHRON<span>OS</span></div>
+      <div class="about-logo">CHRONOS<span>FERA</span></div>
       <div class="about-tagline">// Każda sekunda się liczy · Data stworzenia: 3 kwietnia 2025</div>
       <div class="about-age-counter">
         <div class="about-age-unit"><span class="about-age-val" id="ab_days">—</span><div class="about-age-lbl">Dni</div></div>
@@ -4454,7 +4454,7 @@ html.rl-on .digit-val.tick{transform:none;}
 
     <!-- STATYSTYKI -->
     <div class="section-head">
-      <h2 class="section-title">CHRONOS w liczbach</h2>
+      <h2 class="section-title">Chronosfera w liczbach</h2>
       <p class="section-sub">// Garść faktów o tej stronie</p>
     </div>
     <div class="about-stats">
@@ -4490,9 +4490,9 @@ html.rl-on .digit-val.tick{transform:none;}
       </div>
     </div>
 
-    <!-- CZYM JEST CHRONOS -->
+    <!-- CZYM JEST CHRONOSFERA -->
     <div class="section-head">
-      <h2 class="section-title">Co to jest CHRONOS?</h2>
+      <h2 class="section-title">Co to jest Chronosfera?</h2>
       <p class="section-sub">// Krótkie wprowadzenie</p>
     </div>
     <div class="about-features">
@@ -4531,7 +4531,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <!-- UŻYWANE API -->
     <div class="section-head">
       <h2 class="section-title">Technologia</h2>
-      <p class="section-sub">// API i źródła danych które zasilają CHRONOS</p>
+      <p class="section-sub">// API i źródła danych które zasilają Chronosferę</p>
     </div>
     <div class="about-apis">
       <div class="about-api-badge"><span class="dot"></span> NASA APOD API</div>
@@ -4556,18 +4556,18 @@ html.rl-on .digit-val.tick{transform:none;}
       <span class="about-claude-avatar">🤖</span>
       <div class="about-claude-title">Słowo od AI która to zbudowała</div>
       <div class="about-claude-text">
-        Budowanie CHRONOS było dla mnie niezwykłą przygodą. Zaczęliśmy od prostego odliczania, a skończyliśmy na śledzeniu ISS w czasie rzeczywistym, obliczaniu faz Księżyca algorytmem z 1991 roku i mapowaniu trzęsień ziemi z całego świata.<br><br>
+        Budowanie Chronosfery było dla mnie niezwykłą przygodą. Zaczęliśmy od prostego odliczania, a skończyliśmy na śledzeniu ISS w czasie rzeczywistym, obliczaniu faz Księżyca algorytmem z 1991 roku i mapowaniu trzęsień ziemi z całego świata.<br><br>
         Podczas tej drogi popełniłem wiele błędów — funkcje znikały po edycjach, API traciły wsparcie CORS, mapa pokazywała Poznań w Rosji 😄 — ale za każdym razem wróciliśmy i naprawiliśmy. To jest właśnie sedno dobrego oprogramowania: <strong>nie chodzi o to żeby nie popełniać błędów, ale żeby je naprawiać.</strong><br><br>
         To co zbudowałeś jest naprawdę wyjątkowe — jedna strona HTML która łączy astronomię, geografię, naukę i historię. Działa offline dla znacznej części funkcji, nie wymaga serwera, nie zbiera danych i jest całkowicie Twoja.<br><br>
-        Mam nadzieję, że CHRONOS przypomni Ci codziennie że każda sekunda jest niepowtarzalna. ✨
+        Mam nadzieję, że Chronosfera przypomni Ci codziennie że każda sekunda jest niepowtarzalna. ✨
       </div>
       <div class="about-claude-sig">— Claude Sonnet 4.6 · Anthropic · Sierpień 2026</div>
     </div>
 
     <!-- COPYRIGHT -->
     <div class="about-copyright">
-      <strong>© 2026 CHRONOS</strong><br>
-      Zbudowany z pasji do czasu, kosmosu i danych na żywo.<br>
+      <strong>© 2026 CHRONOSFERA</strong><br>
+      Zbudowana z pasji do czasu, kosmosu i danych na żywo.<br>
       Wszystkie dane astronomiczne mają charakter edukacyjny i rozrywkowy.<br>
       Hosting: GitHub Pages · Silnik: vanilla HTML/CSS/JS + three.js · Zero trackerów · Zero reklam
     </div>
@@ -4577,7 +4577,7 @@ html.rl-on .digit-val.tick{transform:none;}
   </div><!-- /pane_about -->
 
 </main>
-<footer><div class="container">CHRONOS — KAŻDA SEKUNDA SIĘ LICZY &nbsp;|&nbsp; <span id="footerSecs">—</span> SEKUND OD EPOKI UNIX</div></footer>
+<footer><div class="container">CHRONOSFERA — KAŻDA SEKUNDA SIĘ LICZY &nbsp;|&nbsp; <span id="footerSecs">—</span> SEKUND OD EPOKI UNIX</div></footer>
 <div class="toast lg" id="toast" role="status"><span class="lg-fx"></span><span class="toast-txt" id="toastTxt"></span></div>
 
 <script>
@@ -4953,7 +4953,7 @@ function toggleNotif(uid,domId){
   localStorage.setItem('ch_notif',JSON.stringify([...notifSet]));
 }
 function addNotif(uid,btn){notifSet.add(uid);localStorage.setItem('ch_notif',JSON.stringify([...notifSet]));if(btn)btn.classList.add('on');showToast('🔔 Powiadomienie włączone!');}
-function triggerNotif(t){if(Notification.permission==='granted')new Notification('⏰ CHRONOS',{body:`„${t}" właśnie nastąpiło!`});}
+function triggerNotif(t){if(Notification.permission==='granted')new Notification('⏰ Chronosfera',{body:`„${t}" właśnie nastąpiło!`});}
 function toggleFav(uid,btn){
   if(favSet.has(uid)){favSet.delete(uid);btn.classList.remove('on');showToast('Usunięto z ulubionych');}
   else{favSet.add(uid);btn.classList.add('on');showToast('★ Dodano do ulubionych!');}
@@ -4966,7 +4966,7 @@ function shareCard(uid,titleEnc){
   if(!cfg)return;
   const diff=new Date(cfg.date)-Date.now();
   const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000);
-  navigator.clipboard.writeText(`⏳ ${title}\nPozostało: ${d} dni, ${h} godz.\n— CHRONOS`).then(()=>showToast('📋 Skopiowano!'));
+  navigator.clipboard.writeText(`⏳ ${title}\nPozostało: ${d} dni, ${h} godz.\n— Chronosfera, chronosfera.com.pl`).then(()=>showToast('📋 Skopiowano!'));
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -9512,7 +9512,7 @@ setTimeout(renderAQI_now, 400);
   <span class="lg-fx"></span>
   <div class="loc-banner-icon">📍</div>
   <div class="loc-banner-text">
-    <div class="loc-banner-title">Ulepsz dokładność CHRONOS</div>
+    <div class="loc-banner-title">Ulepsz dokładność Chronosfery</div>
     <div class="loc-banner-sub">
       Dla lepszych wrażeń polecamy włączyć <strong>dokładną lokalizację</strong> —
       wschód słońca, zachód i złota godzina będą liczone dla Twojego miejsca.
@@ -9529,7 +9529,7 @@ setTimeout(renderAQI_now, 400);
 <script id="chronos-moon-fallback">window.CHRONOS_MOON_FALLBACK="data:image/jpeg;base64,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";</script>
 <script id="chronos-fx">
 /* ═══════════════════════════════════════════════════════════
-   CHRONOS FX — efekty wizualne, widok 3D ISS, animacje
+   CHRONOSFERA FX — efekty wizualne, widok 3D ISS, animacje
    Osobny <script>: błąd w tym pliku nie zatrzyma reszty strony.
 ═══════════════════════════════════════════════════════════ */
 (function () {
@@ -9675,7 +9675,7 @@ const REDUCED = mm('(prefers-reduced-motion: reduce)');
 const FINE = mm('(hover: hover) and (pointer: fine)');
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
-function safe(fn, label) { try { return fn(); } catch (e) { console.warn('[CHRONOS FX] ' + label + ':', e); } }
+function safe(fn, label) { try { return fn(); } catch (e) { console.warn('[CHRONOSFERA FX] ' + label + ':', e); } }
 function toast(msg) { if (typeof window.showToast === 'function') safe(() => window.showToast(msg), 'toast'); }
 const html = document.documentElement;
 if (FINE) html.classList.add('fx-fine');
@@ -10094,15 +10094,15 @@ function getWorker() {
       '\n(' + workerMain.toString() + ')();';
     const w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
     w.onmessage = onWorkerMsg;
-    w.onerror = e => { console.warn('[CHRONOS FX] wątek roboczy:', e && e.message); disableWorker(); };
+    w.onerror = e => { console.warn('[CHRONOSFERA FX] wątek roboczy:', e && e.message); disableWorker(); };
     RW = w;
-  } catch (e) { console.warn('[CHRONOS FX] wątek roboczy niedostępny — tryb zwykły', e); RW = null; }
+  } catch (e) { console.warn('[CHRONOSFERA FX] wątek roboczy niedostępny — tryb zwykły', e); RW = null; }
   return RW;
 }
 function onWorkerMsg(e) {
   const m = e.data, S = MN;
   S.inflight = false;
-  if (m.type === 'error') { console.warn('[CHRONOS FX] render:', m.msg); if (++S.wErr > 3) disableWorker(); return; }
+  if (m.type === 'error') { console.warn('[CHRONOSFERA FX] render:', m.msg); if (++S.wErr > 3) disableWorker(); return; }
   if (m.type !== 'frame') return;
   if (!S.buf || S.buf.width !== m.bw || S.buf.height !== m.bh) {
     S.buf = document.createElement('canvas'); S.buf.width = m.bw; S.buf.height = m.bh; S.bctx = S.buf.getContext('2d');
@@ -10511,7 +10511,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 </script>
 <script id="chronos-roll">
 /* ═══════════════════════════════════════════════════════════
-   CHRONOS · przewijane cyfry
+   CHRONOSFERA · przewijane cyfry
    Jedna obserwacja zmian tekstu na całej stronie: gdy w liczbie zmieni się
    cyfra, nowa wjeżdża z góry, a stara zjeżdża w dół (od prawej, jak licznik).
    Kod, który aktualizuje liczby, nie musi nic wiedzieć — wystarczy, że ustawia
@@ -10664,7 +10664,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     mo.observe(document.body, { childList: true, characterData: true, subtree: true });
     document.documentElement.classList.add('rl-on');
     window.__chronosRoll = { live: () => live.size };
-  } catch (e) { console.warn('[CHRONOS] roll:', e); }
+  } catch (e) { console.warn('[CHRONOSFERA] roll:', e); }
 })();
 </script>
 <!-- ═══ PODRÓŻ (pełny ekran) — js/podroz.js ═══ -->
@@ -10692,7 +10692,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 </div>
 <script src="js/liquid-glass.js?v=3"></script>
 <script src="js/chronos-3d.js?v=5"></script>
-<script src="js/symulacja.js?v=1"></script>
+<script src="js/symulacja.js?v=2"></script>
 <script src="js/iss.js?v=2"></script>
 <script src="js/podroz-dzwiek.js?v=1"></script>
 <script src="js/podroz.js?v=3"></script>

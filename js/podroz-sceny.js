@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   CHRONOS — sceny podróży (silnik: js/podroz.js)
+   CHRONOSFERA — sceny podróży (silnik: js/podroz.js)
    Każda scena: { scene, cam, fov, exp, bloom, labels, update(u, dt, czas) }
    Kolory są liniowe (HDR). Mapowanie tonów i poświatę dokłada silnik.
    Układ w scenach kosmicznych: równikowy J2000, oś Y = biegun północny,

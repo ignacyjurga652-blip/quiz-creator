@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   CHRONOS — SYMULACJA LOTU PRZEZ UKŁAD SŁONECZNY (3D)
+   CHRONOSFERA — SYMULACJA LOTU PRZEZ UKŁAD SŁONECZNY (3D)
    · planety, Słońce i kamera: wspólne części z js/chronos-3d.js
    · planety stoją w jednym rzędzie. Kilometry i czas lotu są prawdziwe
      (odległości średnie od Słońca), a obraz jest ściśnięty: każdy odcinek
@@ -114,8 +114,8 @@ function buildShip(S) {
   });
   add(lathe([[-0.02, 0.105], [0.0, 0.115], [0.36, 0.115], [0.42, 0.108], [0.50, 0.082], [0.56, 0.05], [0.585, 0.02], [0.59, 0]]), std('#ffffff', { map: skin }), 0);
   add(lathe([[0.425, 0.1095], [0.43, 0.1075], [0.475, 0.0945], [0.48, 0.0925]]), std('#0d1524', { roughness: 0.15, metalness: 0.5 }), 0.0);          // okno kabiny
-  const plate = canvasTex(512, 96, (x, w, h) => { x.fillStyle = '#0f1a33'; x.font = '700 78px "DM Sans",Arial,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; try { x.letterSpacing = '14px'; } catch (_) {} x.fillText('CHRONOS', w / 2, h / 2 + 4); });
-  [1, -1].forEach(s => { const m = add(new THREE.PlaneGeometry(0.27, 0.05), new THREE.MeshStandardMaterial({ map: plate, transparent: true, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2 }), 0.19, 0.03, s * 0.1125); if (s < 0) m.rotation.y = Math.PI; m.rotation.x = -s * 0.26; });
+  const plate = canvasTex(768, 96, (x, w, h) => { x.fillStyle = '#0f1a33'; x.font = '700 78px "DM Sans",Arial,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; try { x.letterSpacing = '14px'; } catch (_) {} x.fillText('CHRONOSFERA', w / 2, h / 2 + 4); });
+  [1, -1].forEach(s => { const m = add(new THREE.PlaneGeometry(0.33, 0.0413), new THREE.MeshStandardMaterial({ map: plate, transparent: true, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2 }), 0.19, 0.03, s * 0.1125); if (s < 0) m.rotation.y = Math.PI; m.rotation.x = -s * 0.26; });
   // złota izolacja, kratownica, zbiorniki
   add(lathe([[-0.10, 0.07], [-0.09, 0.1], [-0.03, 0.105], [-0.02, 0.09]]), gold);
   add(alongX(new THREE.CylinderGeometry(0.022, 0.022, 0.46, 10)), grey, -0.32);

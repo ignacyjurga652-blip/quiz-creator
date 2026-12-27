@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   CHRONOS 3D — mapa Układu Słonecznego i Słońce nad horyzontem
+   CHRONOSFERA 3D — mapa Układu Słonecznego i Słońce nad horyzontem
    · silnik: three.js (js/three.min.js), wczytywany dopiero, gdy widok pojawi się na ekranie
    · mapa: elementy orbitalne JPL (Standish, 1800–2050) + równanie Keplera
    · Słońce i Księżyc nad horyzontem: wzory Almanachu Astronomicznego / Meeusa
@@ -126,7 +126,7 @@ function loadTex(view, file, onReady) {
   new THREE.TextureLoader().load(TEX + file, t => {
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
     onReady(t); view.wake(2);
-  }, undefined, () => console.warn('[CHRONOS 3D] brak tekstury', file));   // zostaje jednolity kolor
+  }, undefined, () => console.warn('[CHRONOSFERA 3D] brak tekstury', file));   // zostaje jednolity kolor
 }
 function glowTexture(stops) {
   const c = document.createElement('canvas'); c.setAttribute('data-nohd', ''); c.width = c.height = 128;
@@ -294,7 +294,7 @@ function lazy(boxId, msgId, build) {
     if (started) return; started = true;
     loadEngine().then(() => build(box)).then(v => { window.__chronos3D.views[boxId] = v; if (msg) { msg.classList.add('gone'); setTimeout(() => msg.remove(), 900); } })
       .catch(e => {
-        console.warn('[CHRONOS 3D]', e);
+        console.warn('[CHRONOSFERA 3D]', e);
         if (msg) msg.innerHTML = 'Nie udało się uruchomić widoku 3D.<br>Ta przeglądarka może nie obsługiwać WebGL albo ma go wyłączonego.<br>Pozostałe dane na stronie działają normalnie.';
         box.querySelectorAll('.fx-g-ctrl,.fx-g-hint,.fx-g-hud,.gl-dock,.gl-panel').forEach(x => { x.style.display = 'none'; });
       });

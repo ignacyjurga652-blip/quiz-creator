@@ -128,5 +128,5 @@ function start() {
   const ink = document.querySelector('.fx-ink');
   if (ink) attach(ink, { bezel: 13, power: 9, before: '', after: 'brightness(1.12) saturate(1.2)' });
 }
-try { start(); } catch (e) { console.warn('[CHRONOS] liquid glass:', e); }
+try { start(); } catch (e) { console.warn('[CHRONOSFERA] liquid glass:', e); }
 })();

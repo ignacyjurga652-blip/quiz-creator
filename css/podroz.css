@@ -1,4 +1,4 @@
-/* CHRONOS — podróż od środka Ziemi po krańce Wszechświata (js/podroz.js) */
+/* CHRONOSFERA — podróż od środka Ziemi po krańce Wszechświata (js/podroz.js) */
 .pd-open,.pd-open body{overflow:hidden;}
 .pd-open body>*:not(#podroz):not(script):not(svg){visibility:hidden;}
 #podroz{position:fixed;inset:0;z-index:5000;background:#000;color:#fff;font-family:var(--sans);overflow:hidden;--pad:clamp(16px,3.2vw,52px);}

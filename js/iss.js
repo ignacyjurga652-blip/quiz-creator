@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   CHRONOS — Międzynarodowa Stacja Kosmiczna na żywo w 3D
+   CHRONOSFERA — Międzynarodowa Stacja Kosmiczna na żywo w 3D
    Trzy kamery: cała Ziemia, przy stacji, z okna Kopuły. Suwak pokazuje następne 110 minut.
    · położenie: issPosAt() ze strony (elementy TLE + spłaszczenie Ziemi i opór powietrza)
    · Ziemia i niebo w układzie równikowym (jednostka 1000 km, +Y = biegun), stacja w metrach
