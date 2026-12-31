@@ -2395,6 +2395,8 @@ button:hover>.ball,button.active>.ball,.ball.on{animation-play-state:running;}
 <link rel="stylesheet" href="css/podroz.css?v=3">
 <link rel="stylesheet" href="css/iss.css?v=1">
 <link rel="stylesheet" href="css/niebo.css?v=1">
+<link rel="stylesheet" href="css/sylwester.css?v=1">
+<script>(d=>{if(d.getMonth()===11||(d.getMonth()===0&&d.getDate()<3))document.documentElement.classList.add("sylwester")})(new Date())</script>
 <link rel="preload" as="fetch" href="img/tlo/gwiazdy.bin" crossorigin>
 <link rel="preload" as="image" href="img/tlo/miasta.webp">
 <style id="chronos-roll-css">
@@ -2590,6 +2592,30 @@ html.rl-on .digit-val.tick{transform:none;}
 <main class="container">
   <div class="tab-pane active" id="pane_general">
 
+
+  <!-- LICZNIK NA NOWY ROK: 1 grudnia – 2 stycznia, potem znika sam (js/sylwester.js) -->
+  <section class="ny-box no-roll" id="nyBox" data-s="przed" aria-label="Odliczanie do Nowego Roku">
+    <canvas id="nyCanvas" data-nohd aria-hidden="true"></canvas>
+    <div class="ny-ten" id="nyTen" aria-hidden="true"></div>
+    <div class="ny-main" id="nyMain">
+      <h2 class="ny-head" id="nyHead">Do Nowego Roku <b id="nyYear">2027</b></h2>
+      <h2 class="ny-wish" id="nyWish" hidden>Szczęśliwego Nowego Roku <span class="ny-y">2027</span>!</h2>
+      <div class="ny-clock" id="nyClock" role="timer">
+        <div class="ny-u ny-days"><span id="nyD">--</span><small>dni</small></div>
+        <div class="ny-u"><span id="nyH">--</span><small>godziny</small></div><div class="ny-sep" aria-hidden="true">:</div>
+        <div class="ny-u"><span id="nyM">--</span><small>minuty</small></div><div class="ny-sep" aria-hidden="true">:</div>
+        <div class="ny-u"><span id="nyS">--</span><small>sekundy</small></div>
+        <div class="ny-u ny-ms"><span id="nyZ">---</span><small>milisekundy</small></div>
+      </div>
+      <p class="ny-under" id="nyUnder"></p>
+    </div>
+    <button type="button" class="ny-x" id="nyClose" hidden>Zamknij</button>
+    <div class="lg ny-dock"><span class="lg-fx"></span>
+      <div class="ny-w done"><small><span class="ny-y">2027</span> już świętują</small><b id="nyDone">—</b></div>
+      <div class="ny-w" id="nyNextRow"><small>Następna północ</small><b id="nyNextC">—</b><em id="nyNextT"></em></div>
+      <div class="ny-btns"><button type="button" id="nyTry">Próba pokazu</button><button type="button" id="nyFull"><b>Pełny ekran</b></button></div>
+    </div>
+  </section>
 
   <!-- ════════════════════════════════════════════
        FEATURED COUNTDOWN — configure in JS below
@@ -10655,6 +10681,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   <div class="pd-load no-roll"><i></i><p id="pdLoadT"></p><div class="pd-prog"><span><b id="pdProg"></b></span><em id="pdLoadP">0%</em></div><button type="button" id="pdSkip">Wróć na stronę</button></div>
 </div>
 <script src="js/liquid-glass.js?v=3"></script>
+<script src="js/sylwester.js?v=1"></script>
 <script src="js/chronos-3d.js?v=5"></script>
 <script src="js/symulacja.js?v=2"></script>
 <script src="js/iss.js?v=2"></script>
