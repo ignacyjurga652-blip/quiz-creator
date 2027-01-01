@@ -492,10 +492,10 @@ function buildSolar(box) {
     const p = focus.p, e = earth.p, row = (k, v) => '<span>' + k + ' <b>' + v + '</b></span>';
     const dE = Math.hypot(p.x - e.x, p.y - e.y, p.z - e.z);
     setHTML(info, '<strong>' + focus.name + '</strong>' +
-      row('OD SŁOŃCA', pl(p.r * SS_AU / 1e6, 2) + ' mln km') +
-      (focus === earth ? '' : row('OD ZIEMI', pl(dE * SS_AU / 1e6, 2) + ' mln km')) +
-      row('ŚWIATŁO ZE SŁOŃCA', light(Math.round(p.r * SS_AU / 299792.458))) +
-      row('PRĘDKOŚĆ', pl(orbitSpeed(p), 2) + ' km/s'));
+      row('Od Słońca', pl(p.r * SS_AU / 1e6, 2) + ' mln km') +
+      (focus === earth ? '' : row('Od Ziemi', pl(dE * SS_AU / 1e6, 2) + ' mln km')) +
+      row('Światło ze Słońca', light(Math.round(p.r * SS_AU / 299792.458))) +
+      row('Prędkość', pl(orbitSpeed(p), 2) + ' km/s'));
   }
 
   const tmp = new THREE.Vector3();
@@ -570,7 +570,7 @@ function buildSolar(box) {
 // ═════════════════════════════════════════════════════════════
 const DOME = 10;                                    // promień kopuły nieba w makiecie
 const COMPASS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
-const skyPhase = a => a > 6 ? 'DZIEŃ' : a > -0.833 ? 'ZŁOTA GODZINA' : a > -6 ? 'ZMIERZCH CYWILNY' : a > -12 ? 'ZMIERZCH ŻEGLARSKI' : a > -18 ? 'ZMIERZCH ASTRONOMICZNY' : 'NOC';
+const skyPhase = a => a > 6 ? 'Dzień' : a > -0.833 ? 'Złota godzina' : a > -6 ? 'Zmierzch cywilny' : a > -12 ? 'Zmierzch żeglarski' : a > -18 ? 'Zmierzch astronomiczny' : 'Noc';
 
 function buildSunSky(box) {
   const place = () => (typeof sunLat !== 'undefined' && sunLat !== null) ? { lat: sunLat, lon: sunLon, own: true } : { lat: 52.2297, lon: 21.0122, own: false };
@@ -695,7 +695,7 @@ function buildSunSky(box) {
     const k = new THREE.BufferGeometry(); k.setAttribute('position', new THREE.Float32BufferAttribute(b, 3)); S.add(new THREE.LineSegments(k, lineMat('#ffffff', 0.45)));
     const disc = new THREE.Mesh(new THREE.RingGeometry(ISLE * 0.99, DOME, 96), new THREE.MeshBasicMaterial({ color: '#8fb4ff', transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
     disc.rotation.x = -Math.PI / 2; S.add(disc);
-    [['PÓŁNOC', 0], ['WSCHÓD', 90], ['POŁUDNIE', 180], ['ZACHÓD', 270]].forEach(d => { const L = V.label(d[0], 'dir'); dir({ alt: 0, az: d[1] }, L.pos).multiplyScalar(DOME + 1.5); L.pri = 4; });
+    [['północ', 0], ['wschód', 90], ['południe', 180], ['zachód', 270]].forEach(d => { const L = V.label(d[0], 'dir'); dir({ alt: 0, az: d[1] }, L.pos).multiplyScalar(DOME + 1.5); L.pri = 4; });
   })();
 
   // ── Droga Słońca ────────────────────────────────────────────
@@ -744,9 +744,9 @@ function buildSunSky(box) {
     // wschód, południe, zachód — godziny te same co w kafelkach pod widokiem
     const own = P.own && typeof sunData !== 'undefined' && sunData, tile = (id, t) => { const e = own && $(id); return e && /^\d/.test(e.textContent) ? e.textContent.trim() : hhmm(t); };
     let noon = (t0 + t1) / 2, bestA = -90; for (let t = t0; t < t1; t += 60000 * 4) { const a = at(t).alt; if (a > bestA) { bestA = a; noon = t; } }
-    Lr.show = !!cr.rise; if (cr.rise) { dir(at(cr.rise), Lr.pos).multiplyScalar(DOME); V.relabel(Lr, '<small>WSCHÓD</small>' + tile('st_rise', cr.rise)); }
-    Ls.show = !!cr.set; if (cr.set) { dir(at(cr.set), Ls.pos).multiplyScalar(DOME); V.relabel(Ls, '<small>ZACHÓD</small>' + tile('st_set', cr.set)); }
-    Ln.show = bestA > 0; dir(at(noon), Ln.pos).multiplyScalar(DOME); V.relabel(Ln, '<small>NAJWYŻEJ ' + pl(bestA, 1) + '°</small>' + tile('st_noon', noon));
+    Lr.show = !!cr.rise; if (cr.rise) { dir(at(cr.rise), Lr.pos).multiplyScalar(DOME); V.relabel(Lr, '<small>wschód Słońca</small>' + tile('st_rise', cr.rise)); }
+    Ls.show = !!cr.set; if (cr.set) { dir(at(cr.set), Ls.pos).multiplyScalar(DOME); V.relabel(Ls, '<small>zachód Słońca</small>' + tile('st_set', cr.set)); }
+    Ln.show = bestA > 0; dir(at(noon), Ln.pos).multiplyScalar(DOME); V.relabel(Ln, '<small>najwyżej ' + pl(bestA, 1) + '°</small>' + tile('st_noon', noon));
   }
   const dotTex = glowTexture([[0, '#fff'], [0.55, '#fff'], [0.75, 'rgba(255,255,255,0)'], [1, 'rgba(255,255,255,0)']]);
 
@@ -796,13 +796,13 @@ function buildSunSky(box) {
     halo.scale.setScalar(mix(2.2, 5.2, vis)); halo.material.opacity = mix(0.16, 0.95, vis);
     const a = rayG.attributes.position, g = dir({ alt: 0, az: h.az }, V.v).multiplyScalar(DOME);   // pion: Słońce → horyzont, i kierunek po ziemi
     a.setXYZ(0, ball.position.x, ball.position.y, ball.position.z); a.setXYZ(1, g.x, 0, g.z); a.setXYZ(2, g.x, 0, g.z); a.setXYZ(3, g.x * 0.76, 0, g.z * 0.76); a.needsUpdate = true;
-    Lnow.pos.copy(ball.position); V.relabel(Lnow, play ? hhmm(ms) : 'TERAZ');
+    Lnow.pos.copy(ball.position); V.relabel(Lnow, play ? hhmm(ms) : 'teraz');
     moon.position.copy(md).multiplyScalar(DOME); moon.lookAt(0, 0, 0); moon.rotateY(-Math.PI / 2); mU.s.value.copy(sd); mU.o.value = mix(0.5, 1, night) * (m.alt < -1 ? 0.35 : 1);
     Lmoon.show = m.alt > 0; Lmoon.pos.copy(moon.position);
     if (ts - hudAt > (play ? 90 : 400)) {
       hudAt = ts;
-      setText(mode, play ? 'PRZEBIEG DNIA' : 'SŁOŃCE NA ŻYWO'); setText(clock, '· ' + (play ? hhmm(ms) : new Date(ms).toLocaleTimeString('pl-PL')) + (P.own ? '' : ' · Warszawa'));
-      setHTML(hud, '<b>' + skyPhase(h.alt) + '</b><br>WYSOKOŚĆ <b>' + (h.alt < 0 ? '−' : '') + pl(Math.abs(h.alt), 1) + '°</b><br>AZYMUT <b>' + Math.round(h.az) % 360 + '° ' + COMPASS[Math.round(h.az / 22.5) % 16] + '</b>');
+      setText(mode, play ? 'Przebieg dnia' : 'Słońce na żywo'); setText(clock, '· ' + (play ? hhmm(ms) : new Date(ms).toLocaleTimeString('pl-PL')) + (P.own ? '' : ' · Warszawa'));
+      setHTML(hud, '<b>' + skyPhase(h.alt) + '</b><br>Wysokość <b>' + (h.alt < 0 ? '−' : '') + pl(Math.abs(h.alt), 1) + '°</b><br>Azymut <b>' + Math.round(h.az) % 360 + '° ' + COMPASS[Math.round(h.az / 22.5) % 16] + '</b>');
     }
   }
   V.play = f => { play = { t: f }; }; V.sunTest = { stop };

@@ -22,14 +22,14 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://chronosfera.com.pl/#strona","name":"Chronosfera","alternateName":"chronosfera.com.pl","url":"https://chronosfera.com.pl/","inLanguage":"pl-PL","description":"Odliczania, Układ Słoneczny w 3D, stacja ISS na żywo i Ziemia w liczbach."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#080a10;--card:rgba(255,255,255,0.03);--card-border:rgba(255,255,255,0.07);
   --gold:#c9a84c;--gold2:#e8c96d;--gold-dim:rgba(201,168,76,0.15);
   --text:#e8e4dc;--text-dim:rgba(232,228,220,0.45);
   --accent:#4c7bc9;--red:#c94c4c;--green:#4cc97a;--purple:#8a6cc9;
-  --mono:'Space Mono',monospace;--serif:'Cormorant Garamond',serif;--sans:'DM Sans',sans-serif;
+  --mono:'DM Sans',sans-serif;--serif:'Cormorant Garamond',serif;--sans:'DM Sans',sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
@@ -741,54 +741,6 @@ footer{text-align:center;padding:40px 24px 60px;font-family:var(--mono);font-siz
 .volcano-desc{font-size:12px;color:var(--text-dim);line-height:1.6;}
 .volcano-last{font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.2);margin-top:6px;letter-spacing:.08em;}
 
-/* ─── EARTHQUAKE MAP ───────────────────────────────────── */
-.quake-section{margin-bottom:56px;}
-.quake-box{background:var(--card);border:1px solid var(--card-border);border-radius:20px;overflow:hidden;position:relative;}
-.quake-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#c9774c,#c94c4c);}
-.quake-header{padding:20px 24px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
-.quake-status{font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:.12em;display:flex;align-items:center;gap:6px;}
-.quake-count{font-family:var(--mono);font-size:1.2rem;font-weight:700;color:var(--text);margin-left:auto;}
-.quake-map-wrap{padding:16px 20px;position:relative;}
-#quakeCanvas{display:block;width:100%;border-radius:12px;cursor:crosshair;background:#060810;}
-.quake-tooltip{position:absolute;background:rgba(8,10,20,.95);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:8px 12px;font-family:var(--mono);font-size:11px;color:var(--text);pointer-events:none;display:none;z-index:10;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.5);}
-.quake-legend{display:flex;gap:16px;padding:0 20px 16px;flex-wrap:wrap;}
-.quake-leg{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--text-dim);}
-.quake-leg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
-.quake-list{border-top:1px solid var(--card-border);max-height:220px;overflow-y:auto;}
-.quake-list::-webkit-scrollbar{width:3px;}.quake-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:99px;}
-.quake-item{display:flex;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid rgba(255,255,255,.04);transition:background .15s;}
-.quake-item:hover{background:rgba(255,255,255,.03);}
-.quake-mag{font-family:var(--mono);font-size:.9rem;font-weight:700;min-width:36px;text-align:center;}
-.quake-place{font-size:12px;color:var(--text);flex:1;}
-.quake-time{font-family:var(--mono);font-size:10px;color:var(--text-dim);white-space:nowrap;}
-
-/* ─── AIR QUALITY ──────────────────────────────────────── */
-.aqi-section{margin-bottom:56px;}
-.aqi-box{background:var(--card);border:1px solid var(--card-border);border-radius:20px;overflow:hidden;position:relative;}
-.aqi-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--aqi-color,#4cc97a);}
-.aqi-layout{display:grid;grid-template-columns:auto 1fr;gap:0;}
-.aqi-gauge-col{padding:32px 28px;border-right:1px solid var(--card-border);display:flex;flex-direction:column;align-items:center;gap:12px;}
-.aqi-gauge{position:relative;width:140px;height:140px;}
-.aqi-gauge canvas{display:block;}
-.aqi-gauge-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;}
-.aqi-gauge-val{font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--text);display:block;line-height:1;}
-.aqi-gauge-lbl{font-family:var(--mono);font-size:9.5px;color:var(--text-dim);letter-spacing:.12em;display:block;margin-top:2px;}
-.aqi-category{font-family:var(--sans);font-size:13px;font-weight:500;text-align:center;}
-.aqi-info-col{padding:24px 28px;display:flex;flex-direction:column;gap:14px;}
-.aqi-location{font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:.12em;margin-bottom:2px;}
-.aqi-pollutants{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.aqi-poll{background:rgba(255,255,255,.035);border-radius:10px;padding:10px 12px;}
-.aqi-poll-name{font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;}
-.aqi-poll-val{font-family:var(--mono);font-size:1rem;font-weight:700;color:var(--text);margin-top:2px;}
-.aqi-advice{background:rgba(255,255,255,.025);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--text-dim);line-height:1.6;}
-.aqi-advice strong{color:var(--text);}
-.aqi-source{font-family:var(--mono);font-size:9.5px;color:rgba(255,255,255,.15);letter-spacing:.1em;margin-top:auto;}
-.aqi-fetch-btn{background:rgba(76,201,122,.12);border:1px solid rgba(76,201,122,.3);color:var(--green);padding:9px 18px;border-radius:8px;font-family:var(--mono);font-size:10px;letter-spacing:.15em;cursor:pointer;transition:all .2s;}
-.aqi-fetch-btn:hover{background:rgba(76,201,122,.25);}
-.aqi-placeholder{padding:48px 28px;text-align:center;font-family:var(--mono);font-size:12px;color:var(--text-dim);letter-spacing:.12em;display:flex;flex-direction:column;align-items:center;gap:16px;}
-@media(max-width:680px){.moon-info-grid{grid-template-columns:1fr;}.aqi-layout{grid-template-columns:1fr;}.aqi-gauge-col{border-right:none;border-bottom:1px solid var(--card-border);}.aqi-pollutants{grid-template-columns:1fr 1fr;}}
-
-
 /* ─── SCIENCE TAB ───────────────────────────────────────── */
 .sci-hero {
   background: linear-gradient(135deg, rgba(20,10,40,0.95), rgba(8,10,20,0.98));
@@ -1251,12 +1203,8 @@ html.is-mobile .iss-pass-grid { grid-template-columns: repeat(2, 1fr); }
 
 html.is-mobile .volcano-grid { grid-template-columns: 1fr; }
 
-html.is-mobile .quake-list .quake-item { padding: 8px 14px; }
-html.is-mobile .quake-place { font-size: 11px; }
 
 
-html.is-mobile .aqi-layout { grid-template-columns: 1fr; }
-html.is-mobile .aqi-gauge-col { border-right: none; border-bottom: 1px solid var(--card-border); }
 
 
 html.is-mobile .disc-title { font-size: 1.2rem; }
@@ -1331,63 +1279,6 @@ html.is-tablet .ss-planets-grid { grid-template-columns: repeat(2, 1fr); }
 .info-btn.active .info-tooltip {
   display: block;
   animation: tooltipIn .2s cubic-bezier(.16,1,.3,1) forwards;
-}
-
-
-/* ── LEAFLET MAP OVERRIDES ─────────────────────────────── */
-.leaflet-container { background: #020812 !important; }
-.leaflet-control-attribution { display: none !important; }
-.leaflet-control-zoom a {
-  background: rgba(8,10,24,0.9) !important;
-  border: 1px solid rgba(76,123,201,0.3) !important;
-  color: rgba(255,255,255,0.5) !important;
-}
-.leaflet-control-zoom a:hover { color: #fff !important; }
-.quake-map-div { height: 340px; border-radius: 0; }
-
-/* ISS marker */
-.iss-dot {
-  width: 14px; height: 14px; border-radius: 50%;
-  background: #4cc97a; border: 2px solid #fff;
-  box-shadow: 0 0 0 4px rgba(76,201,122,0.3), 0 0 20px rgba(76,201,122,0.5);
-  animation: issPulse 2s ease-in-out infinite;
-}
-@keyframes issPulse {
-  0%,100%{ box-shadow:0 0 0 4px rgba(76,201,122,0.3),0 0 20px rgba(76,201,122,0.4); }
-  50%     { box-shadow:0 0 0 8px rgba(76,201,122,0.1),0 0 30px rgba(76,201,122,0.7); }
-}
-.iss-dot-label {
-  font-family: 'Space Mono', monospace; font-size: 10px;
-  color: #4cc97a; white-space: nowrap;
-  text-shadow: 0 0 8px rgba(76,201,122,0.8);
-  margin-top: 2px; text-align: center;
-}
-
-/* User location marker */
-.user-dot {
-  width: 10px; height: 10px; border-radius: 50%;
-  background: #c9a84c; border: 2px solid rgba(255,255,255,0.6);
-  box-shadow: 0 0 10px rgba(201,168,76,0.6);
-}
-
-/* Quake tooltip */
-.quake-popup .leaflet-popup-content-wrapper {
-  background: rgba(6,8,20,0.95);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 8px; color: var(--text);
-  font-family: 'Space Mono', monospace; font-size: 11px;
-}
-.quake-popup .leaflet-popup-tip { background: rgba(6,8,20,0.95); }
-
-
-/* Dark map filter — inverts OSM tiles to dark style */
-.dark-map-tiles {
-  filter: invert(100%) hue-rotate(180deg) brightness(0.75) contrast(1.1) saturate(0.6) !important;
-}
-/* Counter-invert markers so they stay correct color */
-.leaflet-marker-pane,
-.leaflet-popup-pane {
-  filter: invert(100%) hue-rotate(180deg);
 }
 
 
@@ -1704,9 +1595,6 @@ html.is-tablet .ss-planets-grid { grid-template-columns: repeat(2, 1fr); }
 @keyframes tbdTipIn{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:none;}}
 @media (prefers-reduced-motion:reduce){.tbd-btn{animation:none;}}
 </style>
-  <!-- Leaflet.js for ISS + Earthquake maps -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style id="chronos-fx-css">
 /* ═══════════════════════════════════════════════════════════
    CHRONOSFERA FX — warstwa efektów wizualnych
@@ -1857,7 +1745,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 /* ── Karty: szkło, fazowana krawędź, światło podążające za kursorem ── */
 .card,.year-hero,.add-form,.life-box,.clock-card,.bio-clock-box,.sun-box,.fact-card,.time-machine-card,
 .wc-card,.featured-box,.record-card,.threat-card,.wonders-wrap,.moon-big-box,.volcano-card,
-.quake-box,.aqi-box,.dna-box,.med-card,.body-card,.disc-wrap,.sci-live-card,.ss-hero-card,.ss-planet-card,.ss-fact-card,
+.dna-box,.med-card,.body-card,.disc-wrap,.sci-live-card,.ss-hero-card,.ss-planet-card,.ss-fact-card,
 .iss-hero-card,.iss-pass-box,.iss-crew-card,.iss-fact,.about-stat-card,.about-feature,.sim-info-card,.hist-card{
   position:relative;--mx:-999px;--my:-999px;
   background:
@@ -1880,7 +1768,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .card::after,.year-hero::after,.add-form::after,.life-box::after,.clock-card::after,.bio-clock-box::after,
 .sun-box::after,.fact-card::after,.time-machine-card::after,.wc-card::after,
 .featured-box::after,.record-card::after,.threat-card::after,.wonders-wrap::after,.moon-big-box::after,.volcano-card::after,
-.quake-box::after,.aqi-box::after,.dna-box::after,.med-card::after,.body-card::after,.disc-wrap::after,.sci-live-card::after,
+.dna-box::after,.med-card::after,.body-card::after,.disc-wrap::after,.sci-live-card::after,
 .ss-hero-card::after,.ss-planet-card::after,.ss-fact-card::after,.iss-hero-card::after,.iss-pass-box::after,.iss-crew-card::after,
 .iss-fact::after,.about-stat-card::after,.about-feature::after,.sim-info-card::after,.hist-card::after{
   content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;z-index:1;opacity:1;
@@ -1898,7 +1786,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 /* kolorowe paski akcentu świecą do wnętrza karty jak listwa LED */
 .card::before,.year-hero::before,.life-box::before,.clock-card::before,.bio-clock-box::before,.sun-box::before,
 .fact-card::before,.time-machine-card::before,.wc-card::before,.featured-box::before,.record-card::before,
-.threat-card::before,.wonders-wrap::before,.moon-big-box::before,.volcano-card::before,.quake-box::before,.aqi-box::before,
+.threat-card::before,.wonders-wrap::before,.moon-big-box::before,.volcano-card::before,
 .dna-box::before,.med-card::before,.body-card::before,.disc-wrap::before,.sci-live-card::before,.ss-hero-card::before,
 .ss-planet-card::before,.iss-hero-card::before,.iss-pass-box::before,.iss-crew-card::before,.about-stat-card::before{
   box-shadow:0 0 18px 1px color-mix(in srgb,var(--glow) 70%,transparent),0 0 46px 6px color-mix(in srgb,var(--glow) 22%,transparent);
@@ -1908,16 +1796,16 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .record-card{--glow:var(--rc,#c9a84c);}   .threat-card{--glow:var(--tc,#c94c4c);}  .volcano-card{--glow:var(--vc,#c94c4c);}
 .med-card{--glow:var(--mc,#8a6cc9);}      .body-card{--glow:var(--bc,#c94c7a);}    .sci-live-card{--glow:var(--sc,#8a6cc9);}
 .ss-hero-card{--glow:var(--sc,#c9a84c);}  .ss-planet-card{--glow:var(--pc,#c9a84c);} .iss-hero-card{--glow:var(--ic,#4cc97a);}
-.iss-crew-card{--glow:var(--cc,#4cc97a);} .about-stat-card{--glow:var(--sc,#c9a84c);} .aqi-box{--glow:var(--aqi-color,#4cc97a);}
+.iss-crew-card{--glow:var(--cc,#4cc97a);} .about-stat-card{--glow:var(--sc,#c9a84c);}
 .fact-card{--glow:var(--fc,#c9a84c);}     .ss-fact-card,.iss-fact,.about-feature{--glow:var(--fc,#4c7bc9);}
 .hist-card{--glow:var(--hc,#c9a84c);}     .clock-card{--glow:#c9a84c;}             .iss-pass-box{--glow:#4cc97a;}
-.moon-big-box{--glow:#8fa6d8;} .sun-box{--glow:#e0a440;} .quake-box{--glow:#c9774c;} .dna-box,.disc-wrap{--glow:#8a6cc9;}
+.moon-big-box{--glow:#8fa6d8;} .sun-box{--glow:#e0a440;} .dna-box,.disc-wrap{--glow:#8a6cc9;}
 .year-hero,.life-box,.time-machine-card{--glow:#6d8fe0;}
 
 /* ── Świecące liczby ─────────────────────────────────────── */
 .digit-val{text-shadow:0 2px 10px rgba(0,0,0,.6),0 0 22px rgba(201,168,76,.18);
   text-shadow:0 2px 10px rgba(0,0,0,.6),0 0 22px color-mix(in srgb,var(--accent-color,#c9a84c) 42%,transparent);}
-.wc-val,.iss-hero-val,.about-stat-val,.about-age-val,.iss-pass-val,.aqi-poll-val{
+.wc-val,.iss-hero-val,.about-stat-val,.about-age-val,.iss-pass-val{
   text-shadow:0 0 20px rgba(255,255,255,.12),0 2px 8px rgba(0,0,0,.55);}
 .about-age-val{text-shadow:0 0 26px rgba(201,168,76,.45),0 2px 8px rgba(0,0,0,.55);}
 .section-title{color:#f4f0e8;text-shadow:0 0 42px rgba(150,180,255,.18);}
@@ -2244,6 +2132,7 @@ button:hover>.ball,button.active>.ball,.ball.on{animation-play-state:running;}
 <link rel="stylesheet" href="css/sylwester.css?v=2">
 <link rel="stylesheet" href="css/kosmos.css?v=1">
 <link rel="stylesheet" href="css/pory.css?v=1">
+<link rel="stylesheet" href="css/sejsm.css?v=1">
 <script>(d=>{if((d.getMonth()===11&&d.getDate()>=29)||(d.getMonth()===0&&d.getDate()<=5))document.documentElement.classList.add("sylwester")})(new Date())</script>
 <link rel="preload" as="fetch" href="img/tlo/gwiazdy.bin" crossorigin>
 <link rel="preload" as="image" href="img/tlo/miasta.webp">
@@ -2318,8 +2207,7 @@ html.rl-on .digit-val.tick{transform:none;}
     }
     function managed(c) {
       if (c.__hd !== undefined) return c.__hd;
-      var ok = !!(c.isConnected && !EXCLUDE[c.id] && !c.hasAttribute('data-nohd') &&
-                 !(c.closest && c.closest('.leaflet-container')));
+      var ok = !!(c.isConnected && !EXCLUDE[c.id] && !c.hasAttribute('data-nohd'));
       c.__hd = ok;
       if (ok) {
         c.__lw = dW.get.call(c); c.__lh = dH.get.call(c);
@@ -2350,6 +2238,7 @@ html.rl-on .digit-val.tick{transform:none;}
   } catch (e) { console.warn('[CHRONOSFERA HD]', e); }
 })();
 </script>
+<link rel="stylesheet" href="css/okna.css?v=1">
 </head>
 <body>
 <div id="fxSplash" aria-hidden="true"></div>
@@ -2397,7 +2286,7 @@ html.rl-on .digit-val.tick{transform:none;}
   </div>
 </header>
 
-<div class="now-bar"><div class="container">TERAZ: <span id="nowTime">—</span><small class="niebo-opis no-roll" id="nieboOpis"></small></div></div>
+<div class="now-bar"><div class="container"><span id="nowTime">—</span><small class="niebo-opis no-roll" id="nieboOpis"></small></div></div>
 
 
 <nav class="tab-nav" aria-label="Zakładki">
@@ -2520,7 +2409,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <div class="year-glow"></div>
     <div>
       <div class="year-title">Rok <span id="yrNum">2026</span> — jak daleko?</div>
-      <div class="year-sub">// postęp bieżącego roku</div>
+      <div class="year-sub">postęp bieżącego roku</div>
       <div class="year-stats" id="yrStats"></div>
     </div>
     <div class="arc-wrap"><div class="arc-box">
@@ -2532,7 +2421,7 @@ html.rl-on .digit-val.tick{transform:none;}
         <defs><linearGradient id="yrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#4c7bc9"/>
         </linearGradient></defs>
-        <text x="80" y="94" font-family="Space Mono" font-size="8" fill="rgba(232,228,220,0.45)" text-anchor="middle">MINĘŁO</text>
+        <text x="80" y="94" font-family="DM Sans" font-size="11" fill="rgba(240,236,228,0.7)" text-anchor="middle">minęło</text>
       </svg>
       <div class="arc-pct" id="yrPct">0%</div></div>
     </div>
@@ -2552,7 +2441,7 @@ html.rl-on .digit-val.tick{transform:none;}
   <section class="kp-wrap no-roll" id="kpWrap">
     <div class="section-head">
       <h2 class="section-title">Twoja kosmiczna podróż</h2>
-      <p class="section-sub">// Nawet gdy siedzisz nieruchomo, lecisz przez kosmos. Liczymy od otwarcia strony</p>
+      <p class="section-sub">Nawet gdy siedzisz nieruchomo, lecisz przez kosmos. Liczymy od otwarcia strony</p>
     </div>
     <div class="c3-view kp-view" id="kpView">
       <canvas id="kpCanvas" data-nohd tabindex="0" aria-label="Układ Słoneczny lecący przez Galaktykę, widok trójwymiarowy"></canvas>
@@ -2603,7 +2492,7 @@ html.rl-on .digit-val.tick{transform:none;}
         </div>
       </span>
     </h2>
-    <p class="section-sub">// Daty, które kształtują historię</p>
+    <p class="section-sub">Daty, które kształtują historię</p>
   </div>
   <div class="filter-bar">
     <div class="search-wrap"><span class="search-icon">⌕</span>
@@ -2620,17 +2509,17 @@ html.rl-on .digit-val.tick{transform:none;}
   <!-- CUSTOM -->
   <div class="section-head">
     <h2 class="section-title">Twoje odliczenia</h2>
-    <p class="section-sub">// Własne chwile</p>
+    <p class="section-sub">Własne chwile</p>
   </div>
   <div class="grid" id="customGrid"></div>
 
   <!-- ADD FORM -->
   <section class="add-section">
-    <div class="section-head"><h2 class="section-title">Dodaj odliczenie</h2><p class="section-sub">// Stwórz własne</p></div>
+    <div class="section-head"><h2 class="section-title">Dodaj odliczenie</h2><p class="section-sub">Stwórz własne</p></div>
     <div class="add-form">
       <div class="mode-toggle" onclick="toggleMode()">
         <div class="toggle-sw" id="modeSw"></div>
-        <label id="modeLabel">TRYB: ODLICZ DO DATY (przyszłość)</label>
+        <label id="modeLabel">Odlicz do daty, która nadejdzie</label>
       </div>
       <div class="form-grid">
         <div class="form-field full"><label>Nazwa wydarzenia</label>
@@ -2656,7 +2545,7 @@ html.rl-on .digit-val.tick{transform:none;}
   <section class="life-section">
     <div class="section-head">
       <h2 class="section-title">Kalkulator życia</h2>
-      <p class="section-sub">// Twoja kosmiczna podróż</p>
+      <p class="section-sub">Twoja kosmiczna podróż</p>
     </div>
     <div class="life-box">
       <div class="life-input-row">
@@ -2666,7 +2555,7 @@ html.rl-on .digit-val.tick{transform:none;}
           <input type="number" id="lifeExp" value="80" min="40" max="130" style="max-width:110px;"></div>
         <button class="life-btn" onclick="calcLife()">Oblicz →</button>
       </div>
-      <div id="lifeResult"><div class="life-placeholder">← WPISZ DATĘ URODZENIA I KLIKNIJ OBLICZ</div></div>
+      <div id="lifeResult"><div class="life-placeholder">Wpisz datę urodzenia i kliknij Oblicz</div></div>
     </div>
   </section>
 
@@ -2678,13 +2567,13 @@ html.rl-on .digit-val.tick{transform:none;}
   <section class="apod-section">
     <div class="section-head">
       <h2 class="section-title">NASA · Zdjęcie Dnia</h2>
-      <p class="section-sub">// Astronomy Picture of the Day — codziennie nowe zdjęcie kosmosu</p>
+      <p class="section-sub">Astronomy Picture of the Day — codziennie nowe zdjęcie kosmosu</p>
     </div>
     <div class="apod-card" id="apodCard">
       <!-- Loading state -->
       <div class="apod-loading" id="apodLoading">
         <div class="apod-loading-spinner"></div>
-        <div style="font-family:var(--mono);font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:.18em;">ŁĄCZENIE Z NASA API</div>
+        <p class="okno-info">Pobieram zdjęcie z NASA</p>
       </div>
       <!-- Image (hidden until loaded) -->
       <div id="apodMedia" style="display:none"></div>
@@ -2715,7 +2604,7 @@ html.rl-on .digit-val.tick{transform:none;}
   <section class="moon-section">
     <div class="section-head">
       <h2 class="section-title">Faza Księżyca</h2>
-      <p class="section-sub">// Aktualny stan naszego naturalnego satelity</p>
+      <p class="section-sub">Aktualny stan naszego naturalnego satelity</p>
     </div>
     <div class="moon-big-box">
       <div class="moon-layout">
@@ -2768,7 +2657,7 @@ html.rl-on .digit-val.tick{transform:none;}
   <section class="clocks-section">
     <div class="section-head">
       <h2 class="section-title">Zegary świata</h2>
-      <p class="section-sub">// Czas we wszystkich strefach</p>
+      <p class="section-sub">Czas we wszystkich strefach</p>
     </div>
     <div class="clocks-scroll" id="clocksGrid"></div>
   </section>
@@ -2779,7 +2668,7 @@ html.rl-on .digit-val.tick{transform:none;}
   <section class="bio-clock-section">
     <div class="section-head">
       <h2 class="section-title">Zegar biologiczny</h2>
-      <p class="section-sub">// Twoje ciało od otwarcia strony</p>
+      <p class="section-sub">Twoje ciało od otwarcia strony</p>
     </div>
     <div class="bio-clock-box">
       <div class="bio-config">
@@ -2857,7 +2746,7 @@ html.rl-on .digit-val.tick{transform:none;}
   <section class="facts-section">
     <div class="section-head">
       <h2 class="section-title">Wehikuł wiedzy</h2>
-      <p class="section-sub">// Ciekawostki i wehikuł czasu</p>
+      <p class="section-sub">Ciekawostki i wehikuł czasu</p>
     </div>
     <div class="facts-layout">
       <!-- Rolling fact -->
@@ -2880,7 +2769,7 @@ html.rl-on .digit-val.tick{transform:none;}
           <span style="font-size:22px">⏳</span>
           <div>
             <div class="tm-title">Wehikuł czasu</div>
-            <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:.15em;">WAŻNE CHWILE Z HISTORII</div>
+            <div style="font-family:var(--mono);font-size:13.5px;color:var(--text-dim);">Ważne chwile z historii</div>
           </div>
           <button class="tm-spin-btn" onclick="spinTimeMachine()">⚡ Nowe</button>
         </div>
@@ -2900,7 +2789,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <div class="earth-hero">
       <div class="earth-hero-glow"></div>
       <div class="earth-hero-title">Ziemia w liczbach — dziś</div>
-      <div class="earth-hero-sub">// Od początku doby (00:00 lokalnego czasu)</div>
+      <div class="earth-hero-sub">Od początku doby (00:00 lokalnego czasu)</div>
       <div class="earth-hero-grid">
         <div class="earth-hero-stat"><div class="earth-hero-val" id="wh_births">—</div><div class="earth-hero-label">Narodziny dziś</div></div>
         <div class="earth-hero-stat"><div class="earth-hero-val" id="wh_deaths">—</div><div class="earth-hero-label">Zgony dziś</div></div>
@@ -2917,24 +2806,24 @@ html.rl-on .digit-val.tick{transform:none;}
   <section class="sun-section">
     <div class="section-head">
       <h2 class="section-title">Słońce nad horyzontem</h2>
-      <p class="section-sub">// Wschód, zachód i złota godzina dla Twojej lokalizacji</p>
+      <p class="section-sub">Wschód, zachód i złota godzina dla Twojej lokalizacji</p>
     </div>
     <div class="sun-box">
       <div class="sun-top">
         <span style="font-size:22px">📍</span>
         <div>
           <div class="sun-location" id="sunLocLabel">Kliknij aby pobrać lokalizację</div>
-          <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:.1em;margin-top:2px;" id="sunCoords">—</div>
+          <div style="font-family:var(--mono);font-size:13.5px;color:var(--text-dim);margin-top:2px;" id="sunCoords">—</div>
         </div>
         <button class="sun-location-btn" onclick="requestSunLocation()">📍 Moja lokalizacja</button>
         <div class="golden-badge" id="goldenBadge" style="display:none">
-          <span class="live-dot"></span> ZŁOTA GODZINA
+          <span class="live-dot"></span> Złota godzina
         </div>
       </div>
       <div class="c3-view c3-sun" id="c3Sun">
         <canvas id="sunCanvas" data-nohd aria-label="Trójwymiarowa droga Słońca po niebie nad Twoją okolicą"></canvas>
         <div class="c3-labels" id="c3SunLabels"></div>
-        <div class="fx-g-hud tl"><span class="fx-live"></span><span id="c3SunMode">SŁOŃCE NA ŻYWO</span> <em id="c3SunClock"></em></div>
+        <div class="fx-g-hud tl"><span class="fx-live"></span><span id="c3SunMode">Słońce na żywo</span> <em id="c3SunClock"></em></div>
         <div class="fx-g-hud tr" id="c3SunHud"></div>
         <div class="lg fx-g-ctrl gl-cap"><span class="lg-fx"></span>
           <button type="button" id="c3SunDay">▶ Cały dzień</button>
@@ -2958,7 +2847,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <!-- INTERNET COUNTERS -->
     <div class="wc-section">
       <h2 class="wc-section-title">Internet na żywo</h2>
-      <p class="wc-section-sub">// Od otwarcia tej strony</p>
+      <p class="wc-section-sub">Od otwarcia tej strony</p>
       <div class="wc-grid">
         <div class="wc-card" style="--wc-color:#4c7bc9">
           <div class="wc-card-glow"></div>
@@ -3014,7 +2903,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <!-- PEOPLE & PLANET -->
     <div class="wc-section">
       <h2 class="wc-section-title">Ludzie i planeta</h2>
-      <p class="wc-section-sub">// Od otwarcia tej strony</p>
+      <p class="wc-section-sub">Od otwarcia tej strony</p>
       <div class="wc-grid">
         <div class="wc-card" style="--wc-color:#4cc97a">
           <div class="wc-card-glow"></div>
@@ -3086,7 +2975,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <!-- KALENDARZ NATURY (js/pory.js, css/pory.css) -->
     <div class="section-head">
       <h2 class="section-title">Kalendarz natury</h2>
-      <p class="section-sub">// Co dzieje się teraz w przyrodzie</p>
+      <p class="section-sub">Co dzieje się teraz w przyrodzie</p>
     </div>
     <section class="pr-wrap no-roll" id="prWrap">
       <div class="c3-view pr-view" id="prView">
@@ -3130,7 +3019,7 @@ html.rl-on .digit-val.tick{transform:none;}
     ══════════════════════════════════════ -->
     <div class="section-head">
       <h2 class="section-title">Rekordy Ziemi</h2>
-      <p class="section-sub">// Ekstremalne wartości naszej planety</p>
+      <p class="section-sub">Ekstremalne wartości naszej planety</p>
     </div>
     <div class="earth-records-grid">
       <div class="record-card" style="--rc:#c9a84c">
@@ -3188,7 +3077,7 @@ html.rl-on .digit-val.tick{transform:none;}
     ══════════════════════════════════════ -->
     <div class="section-head">
       <h2 class="section-title">Monitoring zagrożeń</h2>
-      <p class="section-sub">// Stan kluczowych wskaźników planetarnych</p>
+      <p class="section-sub">Stan kluczowych wskaźników planetarnych</p>
     </div>
     <div class="threats-grid">
       <div class="threat-card" style="--tc:#c94c4c">
@@ -3252,7 +3141,7 @@ html.rl-on .digit-val.tick{transform:none;}
     ══════════════════════════════════════ -->
     <div class="section-head">
       <h2 class="section-title">Oceany świata</h2>
-      <p class="section-sub">// 71% powierzchni Ziemi pokrywa woda</p>
+      <p class="section-sub">71% powierzchni Ziemi pokrywa woda</p>
     </div>
     <div class="oceans-grid">
       <div class="ocean-card">
@@ -3290,9 +3179,9 @@ html.rl-on .digit-val.tick{transform:none;}
         <div class="ocean-stat">Udział w wodach: <strong>4%</strong></div>
         <div class="ocean-depth-bar"><div class="ocean-depth-fill" style="width:51%"></div></div>
       </div>
-      <div class="ocean-card" style="background:linear-gradient(135deg,rgba(10,30,15,.8),rgba(8,10,20,.95));border-color:rgba(76,201,122,.15)">
-        <div class="ocean-name" style="font-size:1rem">💧 Ciekawostka</div>
-        <div class="ocean-stat" style="margin-top:8px;line-height:1.7;font-style:italic;color:var(--text-dim)">Gdyby wszystkie oceany wyparować, zostałaby warstwa soli grubości <strong style="color:#a0c8ff">~45 metrów</strong> na całej Ziemi.</div>
+      <div class="ocean-card sol">
+        <div class="ocean-name">Sól po oceanach</div>
+        <div class="sol-v">~45 m</div><p class="threat-desc">Tak gruba warstwa soli pokryłaby całą Ziemię, gdyby wszystkie oceany wyparowały.</p>
       </div>
     </div>
 
@@ -3301,7 +3190,7 @@ html.rl-on .digit-val.tick{transform:none;}
     ══════════════════════════════════════ -->
     <div class="section-head">
       <h2 class="section-title">Cuda natury</h2>
-      <p class="section-sub">// Najważniejsze ekosystemy i formacje</p>
+      <p class="section-sub">Najważniejsze ekosystemy i formacje</p>
     </div>
     <div class="wonders-wrap">
       <div class="wonder-timeline">
@@ -3345,53 +3234,64 @@ html.rl-on .digit-val.tick{transform:none;}
     ══════════════════════════════════════ -->
     <div class="section-head" style="margin-top:8px;">
       <h2 class="section-title">Aktywne wulkany</h2>
-      <p class="section-sub">// Najaktywniejsze wulkany świata · poziomy alertów orientacyjne</p>
+      <p class="section-sub">Najaktywniejsze wulkany świata · poziomy alertów orientacyjne</p>
     </div>
     <div class="volcano-section">
       <div class="volcano-grid" id="volcanoGrid"></div>
     </div>
 
-    <!-- ══════════════════════════════════════
-         TRZĘSIENIA ZIEMI — USGS LIVE
-    ══════════════════════════════════════ -->
+    <!-- TRZĘSIENIA ZIEMI (js/sejsm.js, css/sejsm.css) -->
     <div class="section-head">
       <h2 class="section-title">Trzęsienia ziemi</h2>
-      <p class="section-sub">// Ostatnie 24h — dane na żywo z USGS</p>
+      <p class="section-sub">Cały świat na żywo, nowe wstrząsy pojawiają się same</p>
     </div>
-    <div class="quake-section">
-      <div class="quake-box">
-        <div class="quake-header">
-          <div>
-            <div style="font-family:var(--serif);font-size:1.2rem;font-weight:300;">Mapa sejsmiczna</div>
-            <div class="quake-status"><span class="live-dot"></span> Ostatnie 24 godziny — USGS live</div>
+    <section class="sj-wrap no-roll">
+      <div class="c3-view sj-view" id="sjView">
+        <canvas id="sjCanvas" data-nohd tabindex="0" aria-label="Glob z trzęsieniami ziemi, widok trójwymiarowy"></canvas>
+        <div class="c3-labels" id="sjLabels"></div>
+        <div class="lg gl-panel sj-hud" id="sjHud"><span class="lg-fx"></span><div class="gl-in">
+          <strong id="sjBig">—</strong><p id="sjSub">pobieram dane</p><dl id="sjDl"></dl>
+          <div class="sj-acts"><button class="gl-btn" id="sjWave" hidden>Puść falę</button><button class="gl-btn" id="sjX" hidden>Zamknij</button></div>
+        </div></div>
+        <div class="sj-top">
+          <div class="lg"><span class="lg-fx"></span><div class="gl-seg" id="sjWin" role="group" aria-label="Okres"><button class="on" data-v="d" aria-pressed="true">24 godziny</button><button data-v="w" aria-pressed="false">7 dni</button></div></div>
+          <div class="lg sj-zoom"><span class="lg-fx"></span><div class="gl-seg"><button id="sjOut" aria-label="Oddal">−</button><button id="sjIn" aria-label="Przybliż">+</button></div></div>
+        </div>
+        <p class="sj-hint" id="sjHint">Obróć glob i kliknij świecący punkt</p>
+        <div class="lg gl-dock sj-dock"><span class="lg-fx"></span><div class="gl-in">
+          <div id="sjSl"></div><div class="gls-scale" id="sjScale"></div>
+          <div class="sj-row">
+            <div><button class="gl-btn on" id="sjLive" aria-pressed="true"><i></i>Na żywo</button><button class="gl-btn" id="sjPlay">Odtwórz</button><button class="gl-btn tg on" id="sjPl" aria-pressed="true">Płyty</button></div>
+            <div class="gl-seg" id="sjMode" role="group" aria-label="Widok"><button class="on" data-v="top" aria-pressed="true">Powierzchnia</button><button data-v="deep" aria-pressed="false">W głąb Ziemi</button></div>
           </div>
-          <div class="quake-count"><span id="quakeCount">—</span></div>
-        </div>
-        <div id="quakeLeafletMap" class="quake-map-div"></div>
-        <div class="quake-legend">
-          <div class="quake-leg"><div class="quake-leg-dot" style="background:#4cc97a"></div>M &lt; 2</div>
-          <div class="quake-leg"><div class="quake-leg-dot" style="background:#c9a84c"></div>M 2–4</div>
-          <div class="quake-leg"><div class="quake-leg-dot" style="background:#c9774c"></div>M 4–6</div>
-          <div class="quake-leg"><div class="quake-leg-dot" style="background:#c94c4c"></div>M 6+</div>
-        </div>
-        <div class="quake-list" id="quakeList">
-          <div style="padding:20px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--text-dim);">Ładowanie danych USGS...</div>
-        </div>
+        </div></div>
+        <div class="c3-msg" id="sjMsg"></div>
       </div>
-    </div>
+      <div class="sj-leg"><span><i style="width:7px;height:7px;background:#fff2c4"></i>do M 2,5</span><span><i style="width:9px;height:9px;background:#ffd76a"></i>2,5</span><span><i style="width:11px;height:11px;background:#ffa63f"></i>4</span><span><i style="width:13px;height:13px;background:#ff7a3c"></i>5</span><span><i style="width:16px;height:16px;background:#ff4b45"></i>6</span><span><i style="width:19px;height:19px;background:#ff4fa0"></i>7 i więcej</span><span><i class="pl"></i>granice płyt</span><p class="sj-state" id="sjState" role="status"><i></i><span id="sjStateT">Łączę się z USGS</span></p></div>
+      <p class="sj-note" id="sjNoteT">Większość trzęsień wypada na granicach płyt, bo tam ocierają się o siebie kawałki skorupy. Małych wstrząsów najwięcej widać w USA, bo tam USGS ma najgęstszą sieć czujników.</p>
+      <div class="sj-lists"><div><h3>Najsilniejsze</h3><ul id="sjTop"></ul></div><div><h3>Ostatnie</h3><ul id="sjNew"></ul></div></div>
+      <p class="sj-note">Dane: USGS. Granice płyt: P. Bird (2003), H. Ahlenius, Nordpil, <a href="https://opendatacommons.org/licenses/by/1-0/" target="_blank" rel="noopener">ODC-By</a>. Czasy dojścia fal policzone z modelu Ziemi IASP91, więc są przybliżone.</p>
+    </section>
 
-    <!-- ══════════════════════════════════════
-         JAKOŚĆ POWIETRZA AQI
-    ══════════════════════════════════════ -->
+    <!-- JAKOŚĆ POWIETRZA (js/powietrze.js, css/sejsm.css) -->
     <div class="section-head">
       <h2 class="section-title">Jakość powietrza</h2>
-      <p class="section-sub">// AQI dla Twojej lokalizacji — dane Open-Meteo / Copernicus CAMS</p>
+      <p class="section-sub">Teraz i na najbliższe trzy dni, odświeża się sama</p>
     </div>
-    <div class="aqi-section">
-      <div class="aqi-box" id="aqiBox">
-        <div id="aqiContent" style="padding:20px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--text-dim);">Ładowanie...</div>
+    <section class="pw-wrap no-roll" id="pwWrap">
+      <div class="pw-view" id="pwView">
+        <canvas id="pwCanvas" data-nohd role="img" aria-label="Miasto w takim powietrzu, jakie jest o wybranej godzinie"></canvas>
+        <div class="pw-h l"><p><span id="pwWhere">—</span>, <span id="pwWhen">teraz</span></p><p class="b"><i></i><span id="pwName">—</span></p><p id="pwTip"></p></div>
+        <div class="pw-h r"><p class="b" id="pwIdx">—</p><p>indeks europejski</p></div>
+        <div class="lg pw-dock"><span class="lg-fx"></span><div class="gl-in">
+          <div id="pwSl"></div><div class="gls-scale" id="pwScale"></div>
+          <div class="pw-row"><button class="gl-btn on" id="pwLive" aria-pressed="true"><i></i>Na żywo</button><p id="pwBest"></p></div>
+        </div></div>
       </div>
-    </div>
+      <div class="pw-nums" id="pwNums"></div>
+      <div class="pw-more"><p id="pwPy" hidden><span id="pwPyT"></span></p><p id="pwUv" hidden><span id="pwUvT"></span></p></div>
+      <div class="pw-foot"><p class="sj-note">Im więcej pyłu, tym gęstsza mgła nad miastem na obrazku. Kreska na paskach to zalecenie WHO dla średniej z całej doby, a dla ozonu z 8 godzin. To dane z modelu Copernicus CAMS przez Open-Meteo, a nie z czujnika na Twojej ulicy.</p><p class="sj-state" id="pwState" role="status"><i></i><span id="pwStateT">Pobieram dane</span></p></div>
+    </section>
 
   </div><!-- /pane_earth -->
 
@@ -3404,7 +3304,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <div class="sci-hero">
       <div class="sci-hero-glow"></div>
       <div class="sci-hero-title">Nauka & Zdrowie — od otwarcia strony</div>
-      <div class="sci-hero-sub">// Liczniki oparte na globalnych wskaźnikach naukowych</div>
+      <div class="sci-hero-sub">Liczniki oparte na globalnych wskaźnikach naukowych</div>
       <div class="sci-hero-grid">
         <div class="sci-hero-stat"><div class="sci-hero-val" id="sh_papers">—</div><div class="sci-hero-lbl">Prac naukowych opublikowanych</div></div>
         <div class="sci-hero-stat"><div class="sci-hero-val" id="sh_genes">—</div><div class="sci-hero-lbl">Mutacji DNA w komórkach ciała</div></div>
@@ -3418,14 +3318,14 @@ html.rl-on .digit-val.tick{transform:none;}
     <!-- DNA DOUBLE HELIX COUNTER -->
     <div class="section-head">
       <h2 class="section-title">Twoje DNA na żywo</h2>
-      <p class="section-sub">// Co dzieje się w Twoim ciele każdej sekundy</p>
+      <p class="section-sub">Co dzieje się w Twoim ciele każdej sekundy</p>
     </div>
     <div class="dna-section">
       <div class="dna-box">
         <div class="dna-layout">
           <div class="dna-helix-col">
             <canvas id="dnaCanvas" width="100" height="220"></canvas>
-            <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:.1em;text-align:center;">
+            <div style="font-family:var(--mono);font-size:13.5px;color:var(--text-dim);text-align:center;">
               Podwójna<br>helisa DNA
             </div>
           </div>
@@ -3465,7 +3365,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <!-- SCIENCE LIVE COUNTERS (session) -->
     <div class="section-head">
       <h2 class="section-title">Świat nauki na żywo</h2>
-      <p class="section-sub">// Od otwarcia tej strony</p>
+      <p class="section-sub">Od otwarcia tej strony</p>
     </div>
     <div class="sci-live-grid">
       <div class="sci-live-card" style="--sc:#4cc97a">
@@ -3515,7 +3415,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <!-- MEDICAL RECORDS -->
     <div class="section-head">
       <h2 class="section-title">Rekordy medyczne</h2>
-      <p class="section-sub">// Ekstrema ludzkiego ciała i medycyny</p>
+      <p class="section-sub">Ekstrema ludzkiego ciała i medycyny</p>
     </div>
     <div class="med-grid">
       <div class="med-card" style="--mc:#c94c7a">
@@ -3578,7 +3478,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <div class="body-section">
       <div class="section-head">
         <h2 class="section-title">Układy ciała</h2>
-        <p class="section-sub">// Fascynujące fakty o ludzkim organizmie</p>
+        <p class="section-sub">Fascynujące fakty o ludzkim organizmie</p>
       </div>
       <div class="body-layout">
         <div class="body-card" style="--bc:#c94c7a">
@@ -3623,7 +3523,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <!-- SCIENTIFIC DISCOVERIES -->
     <div class="section-head">
       <h2 class="section-title">Przełomowe odkrycia</h2>
-      <p class="section-sub">// Największe osiągnięcia nauki ostatnich dekad</p>
+      <p class="section-sub">Największe osiągnięcia nauki ostatnich dekad</p>
     </div>
     <div class="disc-wrap">
       <div class="disc-grid">
@@ -3702,7 +3602,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <!-- LIVE SOLAR SYSTEM MAP -->
     <div class="section-head">
       <h2 class="section-title">Mapa Układu Słonecznego</h2>
-      <p class="section-sub">// Model 3D · prawdziwe pozycje planet na żywo · odległości i rozmiary ściśnięte, żeby wszystko było widać</p>
+      <p class="section-sub">Model 3D · prawdziwe pozycje planet na żywo · odległości i rozmiary ściśnięte, żeby wszystko było widać</p>
     </div>
     <div class="ss-map-box">
       <div class="ss-map-top">
@@ -3719,7 +3619,7 @@ html.rl-on .digit-val.tick{transform:none;}
           <button type="button" id="c3SolarOut" aria-label="Oddal">－</button>
           <button type="button" id="c3SolarIn" aria-label="Przybliż">＋</button>
         </div>
-        <div class="fx-g-hint" id="c3SolarHint">PRZECIĄGNIJ = OBRÓT · SCROLL = ZOOM · KLIKNIJ PLANETĘ</div>
+        <div class="fx-g-hint" id="c3SolarHint">Przeciągnij, żeby obrócić · kliknij planetę</div>
         <div class="lg gl-panel sim-card ss-birth" id="ssBirth"><span class="lg-fx"></span><div class="gl-in">
           <button type="button" class="sim-card-x" onclick="ssPanel(false)" aria-label="Zamknij">✕</button>
           <strong id="ssBirthH"></strong><p id="ssBirthT"></p>
@@ -3754,14 +3654,14 @@ html.rl-on .digit-val.tick{transform:none;}
     <!-- PLANET CARDS -->
     <div class="section-head">
       <h2 class="section-title">Planety Układu Słonecznego</h2>
-      <p class="section-sub">// Kluczowe dane i aktualne odległości od Słońca</p>
+      <p class="section-sub">Kluczowe dane i aktualne odległości od Słońca</p>
     </div>
     <div class="ss-planets-grid" id="ssPlanetsGrid"></div>
 
     <!-- VOYAGER LIVE TRACKER -->
     <div class="section-head">
       <h2 class="section-title">Sondy kosmiczne — pozycja na żywo</h2>
-      <p class="section-sub">// Voyager 1 i 2 — najdalsze obiekty stworzone przez człowieka</p>
+      <p class="section-sub">Voyager 1 i 2 — najdalsze obiekty stworzone przez człowieka</p>
     </div>
     <div class="ss-voyager-box">
       <div class="ss-voyager-title">🚀 Voyager 1 — poza Układem Słonecznym</div>
@@ -3783,7 +3683,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <!-- SOLAR FACTS -->
     <div class="section-head">
       <h2 class="section-title">Ciekawostki kosmiczne</h2>
-      <p class="section-sub">// Fakty, które zapierają dech w piersiach</p>
+      <p class="section-sub">Fakty, które zapierają dech w piersiach</p>
     </div>
     <div class="ss-facts-grid">
       <div class="ss-fact-card" style="--fc:#c9a84c">
@@ -3866,7 +3766,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <!-- LIVE MAP -->
     <div class="section-head">
       <h2 class="section-title">Pozycja ISS na żywo</h2>
-      <p class="section-sub">// Prawdziwe położenie, Słońce i gwiazdy · obejrzyj Ziemię z orbity, podleć do stacji albo wyjrzyj przez okno Kopuły</p>
+      <p class="section-sub">Prawdziwe położenie, Słońce i gwiazdy · obejrzyj Ziemię z orbity, podleć do stacji albo wyjrzyj przez okno Kopuły</p>
     </div>
     <div class="fx-globe-box iss-box">
       <div class="c3-view c3-iss" id="issView" data-mode="globe">
@@ -3915,14 +3815,14 @@ html.rl-on .digit-val.tick{transform:none;}
       </div>
     </div>
     <div class="fx-globe-foot">
-      <span id="fxGLoc">📍 TWOJA LOKALIZACJA: —</span>
+      <span id="fxGLoc">📍 Twoja lokalizacja: —</span>
       <button type="button" onclick="issResetLocation()" title="Pobierz lokalizację ponownie">↺ Resetuj lokalizację</button>
     </div>
 
     <!-- NEXT PASS -->
     <div class="section-head">
       <h2 class="section-title">Następny przelot nad Tobą</h2>
-      <p class="section-sub">// Kiedy ISS pojawi się na niebie Twojej lokalizacji</p>
+      <p class="section-sub">Kiedy ISS pojawi się na niebie Twojej lokalizacji</p>
     </div>
     <div class="iss-pass-box">
       <div class="iss-pass-title">🌐 Przelot nad Twoją lokalizacją</div>
@@ -3955,16 +3855,16 @@ html.rl-on .digit-val.tick{transform:none;}
     <!-- CREW -->
     <div class="section-head">
       <h2 class="section-title">Załoga ISS</h2>
-      <p class="section-sub">// Osoby aktualnie przebywające w kosmosie</p>
+      <p class="section-sub">Osoby aktualnie przebywające w kosmosie</p>
     </div>
     <div class="iss-crew-grid" id="issCrewGrid">
-      <div style="padding:20px;font-family:var(--mono);font-size:11px;color:var(--text-dim);">Ładowanie danych...</div>
+      <div style="padding:20px;font-family:var(--mono);font-size:13.5px;color:var(--text-dim);">Ładowanie danych...</div>
     </div>
 
     <!-- FACTS -->
     <div class="section-head">
       <h2 class="section-title">ISS w liczbach</h2>
-      <p class="section-sub">// Fakty o Międzynarodowej Stacji Kosmicznej</p>
+      <p class="section-sub">Fakty o Międzynarodowej Stacji Kosmicznej</p>
     </div>
     <div class="iss-facts-grid">
       <div class="iss-fact" style="--fc:#4cc97a">
@@ -4008,7 +3908,7 @@ html.rl-on .digit-val.tick{transform:none;}
 
     <div class="section-head">
       <h2 class="section-title">Symulacja 3D — Lot przez Układ Słoneczny</h2>
-      <p class="section-sub">// Wybierz planetę i napęd, a potem leć · kilometry i czas lotu prawdziwe, planety powiększone i ustawione w jednym rzędzie</p>
+      <p class="section-sub">Wybierz planetę i napęd, a potem leć · kilometry i czas lotu prawdziwe, planety powiększone i ustawione w jednym rzędzie</p>
     </div>
 
     <div class="sim-wrap">
@@ -4073,7 +3973,7 @@ html.rl-on .digit-val.tick{transform:none;}
   <div class="tab-pane" id="pane_journey">
     <div class="section-head">
       <h2 class="section-title">Podróż — od środka Ziemi po krańce Wszechświata</h2>
-      <p class="section-sub">// Pełny ekran · scrollujesz, a kamera leci przez całą skalę kosmosu</p>
+      <p class="section-sub">Pełny ekran · scrollujesz, a kamera leci przez całą skalę kosmosu</p>
     </div>
     <div class="jr-hero">
       <img src="img/podroz/okladka.webp" alt="" loading="lazy" decoding="async" width="1920" height="1080">
@@ -4109,7 +4009,7 @@ html.rl-on .digit-val.tick{transform:none;}
 
     <div class="hist-hero">
       <h2>⏳ Oś Czasu Wszechświata</h2>
-      <p>// Od Wielkiego Wybuchu do kresu czasu — 13.8 miliarda lat historii</p>
+      <p>Od Wielkiego Wybuchu do kresu czasu — 13,8 miliarda lat historii</p>
     </div>
 
     <!-- Filters -->
@@ -4140,7 +4040,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <div class="about-hero">
       <canvas class="about-stars-bg" id="aboutStarsCanvas"></canvas>
       <div class="about-logo">CHRONOS<span>FERA</span></div>
-      <div class="about-tagline">// Każda sekunda się liczy · Data stworzenia: 3 kwietnia 2025</div>
+      <div class="about-tagline">Każda sekunda się liczy · Data stworzenia: 3 kwietnia 2025</div>
       <div class="about-age-counter">
         <div class="about-age-unit"><span class="about-age-val" id="ab_days">—</span><div class="about-age-lbl">Dni</div></div>
         <div class="about-age-sep">:</div>
@@ -4155,13 +4055,13 @@ html.rl-on .digit-val.tick{transform:none;}
     <!-- STATYSTYKI -->
     <div class="section-head">
       <h2 class="section-title">Chronosfera w liczbach</h2>
-      <p class="section-sub">// Garść faktów o tej stronie</p>
+      <p class="section-sub">Garść faktów o tej stronie</p>
     </div>
     <div class="about-stats">
       <div class="about-stat-card" style="--sc:#c9a84c">
         <span class="about-stat-icon">📄</span>
-        <div class="about-stat-val">~650 KB</div>
-        <div class="about-stat-lbl">Rozmiar pliku HTML<br>cały kod strony</div>
+        <div class="about-stat-val">~550 KB</div>
+        <div class="about-stat-lbl">Kodu w samym<br>głównym pliku strony</div>
       </div>
       <div class="about-stat-card" style="--sc:#4c7bc9">
         <span class="about-stat-icon">🔌</span>
@@ -4170,7 +4070,7 @@ html.rl-on .digit-val.tick{transform:none;}
       </div>
       <div class="about-stat-card" style="--sc:#4cc97a">
         <span class="about-stat-icon">🗂️</span>
-        <div class="about-stat-val">8</div>
+        <div class="about-stat-val">9</div>
         <div class="about-stat-lbl">Zakładek z interaktywną<br>zawartością</div>
       </div>
       <div class="about-stat-card" style="--sc:#8a6cc9">
@@ -4193,7 +4093,7 @@ html.rl-on .digit-val.tick{transform:none;}
     <!-- CZYM JEST CHRONOSFERA -->
     <div class="section-head">
       <h2 class="section-title">Co to jest Chronosfera?</h2>
-      <p class="section-sub">// Krótkie wprowadzenie</p>
+      <p class="section-sub">Krótkie wprowadzenie</p>
     </div>
     <div class="about-features">
       <div class="about-feature" style="--fc:#c9a84c">
@@ -4204,7 +4104,7 @@ html.rl-on .digit-val.tick{transform:none;}
       <div class="about-feature" style="--fc:#4c7bc9">
         <div class="about-feature-icon">🌍</div>
         <div class="about-feature-title">Ziemia w liczbach</div>
-        <div class="about-feature-body">Liczniki ludności, CO₂, wylesień, gatunków — oparte na modelach statystycznych ONZ, EEA i innych organizacji. Dane AQI pobierane są na żywo z modelu Copernicus CAMS.</div>
+        <div class="about-feature-body">Liczniki ludności, CO₂, wylesień, gatunków — oparte na modelach statystycznych ONZ, EEA i innych organizacji. Jakość powietrza pochodzi z modelu Copernicus CAMS i odświeża się sama co 15 minut.</div>
       </div>
       <div class="about-feature" style="--fc:#8a6cc9">
         <div class="about-feature-icon">🛸</div>
@@ -4224,14 +4124,14 @@ html.rl-on .digit-val.tick{transform:none;}
       <div class="about-feature" style="--fc:#c94c4c">
         <div class="about-feature-icon">🗺️</div>
         <div class="about-feature-title">Mapy na żywo</div>
-        <div class="about-feature-body">ISS na żywo w 3D: z orbity, przy stacji i przez okno Kopuły. Mapa trzęsień ziemi oparta na Leaflet.js z kafelkami OpenStreetMap cieniowanymi filtrem CSS. Trzęsienia ziemi — dane USGS aktualizowane co 10 minut, zasięg ostatnich 24h.</div>
+        <div class="about-feature-body">ISS na żywo w 3D: z orbity, przy stacji i przez okno Kopuły. Trzęsienia ziemi na globie 3D prosto z USGS, sprawdzane co minutę, z granicami płyt i falami, które rozchodzą się po świecie.</div>
       </div>
     </div>
 
     <!-- UŻYWANE API -->
     <div class="section-head">
       <h2 class="section-title">Technologia</h2>
-      <p class="section-sub">// API i źródła danych które zasilają Chronosferę</p>
+      <p class="section-sub">API i źródła danych które zasilają Chronosferę</p>
     </div>
     <div class="about-apis">
       <div class="about-api-badge"><span class="dot"></span> NASA APOD API</div>
@@ -4240,7 +4140,7 @@ html.rl-on .digit-val.tick{transform:none;}
       <div class="about-api-badge"><span class="dot"></span> TLE · ivanstanojevic.me</div>
       <div class="about-api-badge"><span class="dot"></span> The Space Devs (załoga ISS, starty)</div>
       <div class="about-api-badge"><span class="dot"></span> Wikipedia Page Images</div>
-      <div class="about-api-badge"><span class="dot"></span> OpenStreetMap / Leaflet.js</div>
+      <div class="about-api-badge"><span class="dot"></span> Płyty tektoniczne: PB2002, P. Bird</div>
       <div class="about-api-badge"><span class="dot"></span> Algorytm Meeusa (1991)</div>
       <div class="about-api-badge"><span class="dot"></span> Równania Keplera (1619)</div>
       <div class="about-api-badge"><span class="dot"></span> Orbity planet: NASA JPL</div>
@@ -4278,7 +4178,7 @@ html.rl-on .digit-val.tick{transform:none;}
 
 </main>
 <style>.stopka-l{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 26px;} .stopka-l a{text-decoration:none;height:44px;padding:0 18px;}</style>
-<footer><nav class="container stopka-l" aria-label="Pozostałe strony"><a class="gl-btn" href="/zacmienie-slonca-2027/">Zaćmienie Słońca 2027</a><a class="gl-btn" href="/iss-nad-polska/">Kiedy widać ISS nad Polską</a><a class="gl-btn" href="/faza-ksiezyca/">Kalendarz pełni 2027</a><a class="gl-btn" href="/ile-dni-do-wakacji/">Ile dni do wakacji</a></nav><div class="container">CHRONOSFERA — KAŻDA SEKUNDA SIĘ LICZY &nbsp;|&nbsp; <span id="footerSecs">—</span> SEKUND OD EPOKI UNIX</div></footer>
+<footer><nav class="container stopka-l" aria-label="Pozostałe strony"><a class="gl-btn" href="/zacmienie-slonca-2027/">Zaćmienie Słońca 2027</a><a class="gl-btn" href="/iss-nad-polska/">Kiedy widać ISS nad Polską</a><a class="gl-btn" href="/faza-ksiezyca/">Kalendarz pełni 2027</a><a class="gl-btn" href="/ile-dni-do-wakacji/">Ile dni do wakacji</a></nav><div class="container">Chronosfera, każda sekunda się liczy &nbsp;|&nbsp; <span id="footerSecs">—</span> sekund od 1 stycznia 1970</div></footer>
 <div class="toast lg" id="toast" role="status"><span class="lg-fx"></span><span class="toast-txt" id="toastTxt"></span></div>
 
 <script>
@@ -4444,7 +4344,7 @@ let birthDateVal=null;
 function toggleMode(){
   isCountUp=!isCountUp;
   document.getElementById('modeSw').classList.toggle('on',isCountUp);
-  document.getElementById('modeLabel').textContent=isCountUp?'TRYB: ODLICZANIE W GÓRĘ (minęło od…)':'TRYB: ODLICZ DO DATY (przyszłość)';
+  document.getElementById('modeLabel').textContent=isCountUp?'Policz, ile minęło od daty':'Odlicz do daty, która nadejdzie';
   document.getElementById('lDate').textContent=isCountUp?'Data w przeszłości':'Data i godzina';
 }
 function setSort(s){
@@ -4601,7 +4501,7 @@ function makeCard(cfg,isCustom){
           fz=document.getElementById(id+'_fz');
     if(!countUp&&diff<=0){
       if(!fired&&diff>-3000){fired=true;boom();}
-      dg.innerHTML=`<span class="past-badge">✓ MINĘŁO</span>`;
+      dg.innerHTML=`<span class="past-badge">Minęło</span>`;
       if(fl)fl.style.width='100%';if(pt)pt.textContent='100%';
       if(sk)sk.textContent='wydarzenie już było';if(fz)fz.textContent='';
       if(notifSet.has(uid)&&diff>-5000)triggerNotif(cfg.title);
@@ -4868,8 +4768,8 @@ function renderAll(){
         const h=Math.floor(left/3600000);
         const m=String(Math.floor(left%3600000/60000)).padStart(2,'0');
         const badge=document.createElement('div');
-        badge.style.cssText='display:inline-flex;align-items:center;gap:6px;background:rgba(76,201,122,0.10);border:1px solid rgba(76,201,122,0.25);border-radius:99px;padding:3px 10px 3px 8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#4cc97a;margin-bottom:8px;width:fit-content;';
-        badge.innerHTML='<span style="width:5px;height:5px;border-radius:50%;background:#4cc97a;display:inline-block;flex-shrink:0;animation:fc-pulse 1.2s ease-in-out infinite;box-shadow:0 0 6px #4cc97a;"></span> WŁAŚNIE SIĘ ODBYŁO &nbsp;·&nbsp; zniknie za '+h+'h '+m+'m';
+        badge.className='okno-swieze';
+        badge.innerHTML='<span style="width:5px;height:5px;border-radius:50%;background:#4cc97a;display:inline-block;flex-shrink:0;animation:fc-pulse 1.2s ease-in-out infinite;box-shadow:0 0 6px #4cc97a;"></span> Właśnie się odbyło &nbsp;·&nbsp; zniknie za '+h+'h '+m+'m';
         c.insertBefore(badge,c.firstChild);
       }
     }
@@ -4884,7 +4784,7 @@ function renderCustom(doTimers=true){
   if(doTimers)clearTimers();
   const cg=document.getElementById('customGrid');cg.innerHTML='';
   if(!customList.length){
-    cg.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:44px 0;color:var(--text-dim);font-family:var(--mono);font-size:12px;letter-spacing:.2em;">BRAK WŁASNYCH ODLICZEŃ — DODAJ PIERWSZE PONIŻEJ</div>`;
+    cg.innerHTML=`<p class="okno-info" style="grid-column:1/-1;text-align:left">Nie masz jeszcze własnych odliczeń. Dodaj pierwsze w formularzu poniżej.</p>`;
   } else {
     customList.forEach(item=>cg.appendChild(makeCard(item,true)));
   }
@@ -4918,7 +4818,7 @@ function removeCustom(lid,domId){
 // ═══════════════════════════════════════════════════════════
 const KNOWN_NEW_MOON=new Date('2000-01-06T18:14:00Z').getTime();
 const LUNAR_CYCLE=29.53059;
-const PHASE_NAMES=['Nów','Przybywający Sierp','Pierwsza Kwadra','Przybywający Gibbous','Pełnia','Ubywający Gibbous','Ostatnia Kwadra','Ubywający Sierp'];
+const PHASE_NAMES=['Nów','Przybywający Sierp','Pierwsza Kwadra','Przybywający garb','Pełnia','Ubywający garb','Ostatnia Kwadra','Ubywający Sierp'];
 const PHASE_EMOJIS=['🌑','🌒','🌓','🌔','🌕','🌖','🌗','🌘'];
 
 function getMoonPhase(date){
@@ -5095,8 +4995,8 @@ function drawBiorhythm(canvas,daysSinceBirth){
   ctx.strokeStyle='rgba(201,168,76,0.6)';ctx.lineWidth=2;ctx.setLineDash([4,4]);
   ctx.beginPath();ctx.moveTo(todayX,pad);ctx.lineTo(todayX,pad+chartH);ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle='rgba(201,168,76,0.8)';ctx.font=`8px Space Mono`;ctx.textAlign='center';
-  ctx.fillText('DZIŚ',todayX,pad-4);
+  ctx.fillStyle='rgba(201,168,76,0.8)';ctx.font=`11px DM Sans`;ctx.textAlign='center';
+  ctx.fillText('dziś',todayX,pad-4);
 
   // Cycles
   const cycles=[
@@ -5117,7 +5017,7 @@ function drawBiorhythm(canvas,daysSinceBirth){
   });
 
   // Axis labels
-  ctx.fillStyle='rgba(255,255,255,0.3)';ctx.font='8px Space Mono';ctx.textAlign='center';
+  ctx.fillStyle='rgba(255,255,255,0.3)';ctx.font='11px DM Sans';ctx.textAlign='center';
   for(let d=0;d<=DAYS;d+=7){
     const x=pad+(d/DAYS)*chartW;
     ctx.fillText(d-7===0?'Dziś':`${d-7>0?'+':''}${d-7}d`,x,pad+chartH+14);
@@ -5241,16 +5141,16 @@ function calcLife(){
     <div class="cosmic-title">🌙 Fazy Księżyca</div>
     <div class="moon-row">
       <div style="text-align:center">
-        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:.15em;margin-bottom:6px;">DZIŚ</div>
+        <div style="font-family:var(--mono);font-size:13.5px;color:var(--text-dim);margin-bottom:6px;">Dziś</div>
         <canvas id="moonToday" width="90" height="90" style="border-radius:50%;"></canvas>
-        <div style="font-family:var(--mono);font-size:10px;color:var(--gold);margin-top:6px;">${PHASE_EMOJIS[moonIdx]} ${PHASE_NAMES[moonIdx]}</div>
-        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);margin-top:3px;">${moonPhase.toFixed(1)}/${LUNAR_CYCLE.toFixed(1)} dni</div>
+        <div style="font-family:var(--mono);font-size:13.5px;color:var(--gold);margin-top:6px;">${PHASE_EMOJIS[moonIdx]} ${PHASE_NAMES[moonIdx]}</div>
+        <div style="font-family:var(--mono);font-size:13.5px;color:var(--text-dim);margin-top:3px;">${moonPhase.toFixed(1).replace('.',',')} z 29,5 dnia</div>
       </div>
       <div style="text-align:center">
-        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:.15em;margin-bottom:6px;">W DNIU URODZIN</div>
+        <div style="font-family:var(--mono);font-size:13.5px;color:var(--text-dim);margin-bottom:6px;">W dniu urodzin</div>
         <canvas id="moonBirth" width="90" height="90" style="border-radius:50%;"></canvas>
-        <div style="font-family:var(--mono);font-size:10px;color:var(--gold);margin-top:6px;">${PHASE_EMOJIS[moonBirthIdx]} ${PHASE_NAMES[moonBirthIdx]}</div>
-        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);margin-top:3px;">${moonBirth.toFixed(1)}/${LUNAR_CYCLE.toFixed(1)} dni</div>
+        <div style="font-family:var(--mono);font-size:13.5px;color:var(--gold);margin-top:6px;">${PHASE_EMOJIS[moonBirthIdx]} ${PHASE_NAMES[moonBirthIdx]}</div>
+        <div style="font-family:var(--mono);font-size:13.5px;color:var(--text-dim);margin-top:3px;">${moonBirth.toFixed(1).replace('.',',')} z 29,5 dnia</div>
       </div>
       <div class="moon-info">
         <div class="moon-stats">
@@ -5263,13 +5163,13 @@ function calcLife(){
     </div>
 
     <!-- BIORHYTHM -->
-    <div class="cosmic-title">🔄 Biorhythm na dziś</div>
+    <div class="cosmic-title">🔄 Biorytm na dziś</div>
     <div class="bio-canvas-wrap"><canvas id="bioCanvas" height="160" style="display:block;width:100%;"></canvas></div>
     <div class="bio-legend">
       <div class="bio-leg"><div class="bio-dot" style="background:#e05050"></div>Fizyczny (23 dni)</div>
       <div class="bio-leg"><div class="bio-dot" style="background:#4c7bc9"></div>Emocjonalny (28 dni)</div>
       <div class="bio-leg"><div class="bio-dot" style="background:#4cc97a"></div>Intelektualny (33 dni)</div>
-      <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:.08em;margin-left:auto;">🟡 = Dziś | Wartości: +1 szczyt, -1 dno</div>
+      <div style="font-family:var(--mono);font-size:13.5px;color:var(--text-dim);margin-left:auto;">🟡 = Dziś | Wartości: +1 szczyt, -1 dno</div>
     </div>
 
     <!-- SPACE EVENTS TIMELINE -->
@@ -5297,7 +5197,7 @@ function calcLife(){
     // Space timeline
     const tl=document.getElementById('spaceTimeline');
     if(tl){
-      if(lifeEvents.length===0){tl.innerHTML='<div style="color:var(--text-dim);font-family:var(--mono);font-size:11px;letter-spacing:.1em;">Brak wydarzeń kosmicznych po dacie urodzenia w bazie danych.</div>';}
+      if(lifeEvents.length===0){tl.innerHTML='<div style="color:var(--text-dim);font-family:var(--mono);font-size:13.5px;">Brak wydarzeń kosmicznych po dacie urodzenia w bazie danych.</div>';}
       else{
         tl.innerHTML=lifeEvents.map(e=>`
           <div class="timeline-item">
@@ -6017,7 +5917,7 @@ function spinTimeMachine() {
     const key = e.m * 100 + e.d, dzis = key === md, lat = y - e.y - (key > md ? 1 : 0);
     return `
     <div class="tm-item" style="animation-delay:${i * 0.08}s">
-      <div class="tm-item-year">${p2(e.d)}.${p2(e.m)}.${e.y}${dzis ? ' · 📅 DZIŚ ROCZNICA' : ''}</div>
+      <div class="tm-item-year">${p2(e.d)}.${p2(e.m)}.${e.y}${dzis ? ' · 📅 dziś rocznica' : ''}</div>
       <div class="tm-item-text"><strong>${e.t}</strong> — ${e.e}</div>
       <div class="tm-item-ago">⏳ ${odm(lat, 'rok', 'lata', 'lat')} temu</div>
     </div>`; }).join('');
@@ -6507,7 +6407,7 @@ const FEATURED_CONFIG = {
 // ═══════════════════════════════════════════════════════════
 const VOLCANOES = [
   {name:'Etna',country:'🇮🇹 Włochy',emoji:'🌋',alert:'orange',level:'Pomarańczowy',color:'#c9774c',
-   desc:'Najaktywniejszy wulkan Europy. Erupcje kilka razy w roku, lawa spływa regularnie ze szczytowego krateru.',last:'Aktywna aktywność — 2025/2026'},
+   desc:'Najaktywniejszy wulkan Europy. Erupcje kilka razy w roku, lawa spływa regularnie ze szczytowego krateru.',last:'Ciągła aktywność, 2025/2026'},
   {name:'Stromboli',country:'🇮🇹 Włochy',emoji:'🌋',alert:'orange',level:'Pomarańczowy',color:'#c9774c',
    desc:'"Latarnia Morza Śródziemnego" — wybucha co 15–20 minut nieprzerwanie od 2000 lat.',last:'Ciągła aktywność wybuchowa'},
   {name:'Kilauea',country:'🇺🇸 Hawaje, USA',emoji:'🌋',alert:'orange',level:'Pomarańczowy',color:'#c9774c',
@@ -6550,316 +6450,11 @@ function renderVolcanoes() {
     </div>`).join('');
 }
 
-// ═══════════════════════════════════════════════════════════
-//  EARTHQUAKE MAP — USGS live data
-// ═══════════════════════════════════════════════════════════
-let quakeData = [];
-
-// Simple world map outline (equirectangular) — key coastline points
-
-const WORLD_LINES = [
-  // ══ NORTH AMERICA ══
-  // Main body + coastline
-  [[72,-141],[68,-138],[62,-140],[60,-141],[58,-136],[55,-130],[50,-127],[46,-124],
-   [40,-124],[36,-122],[32,-117],[28,-114],[23,-110],[19,-104],[16,-99],[14,-92],
-   [10,-85],[9,-79],[10,-77],[12,-72],[10,-62],[8,-60],[4,-52],[2,-50],
-   [0,-50],[3,-52],[6,-54],[8,-60],[10,-63],[12,-62],[16,-62],[18,-66],
-   [20,-74],[22,-80],[25,-80],[28,-80],[32,-80],[35,-75],[37,-76],[40,-74],
-   [41,-70],[44,-66],[47,-53],[50,-56],[54,-57],[58,-62],[60,-65],[62,-70],
-   [64,-78],[66,-84],[68,-100],[70,-130],[72,-141]],
-  // Alaska peninsula
-  [[60,-141],[58,-152],[56,-158],[54,-162],[56,-165],[58,-162],[56,-157],[54,-163],[52,-170],
-   [54,-166],[58,-152],[60,-141]],
-  // Greenland
-  [[60,-44],[64,-50],[68,-52],[72,-56],[76,-60],[80,-60],[82,-42],[80,-22],
-   [76,-18],[72,-22],[68,-28],[64,-40],[60,-44]],
-
-  // ══ SOUTH AMERICA ══
-  [[10,-75],[12,-72],[10,-62],[8,-60],[6,-58],[4,-52],[2,-50],[0,-50],
-   [-2,-44],[-4,-37],[-8,-35],[-10,-37],[-16,-39],[-20,-40],[-22,-41],
-   [-24,-44],[-28,-48],[-30,-50],[-32,-52],[-34,-52],[-38,-57],[-40,-62],
-   [-44,-66],[-48,-66],[-52,-68],[-55,-68],[-54,-70],[-52,-72],[-48,-74],
-   [-44,-74],[-40,-72],[-36,-72],[-32,-72],[-28,-70],[-24,-70],[-20,-70],
-   [-16,-75],[-12,-77],[-8,-80],[-4,-80],[0,-80],[4,-77],[8,-77],[10,-75]],
-
-  // ══ EUROPE ══
-  // Iberian
-  [[36,-9],[38,-9],[40,-8],[44,-8],[44,-2],[42,2],[40,0],[38,-9],[36,-9]],
-  // France + Central + N Europe
-  [[44,-2],[48,-4],[50,-2],[52,2],[54,8],[56,8],[58,8],[60,6],[62,6],
-   [64,14],[68,16],[70,22],[70,28],[68,28],[66,26],[64,26],[60,24],[60,22],
-   [58,18],[56,16],[54,18],[54,20],[56,22],[58,24],[60,28],[60,30],
-   [58,28],[54,20],[52,14],[54,10],[56,10],[54,8],[52,8],[50,8],[48,8],
-   [46,8],[44,8],[42,8],[40,18],[38,16],[38,14],[40,14],[42,12],
-   [44,12],[46,14],[44,16],[42,18],[40,20],[38,22],[36,24],[36,26],
-   [38,26],[40,26],[38,24],[36,-5],[36,-9]],
-  // UK - England
-  [[50,-4],[52,-4],[54,-4],[56,-2],[58,-4],[58,0],[56,2],[52,2],[50,2],[50,-4]],
-  // Scotland
-  [[56,-6],[58,-4],[60,-2],[58,0],[56,-2],[56,-6]],
-  // Ireland
-  [[52,-8],[54,-8],[54,-6],[52,-6],[52,-8]],
-  // Italy
-  [[44,8],[44,12],[42,14],[40,16],[38,16],[36,16],[38,14],[40,12],[44,8]],
-  // Sicily
-  [[38,12],[36,12],[36,14],[38,16],[38,12]],
-  // Sardinia
-  [[40,8],[38,8],[38,10],[40,10],[40,8]],
-  // Iceland
-  [[64,-24],[66,-22],[66,-16],[64,-14],[62,-14],[62,-18],[64,-22],[64,-24]],
-  // Denmark & Baltic
-  [[56,8],[56,10],[54,10],[54,12],[56,12],[56,10]],
-
-  // ══ AFRICA ══
-  [[36,10],[34,10],[34,6],[36,2],[36,-2],[34,-4],[32,-4],
-   [28,-14],[20,-17],[16,-16],[12,-16],[8,-14],[4,-8],[4,-2],
-   [2,2],[0,2],[-2,8],[-4,8],[-6,12],[-8,14],[-10,14],[-12,14],
-   [-14,14],[-16,12],[-18,12],[-20,14],[-22,14],[-24,16],[-26,16],
-   [-28,17],[-30,18],[-32,20],[-34,26],[-32,30],[-28,32],[-24,36],
-   [-20,36],[-16,40],[-12,40],[-8,40],[-4,42],[0,42],[4,44],
-   [8,50],[10,50],[12,44],[14,42],[16,42],[20,38],[24,38],[28,34],
-   [30,32],[32,32],[34,28],[36,24],[36,20],[36,14],[36,10]],
-  // Madagascar
-  [[-12,50],[-16,50],[-20,48],[-24,44],[-26,44],[-24,46],[-20,48],[-16,50],[-12,50]],
-
-  // ══ MIDDLE EAST & ARABIA ══
-  [[36,28],[38,30],[38,36],[36,36],[34,36],[30,34],[28,34],[26,36],
-   [22,38],[18,42],[14,44],[12,44],[10,44],[10,50],[12,50],[16,52],
-   [20,58],[22,60],[24,58],[26,56],[28,50],[30,48],[32,46],[34,44],
-   [36,44],[38,42],[36,36]],
-  // Turkey
-  [[36,28],[38,30],[40,36],[38,38],[36,36]],
-  [[40,36],[42,36],[42,42],[40,42],[38,38],[40,36]],
-
-  // ══ ASIA - main mass ══
-  [[40,54],[44,52],[46,52],[48,46],[50,40],[54,40],[58,40],[60,30],
-   [62,30],[64,40],[66,44],[68,56],[68,60],[66,66],[66,74],[68,78],
-   [70,82],[70,90],[72,90],[72,100],[70,110],[68,116],[68,120],[70,130],
-   [68,136],[66,140],[62,150],[60,160],[60,164],[62,168],[64,174],
-   [64,178],[62,178],[58,162],[56,162],[54,158],[52,158],[50,156],
-   [48,142],[46,142],[46,134],[44,132],[42,130],[40,128],[38,122],
-   [36,120],[34,120],[32,120],[30,122],[28,120],[24,120],[22,114],
-   [20,110],[18,106],[14,100],[12,102],[10,104],[2,104],[0,104],
-   [4,100],[6,100],[8,98],[10,100],[14,100],[14,96],[16,96],
-   [18,96],[20,92],[22,90],[22,88],[20,86],[16,82],[14,80],
-   [10,78],[8,78],[8,76],[10,76],[14,76],[16,74],[18,72],
-   [20,68],[22,68],[24,68],[26,62],[24,58],[22,60],[24,62],
-   [28,62],[30,68],[32,72],[36,74],[38,72],[40,72],[42,80],
-   [44,80],[46,82],[48,82],[50,82],[52,78],[54,74],[54,68],
-   [54,62],[56,60],[58,58],[60,58],[60,52],[58,50],[56,50],
-   [54,50],[52,52],[50,52],[48,50],[46,52],[44,52],[42,50],[40,54]],
-  // India peninsula
-  [[22,68],[20,72],[16,74],[12,76],[8,78],[8,80],[10,80],[14,80],
-   [16,82],[20,86],[22,88],[20,84],[16,80],[12,78],[8,78]],
-  // Sri Lanka
-  [[10,80],[8,80],[8,82],[10,82],[10,80]],
-  // Indochina peninsula
-  [[22,104],[20,106],[18,100],[16,100],[14,100],[12,102],[10,104],
-   [8,100],[6,100],[4,100],[6,100],[8,98],[14,100],[18,96],[20,92],[22,90]],
-  // Malay peninsula
-  [[10,100],[8,100],[6,100],[4,104],[2,104],[4,104],[6,104],[8,100]],
-  // Borneo
-  [[8,116],[4,116],[2,112],[0,110],[2,108],[4,114],[6,116],[8,116]],
-  // Sumatra
-  [[6,96],[2,100],[0,104],[2,106],[4,106],[6,104],[8,98],[6,96]],
-  // Java
-  [[-6,106],[-8,110],[-8,114],[-6,112],[-6,108],[-6,106]],
-  // Philippines
-  [[20,122],[16,122],[12,124],[14,124],[16,122],[18,122],[20,122]],
-  // Japan - Honshu
-  [[32,130],[34,132],[36,136],[38,140],[40,142],[40,140],[38,138],[36,136],[34,130],[32,130]],
-  // Japan - Hokkaido
-  [[42,140],[44,142],[44,146],[42,144],[42,140]],
-  // Korea
-  [[38,126],[34,126],[34,128],[36,130],[38,128],[40,130],[38,126]],
-  // Taiwan
-  [[26,122],[22,120],[22,122],[24,122],[26,122]],
-  // Kamchatka
-  [[56,162],[54,158],[52,160],[54,162],[56,162]],
-
-  // ══ AUSTRALIA ══
-  [[-16,136],[-14,130],[-16,128],[-18,122],[-20,114],[-22,114],
-   [-26,114],[-28,114],[-32,116],[-34,118],[-34,122],[-32,128],
-   [-32,132],[-34,136],[-36,140],[-38,142],[-38,144],[-36,148],
-   [-32,152],[-28,154],[-24,152],[-20,148],[-16,146],[-14,144],
-   [-14,136],[-16,136]],
-  // Tasmania
-  [[-40,146],[-42,146],[-42,148],[-40,148],[-40,146]],
-  // New Zealand - North Island
-  [[-36,174],[-38,176],[-40,176],[-40,174],[-38,174],[-36,174]],
-  // New Zealand - South Island
-  [[-42,172],[-44,170],[-46,168],[-44,172],[-42,172]],
-];
-function latLonToXY(lat, lon, W, H) {
-  const x = (lon + 180) / 360 * W;
-  const y = (90 - lat) / 180 * H;
-  return [x, y];
-}
-
-function quakeMagColor(mag) {
-  if (mag >= 6) return '#c94c4c';
-  if (mag >= 4) return '#c9774c';
-  if (mag >= 2) return '#c9a84c';
-  return '#4cc97a';
-}
-function quakeMagSize(mag) {
-  if (mag >= 7) return 10;
-  if (mag >= 6) return 8;
-  if (mag >= 5) return 6;
-  if (mag >= 4) return 4.5;
-  if (mag >= 2) return 3;
-  return 2;
-}
-
-let quakeDots = [];
-
-// Kafelki mapy: OpenStreetMap z ciemnym filtrem CSS — darmowe, bez klucza API
-const TILE_URL  = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
-const TILE_ATTR = '©<a href="https://openstreetmap.org">OpenStreetMap</a>';
-
-// ── Quake Leaflet Map ────────────────────────────────────────
-let _quakeMap     = null;
-let _quakeLayer   = null;
-
-function initQuakeLeafletMap() {
-  if (typeof L === 'undefined' && document.readyState !== 'complete') { addEventListener('load', initQuakeLeafletMap, { once: true }); return; }
-  if (_quakeMap) return;
-  const el = document.getElementById('quakeLeafletMap');
-  if (!el || typeof L === 'undefined') return;
-
-  _quakeMap = L.map(el, {
-    center: [20, 0], zoom: 2,
-    zoomControl: true, attributionControl: false,
-    minZoom: 2, maxZoom: 6,
-    worldCopyJump: false,
-    maxBounds: [[-90, -210], [90, 210]],
-    maxBoundsViscosity: 0.85,
-  });
-  L.tileLayer(TILE_URL, { attribution:TILE_ATTR, maxZoom:19, className:'dark-map-tiles', noWrap:false }).addTo(_quakeMap);
-}
-
-function drawQuakeMap(data) {
-  if (!_quakeMap) { initQuakeLeafletMap(); }
-  if (!_quakeMap) return;
-
-  if (_quakeLayer) { _quakeMap.removeLayer(_quakeLayer); }
-
-  function magColor(m) {
-    if (m >= 6)  return '#c94c4c';
-    if (m >= 4)  return '#c9774c';
-    if (m >= 2)  return '#c9a84c';
-    return '#4cc97a';
-  }
-  function magRadius(m) {
-    if (m >= 7)  return 18;
-    if (m >= 6)  return 13;
-    if (m >= 5)  return 9;
-    if (m >= 4)  return 6;
-    if (m >= 2)  return 4;
-    return 3;
-  }
-
-  _quakeLayer = L.layerGroup();
-  data.forEach(q => {
-    const circle = L.circleMarker([q.lat, q.lon], {
-      radius: magRadius(q.mag),
-      fillColor: magColor(q.mag), fillOpacity: 0.75,
-      color: magColor(q.mag), weight: 0.5, opacity: 0.9,
-    });
-    const ago = Math.floor((Date.now()-q.time)/60000);
-    const agoStr = ago < 60 ? ago+'min' : Math.floor(ago/60)+'h';
-    circle.bindPopup(
-      `<strong>M${q.mag.toFixed(1).replace('.',',')}</strong> — ${q.place}<br>Głęb.: ${(+q.depth).toFixed(0).replace('.',',')} km · ${agoStr} temu`,
-      { className:'quake-popup', maxWidth: 260 }
-    );
-    _quakeLayer.addLayer(circle);
-  });
-  _quakeLayer.addTo(_quakeMap);
-}
-
-
-async function fetchEarthquakes() {
-  const list    = document.getElementById('quakeList');
-  const countEl = document.getElementById('quakeCount');
-  if (list) list.innerHTML = '<div style="padding:20px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--text-dim);">⏳ Łączenie z USGS...</div>';
-
-  try {
-    const res = await fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson');
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const json = await res.json();
-
-    quakeData = (json.features || []).map(f => ({
-      mag:   +(f.properties.mag) || 0,
-      place: f.properties.place || '—',
-      time:  f.properties.time,
-      lat:   f.geometry.coordinates[1],
-      lon:   f.geometry.coordinates[0],
-      depth: f.geometry.coordinates[2] || 0,
-    })).filter(q => q.mag >= 1).slice(0, 300);
-
-    initQuakeLeafletMap();
-    if (countEl) countEl.textContent = odm(quakeData.length, 'zdarzenie', 'zdarzenia', 'zdarzeń');
-    drawQuakeMap(quakeData);
-
-    const top = [...quakeData].filter(q => q.mag >= 3).sort((a,b) => b.mag - a.mag).slice(0, 30);
-    if (list) list.innerHTML = top.length
-      ? top.map(q => {
-          const ago = Math.floor((Date.now()-q.time)/60000);
-          const agoStr = ago < 60 ? ago+'min' : Math.floor(ago/60)+'h';
-          const col = quakeMagColor(q.mag);
-          return `<div class="quake-item">
-            <div class="quake-mag" style="color:${col}">M${q.mag.toFixed(1).replace('.',',')}</div>
-            <div class="quake-place">${q.place}<br><span style="font-family:var(--mono);font-size:10px;color:var(--text-dim)">Głęb.: ${(+q.depth).toFixed(0)} km</span></div>
-            <div class="quake-time">${agoStr} temu</div>
-          </div>`;
-        }).join('')
-      : '<div style="padding:20px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--text-dim);">Brak trzęsień M3+ w ostatnich 24h</div>';
-
-    // Tooltip
-    const canvas = document.getElementById('quakeCanvas');
-    const tip    = document.getElementById('quakeTip');
-    if (canvas && tip) {
-      canvas.onmousemove = e => {
-        const rect = canvas.getBoundingClientRect();
-        const mx = (e.clientX-rect.left)*(canvas.width/rect.width);
-        const my = (e.clientY-rect.top)*(canvas.height/rect.height);
-        const hit = quakeDots.find(d => Math.hypot(mx-d.x,my-d.y) <= d.r+6);
-        if (hit) {
-          tip.style.display='block';
-          tip.style.left=(e.clientX-rect.left+12)+'px';
-          tip.style.top=(e.clientY-rect.top-10)+'px';
-          const ago=Math.floor((Date.now()-hit.time)/60000);
-          tip.innerHTML=`<strong>M${hit.mag.toFixed(1)}</strong> — ${hit.place}<br>Głęb.: ${(+hit.depth).toFixed(0)} km | ${ago<60?ago+'min':Math.floor(ago/60)+'h'} temu`;
-        } else { tip.style.display='none'; }
-      };
-      canvas.onmouseleave=()=>{tip.style.display='none';};
-    }
-  } catch(e) {
-    console.warn('USGS fetch failed:', e.message);
-    // Fallback: use QUAKE_DATASET if available
-    if (typeof QUAKE_DATASET !== 'undefined' && QUAKE_DATASET.length) {
-      quakeData = QUAKE_DATASET;
-      if (countEl) countEl.textContent = quakeData.length + ' (offline)';
-      drawQuakeMap(quakeData);
-    } else if (list) {
-      list.innerHTML = `<div style="padding:24px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--text-dim);line-height:1.8;">
-        ⚠️ Nie można pobrać danych USGS<br>
-        <span onclick="fetchEarthquakes()" style="color:#6d9ee8;cursor:pointer;">↻ Spróbuj ponownie</span>
-      </div>`;
-    }
-  }
-}
-
 // ─── Hook into initEarthTab ────────────────────────────────
 const _origInitEarth = initEarthTab;
 initEarthTab = function() {
   _origInitEarth();
   renderVolcanoes();
-  fetchEarthquakes();
-  // Render AQI
-  renderAQI_now();
-  // Refresh earthquakes every 5 min
-  setInterval(fetchEarthquakes, 5 * 60000);
 };
 
 
@@ -7279,7 +6874,9 @@ async function apodFetch(offset) {
   throw lastErr || new Error('All endpoints failed');
 }
 
+let apodTimer = 0, apodTries = 0, apodShown = '', apodTried = 0;
 async function apodLoad(offset = 0) {
+  clearTimeout(apodTimer); apodTried = Date.now(); if (offset !== apodOffset) apodTries = 0;
   apodOffset   = offset;
   apodExpanded = false;
 
@@ -7291,7 +6888,7 @@ async function apodLoad(offset = 0) {
 
   if (loading) { loading.style.display = 'flex'; loading.innerHTML = `
     <div class="apod-loading-spinner"></div>
-    <div style="font-family:var(--mono);font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:.18em;">ŁĄCZENIE Z NASA API</div>`; }
+    <p class="okno-info">Pobieram zdjęcie z NASA</p>`; }
   if (media) media.style.display = 'none';
   if (body)  body.style.display  = 'none';
   if (expl)  expl.classList.remove('expanded');
@@ -7301,17 +6898,16 @@ async function apodLoad(offset = 0) {
   try {
     d = await apodFetch(offset);
   } catch(err) {
-    if (loading) loading.innerHTML = `
-      <div style="text-align:center;padding:40px;display:flex;flex-direction:column;align-items:center;gap:16px;">
-        <span style="font-size:2rem">🔭</span>
-        <div style="font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:.1em;line-height:1.8;">
-          Błąd pobierania z NASA API<br>
-          <span style="opacity:.5;font-size:10px;">${err.message}</span>
-        </div>
-        <button onclick="apodLoad(${offset})" class="apod-expand-btn">↻ Spróbuj ponownie</button>
-      </div>`;
+    if (apodOffset !== offset) return;
+    // ponawia sama: po 20 s, 40 s, 80 s… najrzadziej co 5 minut, tylko gdy karta jest na ekranie
+    const wait = Math.min(300, 20 * Math.pow(2, apodTries++));
+    if (loading) loading.innerHTML = `<p class="okno-info">Nie udało się pobrać zdjęcia z NASA. Próbuję dalej, nie trzeba nic klikać.</p>`;
+    const again = () => { if (apodOffset !== offset) return; if (document.hidden) { apodTimer = setTimeout(again, 5000); return; } apodLoad(offset); };
+    apodTimer = setTimeout(again, wait * 1000);
     return;
   }
+
+  if (apodOffset !== offset) return; apodTries = 0; apodShown = d.date || '';
 
   // ── Build image URL ─────────────────────────────────────
   // Always proxy through wsrv.nl — handles blocked domains, resizes, caches
@@ -7390,7 +6986,7 @@ function apodImgError(img, rawUrl) {
   if (wrap) wrap.innerHTML = `
     <div style="aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(ellipse,#06081a,#030612);">
       <span style="font-size:3rem">🔭</span>
-      <div style="font-family:var(--mono);font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:.12em;text-align:center;">
+      <div style="font-family:var(--mono);font-size:13.5px;color:rgba(255,255,255,0.3);text-align:center;">
         Obraz niedostępny w tej sieci<br>
         <a href="${rawUrl}" target="_blank" rel="noopener" style="color:#6d9ee8;text-decoration:none;margin-top:8px;display:inline-block;">
           ↗ Otwórz bezpośredni link
@@ -7424,6 +7020,8 @@ function apodToggleExpand() {
 
 // Load today's APOD on startup
 apodLoad(0);
+// nowe zdjęcie dnia: sprawdzane samo, bez przeładowania strony
+setInterval(() => { if (!document.hidden && apodOffset === 0 && !apodExpanded && apodShown && apodShown !== apodDateStr(0) && Date.now() - apodTried > 18e5) { apodTried = Date.now(); apodFetch(0).then(d => { if (d.date && d.date !== apodShown && apodOffset === 0) apodLoad(0); }).catch(() => {}); } }, 60000);
 
 
 // ═══════════════════════════════════════════════════════════
@@ -7592,17 +7190,18 @@ function issUpdatePass() {
   }
 
   const html = minDist < 2200
-    ? '👁️ <strong>Przelot widoczny gołym okiem</strong> — szukaj jasnego punktu poruszającego się po niebie. Przelot trwa ok. 6 minut.'
-    : `🔭 Przelot <strong>${Math.round(minDist).toLocaleString('pl-PL')} km</strong> od Twojej lokalizacji. Następny bliższy za ok. ${Math.round(ISS_PERIOD)} min.`;
+    ? '<strong>Stacja wzejdzie nad Twój horyzont.</strong> Gołym okiem widać ją tylko po zmroku albo przed świtem, gdy u Ciebie jest ciemno, a na nią jeszcze świeci Słońce. <a href="/iss-nad-polska/">Sprawdź najbliższe widoczne przeloty</a>'
+    : `Przelot <strong>${Math.round(minDist).toLocaleString('pl-PL')} km</strong> od Twojej lokalizacji. Następny bliższy za ok. ${Math.round(ISS_PERIOD)} min.`;
   if (note && html !== issPassNoteHtml) { note.innerHTML = html; issPassNoteHtml = html; }
 }
 
 // ── ISS Position — TLE from API + orbital fallback ────────────
 let _issTLE  = null;
-let _tleTime = 0;
+let _tleTime = 0, _tleFail = 0;
 
 async function refreshTLE() {
   if (_issTLE && Date.now() - _tleTime < 3600000) return _issTLE;
+  if (Date.now() - _tleFail < 60000) return _issTLE;   // po błędzie następna próba za minutę
   try {
     const r = await fetch('https://tle.ivanstanojevic.me/api/tle/25544');
     if (!r.ok) throw new Error(r.status);
@@ -7614,7 +7213,8 @@ async function refreshTLE() {
       return _issTLE;
     }
   } catch(e) { console.warn('[ISS TLE]', e.message); }
-  return null;
+  _tleFail = Date.now();
+  return _issTLE;
 }
 
 function calcFromTLE(l1, l2, ms) {
@@ -7760,13 +7360,13 @@ function issRenderCrew(crew) {
   const grid = document.getElementById('issCrewGrid');
   if (!grid) return;
   if (!crew||!crew.length) {
-    grid.innerHTML='<div style="padding:20px;font-family:var(--mono);font-size:11px;color:var(--text-dim);line-height:1.8;">⚠️ Nie udało się pobrać danych załogi. Spróbuj odświeżyć stronę za kilka minut.</div>';
+grid.innerHTML='<p class="okno-info" style="grid-column:1/-1">Nie udało się pobrać listy załogi. Próbuję dalej, nie trzeba nic klikać.</p>';
     return;
   }
   const AGENCY_COLOR={'NASA':'#4c7bc9','ESA':'#4cc97a','ROSCOSMOS':'#c94c4c','JAXA':'#c9a84c','CSA':'#8a6cc9'};
   const c0=crew[0], when=new Date(c0.fetchedAt||Date.now()).toLocaleString('pl-PL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
   const head = c0.stale ? `⚠ Brak połączenia z bazą — ostatni zapis z ${when}` : `✓ ${c0.source} · ${when}`;
-  const warning=`<div style="grid-column:1/-1;font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.28);letter-spacing:.08em;">${head}</div>`;
+  const warning=`<div class="iss-crew-head">${head}</div>`;
   const dateFmt = iso => new Date(iso).toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'});
 
   grid.innerHTML = warning + crew.map((p,i)=>{
@@ -7818,9 +7418,16 @@ async function initISSTab() {
   await issTick();
 
   // Fetch crew (once, changes rarely)
-  const crew = await fetchISSCrew();
-  issCrew = crew;
-  issRenderCrew(crew);
+  // co godzinę, a po błędzie ponawia sama po 1, 2, 4… najwyżej 10 minutach (limit bazy: 15 zapytań na godzinę)
+  let crewTries = 0, crewKey = '';
+  const crewLoad = async () => {
+    const crew = await fetchISSCrew(), bad = !crew.length || crew[0].stale, key = JSON.stringify(crew.map(c => [c.name, c.stale, c.fetchedAt]));
+    if (crew.length || !issCrew || !issCrew.length) { if (key !== crewKey) { issCrew = crew; issRenderCrew(crew); } crewKey = key; }
+    crewTries = bad ? crewTries + 1 : 0;
+    const next = () => { if (document.hidden) setTimeout(next, 10000); else crewLoad(); };
+    setTimeout(next, bad ? Math.min(10, Math.pow(2, crewTries - 1)) * 60000 : 3605000);
+  };
+  crewLoad();
 
   // Repeat every 5 seconds
   issInterval = setInterval(issTick, 3000); // 3s for smoother live movement
@@ -7981,7 +7588,7 @@ function discNever() {
 
 function issResetLocation() {
   try { localStorage.removeItem('chronos_location_v1'); } catch(e) {}
-  showToast('🗑️ Lokalizacja zresetowana — odśwież stronę aby pobrać nową');
+  showToast('Lokalizacja zresetowana. Pobieram nową');
   // Trigger geolocation immediately
   if (navigator.geolocation) {
     navigator.geolocation.getCurrentPosition(
@@ -8000,7 +7607,7 @@ function issResetLocation() {
 
 // Draw key region labels on map for orientation
 function drawMapLabels(ctx, W, H) {
-  ctx.font = '9px Space Mono';
+  ctx.font = '12px DM Sans';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = 'rgba(100,150,220,0.35)';
   const labels = [
@@ -8022,157 +7629,6 @@ function drawMapLabels(ctx, W, H) {
     ctx.fillText(text, x, y);
   });
 }
-
-
-// ═══════════════════════════════════════════════════════════
-//  AIR QUALITY — functions
-// ═══════════════════════════════════════════════════════════
-function aqiColor(aqi) {
-  if (aqi <= 50)  return '#4cc97a';
-  if (aqi <= 100) return '#c9a84c';
-  if (aqi <= 150) return '#c9774c';
-  if (aqi <= 200) return '#c94c4c';
-  if (aqi <= 300) return '#8a4cc9';
-  return '#6b1a1a';
-}
-function aqiCategory(aqi) {
-  if (aqi <= 50)  return { name:'Dobra',                    advice:'Jakość powietrza jest satysfakcjonująca. Idealne warunki do aktywności na zewnątrz.' };
-  if (aqi <= 100) return { name:'Umiarkowana',              advice:'Jakość powietrza jest akceptowalna. Osoby wrażliwe mogą odczuwać dyskomfort.' };
-  if (aqi <= 150) return { name:'Niezdrowa dla wrażliwych', advice:'Osoby z chorobami płuc i dzieci powinny ograniczyć aktywność na zewnątrz.' };
-  if (aqi <= 200) return { name:'Niezdrowa',                advice:'Każdy może odczuwać skutki. Ogranicz wysiłek fizyczny na zewnątrz.' };
-  if (aqi <= 300) return { name:'Bardzo niezdrowa',         advice:'Alarm zdrowotny. Unikaj przebywania na zewnątrz. Zamknij okna.' };
-  return           { name:'Niebezpieczna',                  advice:'Poważne zagrożenie zdrowia. Pozostań w domu z zamkniętymi oknami.' };
-}
-function drawAQIGauge(canvas, aqi) {
-  const ctx=canvas.getContext('2d'), W=canvas.width, H=canvas.height, cx=W/2, cy=H/2, r=W/2-8;
-  ctx.clearRect(0,0,W,H);
-  ctx.beginPath(); ctx.arc(cx,cy,r,Math.PI*0.75,Math.PI*2.25,false);
-  ctx.strokeStyle='rgba(255,255,255,0.07)'; ctx.lineWidth=12; ctx.lineCap='round'; ctx.stroke();
-  const pct=Math.min(1,aqi/300);
-  const grd=ctx.createLinearGradient(0,0,W,H);
-  grd.addColorStop(0,'#4cc97a'); grd.addColorStop(0.4,'#c9a84c');
-  grd.addColorStop(0.7,'#c9774c'); grd.addColorStop(1,'#c94c4c');
-  ctx.beginPath(); ctx.arc(cx,cy,r,Math.PI*0.75,Math.PI*0.75+pct*Math.PI*1.5,false);
-  ctx.strokeStyle=grd; ctx.lineWidth=12; ctx.lineCap='round'; ctx.stroke();
-}
-function calcEstimatedAQI(lat) {
-  const month=new Date().getMonth(), hour=new Date().getHours();
-  const PM25_BASE=[38,36,28,18,14,11,10,11,14,22,33,40];
-  const HOUR_MULT=[0.65,0.60,0.58,0.58,0.62,0.75,0.95,1.30,1.40,1.20,1.05,0.95,
-                   0.90,0.88,0.88,0.92,1.10,1.35,1.40,1.30,1.15,1.00,0.85,0.72];
-  const latMult = lat>55?1.20:lat>50?1.10:lat>45?1.00:lat>35?0.88:0.75;
-  const pm25=Math.round(PM25_BASE[month]*HOUR_MULT[hour]*latMult);
-  const pm10=Math.round(pm25*1.55+4);
-  const NO2_BASE=[22,20,18,14,12,10,9,10,12,16,20,23];
-  const no2=Math.round(NO2_BASE[month]*HOUR_MULT[hour]);
-  const O3_BASE=[28,30,36,46,54,60,62,58,48,38,30,26];
-  const O3_H=[0.6,0.5,0.5,0.5,0.6,0.7,0.85,1.0,1.2,1.3,1.35,1.3,
-              1.2,1.1,1.0,0.9,0.8,0.7,0.65,0.62,0.6,0.6,0.6,0.6];
-  const o3=Math.round(O3_BASE[month]*O3_H[hour]);
-  function pm25toAQI(pm) {
-    const bp=[[0,12,0,50],[12.1,35.4,51,100],[35.5,55.4,101,150],
-              [55.5,150.4,151,200],[150.5,250.4,201,300],[250.5,500.4,301,500]];
-    for(const [clo,chi,ilo,ihi] of bp) if(pm>=clo&&pm<=chi) return Math.round(((ihi-ilo)/(chi-clo))*(pm-clo)+ilo);
-    return 500;
-  }
-  return { aqi:pm25toAQI(pm25), pm25, pm10, no2, o3 };
-}
-
-async function fetchAQI() {
-  const lat=(sunLat!=null)?sunLat:52.2297, lon=(sunLon!=null)?sunLon:21.0122;
-  const box=document.getElementById('aqiBox');
-  const contentEl=document.getElementById('aqiContent');
-  if(contentEl) contentEl.innerHTML='<div style="padding:20px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--text-dim);">⏳ Pobieranie...</div>';
-  try {
-    const url=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&current=us_aqi,pm10,pm2_5,nitrogen_dioxide,ozone,european_aqi&timezone=auto`;
-    const res=await fetch(url);
-    if(!res.ok) throw new Error('HTTP '+res.status);
-    const data=await res.json();
-    const cur=data.current;
-    if(!cur||cur.us_aqi==null) throw new Error('No data');
-    const aqi=Math.round(cur.us_aqi), col=aqiColor(aqi), cat=aqiCategory(aqi);
-    const pm25=cur.pm2_5!=null?(+cur.pm2_5).toFixed(1).replace('.',','):null;
-    const pm10=cur.pm10!=null?(+cur.pm10).toFixed(1).replace('.',','):null;
-    const no2=cur.nitrogen_dioxide!=null?(+cur.nitrogen_dioxide).toFixed(1).replace('.',','):null;
-    const o3=cur.ozone!=null?(+cur.ozone).toFixed(1).replace('.',','):null;
-    const now=new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
-    if(box) box.style.setProperty('--aqi-color',col);
-    const html=`<div class="aqi-layout">
-      <div class="aqi-gauge-col">
-        <canvas id="aqiGaugeCanvas" width="140" height="140"></canvas>
-        <div style="text-align:center;margin-top:6px;">
-          <span style="font-family:var(--mono);font-size:2.2rem;font-weight:700;color:${col};display:block;line-height:1;">${aqi}</span>
-          <span style="font-family:var(--mono);font-size:9.5px;color:var(--text-dim);letter-spacing:.12em;">US AQI</span>
-        </div>
-        <div style="font-family:var(--sans);font-size:13px;font-weight:500;color:${col};text-align:center;margin-top:4px;">${cat.name}</div>
-        <button class="aqi-fetch-btn" style="margin-top:10px;font-size:10px;padding:6px 14px;" onclick="fetchAQI()">↻ Odśwież</button>
-      </div>
-      <div class="aqi-info-col">
-        <div>
-          <div class="aqi-location">📍 ${lat.toFixed(3)}°, ${lon.toFixed(3)}° · ${now}</div>
-          <div style="font-family:var(--mono);font-size:9.5px;color:rgba(255,255,255,.2);margin-top:2px;">Open-Meteo / Copernicus CAMS</div>
-        </div>
-        <div class="aqi-pollutants">
-          ${pm25?`<div class="aqi-poll"><div class="aqi-poll-name">PM2.5</div><div class="aqi-poll-val">${pm25} <span style="font-size:10px;color:var(--text-dim)">µg/m³</span></div></div>`:''}
-          ${pm10?`<div class="aqi-poll"><div class="aqi-poll-name">PM10</div><div class="aqi-poll-val">${pm10} <span style="font-size:10px;color:var(--text-dim)">µg/m³</span></div></div>`:''}
-          ${no2?`<div class="aqi-poll"><div class="aqi-poll-name">NO₂</div><div class="aqi-poll-val">${no2} <span style="font-size:10px;color:var(--text-dim)">µg/m³</span></div></div>`:''}
-          ${o3?`<div class="aqi-poll"><div class="aqi-poll-name">Ozon</div><div class="aqi-poll-val">${o3} <span style="font-size:10px;color:var(--text-dim)">µg/m³</span></div></div>`:''}
-        </div>
-        <div class="aqi-advice">${cat.advice}</div>
-      </div>
-    </div>`;
-    if(contentEl) contentEl.innerHTML=html;
-    const gc=document.getElementById('aqiGaugeCanvas');
-    if(gc) setTimeout(()=>drawAQIGauge(gc,aqi),50);
-    setTimeout(fetchAQI,30*60000);
-  } catch(e) {
-    // fallback to estimate
-    renderAQI_now();
-  }
-}
-
-function renderAQI(aqi,pm25,pm10,no2,o3,label) {
-  const contentEl=document.getElementById('aqiContent')||document.getElementById('aqiBox');
-  if(!contentEl) return;
-  const col=aqiColor(aqi), cat=aqiCategory(aqi);
-  const now=new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
-  const parent=contentEl.id==='aqiContent'?contentEl.parentElement:contentEl;
-  if(parent) parent.style.setProperty('--aqi-color',col);
-  const html=`<div class="aqi-layout">
-    <div class="aqi-gauge-col">
-      <canvas id="aqiGaugeCanvas" width="140" height="140"></canvas>
-      <div style="text-align:center;margin-top:6px;">
-        <span style="font-family:var(--mono);font-size:2.2rem;font-weight:700;color:${col};display:block;line-height:1;">${aqi}</span>
-        <span style="font-family:var(--mono);font-size:9.5px;color:var(--text-dim);letter-spacing:.12em;">US AQI (est.)</span>
-      </div>
-      <div style="font-family:var(--sans);font-size:13px;font-weight:500;color:${col};text-align:center;margin-top:4px;">${cat.name}</div>
-      <button class="aqi-fetch-btn" style="margin-top:10px;font-size:10px;padding:6px 14px;" onclick="fetchAQI()">↻ Odśwież</button>
-    </div>
-    <div class="aqi-info-col">
-      <div>
-        <div class="aqi-location">📍 ${label} · ${now}</div>
-        <div style="font-family:var(--mono);font-size:9.5px;color:rgba(255,255,255,.2);margin-top:2px;">Model godzinowy EEA/GIOS</div>
-      </div>
-      <div class="aqi-pollutants">
-        <div class="aqi-poll"><div class="aqi-poll-name">PM2.5</div><div class="aqi-poll-val">${pm25} <span style="font-size:10px;color:var(--text-dim)">µg/m³</span></div></div>
-        <div class="aqi-poll"><div class="aqi-poll-name">PM10</div><div class="aqi-poll-val">${pm10} <span style="font-size:10px;color:var(--text-dim)">µg/m³</span></div></div>
-        <div class="aqi-poll"><div class="aqi-poll-name">NO₂</div><div class="aqi-poll-val">${no2} <span style="font-size:10px;color:var(--text-dim)">µg/m³</span></div></div>
-        <div class="aqi-poll"><div class="aqi-poll-name">Ozon</div><div class="aqi-poll-val">${o3} <span style="font-size:10px;color:var(--text-dim)">µg/m³</span></div></div>
-      </div>
-      <div class="aqi-advice">${cat.advice}</div>
-    </div>
-  </div>`;
-  contentEl.innerHTML=html;
-  const gc=document.getElementById('aqiGaugeCanvas');
-  if(gc) setTimeout(()=>drawAQIGauge(gc,aqi),50);
-}
-
-function renderAQI_now() {
-  const lat=(sunLat!=null)?sunLat:52.2297;
-  const est=calcEstimatedAQI(lat);
-  renderAQI(est.aqi,est.pm25,est.pm10,est.no2,est.o3,lat.toFixed(2)+'° · model sezonowy');
-}
-
 
 
 // ═══════════════════════════════════════════════════════════
@@ -8393,7 +7849,7 @@ function renderHistTimeline(cat) {
       const side = idx % 2 === 0 ? 'left' : 'right';
       const nowClass = e.now ? ' hist-now' : '';
       const futureClass = e.cat === 'future' ? ' hist-future' : '';
-      const nowBadge = e.now ? '<div class="hist-now-badge">● JESTEŚ TUTAJ</div>' : '';
+      const nowBadge = e.now ? '<div class="hist-now-badge">Jesteś tutaj</div>' : '';
       const leftContent = side === 'left'
         ? `<div class="hist-card"><div class="hist-card-time">${e.time}</div>${nowBadge}<div class="hist-card-title">${e.title}</div><div class="hist-card-body">${e.body}</div></div>`
         : '';
@@ -8441,8 +7897,6 @@ renderAll();
 initClocks();tickClocks();
 setTimeout(updateYear,300);
 document.getElementById('evtDate').min=new Date().toISOString().slice(0,16);
-// Pre-render AQI — called last so all functions are defined
-setTimeout(renderAQI_now, 400);
 </script>
 
 <!-- AMBIENT SOUND FAB -->
@@ -8836,7 +8290,7 @@ function countUp(el) {
 // ═════════════════════════════════════════════════════════════
 function initTilt() {
   if (!FINE || REDUCED) return;
-  const SEL = '.card,.year-hero,.add-form,.life-box,.clock-card,.bio-clock-box,.sun-box,.fact-card,.time-machine-card,.wc-card,.featured-box,.record-card,.threat-card,.wonders-wrap,.moon-big-box,.volcano-card,.quake-box,.aqi-box,.dna-box,.med-card,.body-card,.disc-wrap,.sci-live-card,.ss-hero-card,.ss-planet-card,.ss-fact-card,.iss-hero-card,.iss-pass-box,.iss-crew-card,.iss-fact,.about-stat-card,.about-feature,.sim-info-card,.hist-card,.iss-map-box';
+  const SEL = '.card,.year-hero,.add-form,.life-box,.clock-card,.bio-clock-box,.sun-box,.fact-card,.time-machine-card,.wc-card,.featured-box,.record-card,.threat-card,.wonders-wrap,.moon-big-box,.volcano-card,.dna-box,.med-card,.body-card,.disc-wrap,.sci-live-card,.ss-hero-card,.ss-planet-card,.ss-fact-card,.iss-hero-card,.iss-pass-box,.iss-crew-card,.iss-fact,.about-stat-card,.about-feature,.sim-info-card,.hist-card,.iss-map-box';
   let cur = null, raf = 0, lx = 0, ly = 0;
   function reset(el) { el.style.transform = ''; el.style.removeProperty('--mx'); el.style.removeProperty('--my'); el.classList.remove('fx-hot'); }
   function apply() {
@@ -8867,7 +8321,7 @@ function initTilt() {
 // ═════════════════════════════════════════════════════════════
 function initRipple() {
   if (REDUCED) return;
-  const SEL = '.hist-filter, .aqi-fetch-btn, .fx-g-ctrl button, .gl-btn, .sim-planets button';
+  const SEL = '.hist-filter, .fx-g-ctrl button, .gl-btn, .sim-planets button';
   document.addEventListener('pointerdown', e => {
     const b = e.target && e.target.closest ? e.target.closest(SEL) : null; if (!b) return;
     const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2;
@@ -8996,7 +8450,7 @@ function initKeys() {
   if (f && FINE) {
     const n = $$('.tab-btn').length;
     const d = document.createElement('div'); d.className = 'fx-kbd-hint';
-    d.innerHTML = '⌨ ZAKŁADKI: <kbd>1</kbd> – <kbd>' + n + '</kbd> &nbsp;·&nbsp; SPRÓBUJ: ↑ ↑ ↓ ↓ ← → ← → B A';
+    d.innerHTML = 'Skróty do zakładek: <kbd>1</kbd> – <kbd>' + n + '</kbd> &nbsp;·&nbsp; Spróbuj też: ↑ ↑ ↓ ↓ ← → ← → B A';
     f.appendChild(d);
   }
 }
@@ -9290,7 +8744,7 @@ function buildMoonDOM() {
   tmp.innerHTML =
     '<div class="fx-globe-box fx-moon-box" id="fxMoonBox">' +
       '<canvas id="fxMoon" aria-label="Trójwymiarowy widok Księżyca z aktualną fazą"></canvas>' +
-      '<div class="fx-g-hud tl"><span class="fx-live" style="background:#c8d2ea"></span>KSIĘŻYC NA ŻYWO <em id="fxMTex">· ładowanie tekstury…</em></div>' +
+      '<div class="fx-g-hud tl"><span class="fx-live" style="background:#c8d2ea"></span>Księżyc na żywo <em id="fxMTex">· ładowanie tekstury…</em></div>' +
       '<div class="fx-g-hud tr" id="fxMPhase">—</div>' +
       '<div class="fx-g-hud bl" id="fxMData">—</div>' +
       '<div class="lg fx-g-ctrl gl-cap"><span class="lg-fx"></span>' +
@@ -9299,7 +8753,7 @@ function buildMoonDOM() {
         '<button type="button" id="fxMZoomOut" aria-label="Oddal">－</button>' +
         '<button type="button" id="fxMZoomIn" aria-label="Przybliż">＋</button>' +
       '</div>' +
-      '<div class="fx-g-hint" id="fxMHint">PRZECIĄGNIJ = OBRÓT · SCROLL = ZOOM · DWUKLIK = WIDOK Z ZIEMI</div>' +
+      '<div class="fx-g-hint" id="fxMHint">Przeciągnij, żeby obrócić · dwuklik wraca do widoku z Ziemi</div>' +
     '</div>';
   const frag = document.createDocumentFragment();
   while (tmp.firstChild) frag.appendChild(tmp.firstChild);
@@ -9339,8 +8793,8 @@ function loadMoonTex() {
   if (window.CHRONOS_MOON_FALLBACK) loadTex(window.CHRONOS_MOON_FALLBACK, 256).then(t => { if (!MN.texHi) giveTex(MN, 'moon', 'moon', t); }).catch(() => {});
   loadTex(TEX_BASE + 'moon_1024.jpg', 1024).then(t => {
     MN.texHi = true; giveTex(MN, 'moon', 'moon', t);
-    if (lbl) lbl.textContent = '· tekstura LRO ✓';
-  }).catch(() => { if (lbl) lbl.textContent = '· tekstura uproszczona'; });
+    if (lbl) lbl.textContent = '';
+  }).catch(() => { if (lbl) lbl.textContent = ''; });
 }
 function initMoon() {
   if (MN.inited) return;
@@ -9425,7 +8879,7 @@ function moonDraw() {
         ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, type === 'a' ? 3 : 2, 0, 6.2832); ctx.fill();
         if (type === 'a') { ctx.strokeStyle = 'rgba(76,201,122,0.5)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, 6, 0, 6.2832); ctx.stroke(); }
         const left = L[4] === -1;
-        ctx.font = (type === 'a' ? 'bold ' : '') + '10px Space Mono, monospace'; ctx.textAlign = left ? 'right' : 'left';
+        ctx.font = (type === 'a' ? 'bold ' : '') + '12px DM Sans, sans-serif'; ctx.textAlign = left ? 'right' : 'left';
         ctx.fillStyle = col; ctx.strokeText(L[2], left ? x - 8 : x + 8, y); ctx.fillText(L[2], left ? x - 8 : x + 8, y);
       }
     }
@@ -9434,16 +8888,16 @@ function moonDraw() {
   if (now - MN.hudAt > 400) { MN.hudAt = now; moonHUD(st); }
 }
 // Te same 8 faz i ta sama reguła co tabela pod widokiem → zawsze zgodne nazwy
-const MOON_PHASES = ['NÓW', 'PRZYBYWAJĄCY SIERP', 'PIERWSZA KWADRA', 'PRZYBYWAJĄCY GARB', 'PEŁNIA', 'UBYWAJĄCY GARB', 'OSTATNIA KWADRA', 'UBYWAJĄCY SIERP'];
+const MOON_PHASES = ['Nów', 'Przybywający sierp', 'Pierwsza kwadra', 'Przybywający garb', 'Pełnia', 'Ubywający garb', 'Ostatnia kwadra', 'Ubywający sierp'];
 function moonPhaseName(st) { return MOON_PHASES[Math.round(st.el / 45) % 8]; }
 function moonHUD(st) {
   const p = $('#fxMPhase'), d = $('#fxMData');
   const off = Math.abs(wrap180((MN.bufGeom ? MN.bufGeom.lam : MN.lam0) - st.libL));
-  const far = off > 95 ? '<br><b style="color:#c9a84c">STRONA NIEWIDOCZNA Z ZIEMI</b>' : '';
-  if (p) p.innerHTML = '<b>' + moonPhaseName(st) + '</b><br>OŚWIETLENIE <b>' + (st.k * 100).toFixed(1) + '%</b>' + far;
-  const sg = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2) + '°';
-  if (d) d.innerHTML = 'WIEK <b>' + st.age.toFixed(1) + ' dnia</b> · ODLEGŁOŚĆ <b>' + Math.round(st.dist).toLocaleString('pl-PL') +
-    ' km</b><br>LIBRACJA <b>' + sg(st.libL) + '</b> DŁ. · <b>' + sg(st.libB) + '</b> SZER.';
+  const far = off > 95 ? '<br><b style="color:#c9a84c">Strona niewidoczna z Ziemi</b>' : '';
+  if (p) p.innerHTML = '<b>' + moonPhaseName(st) + '</b><br>Oświetlenie <b>' + (st.k * 100).toFixed(1).replace('.', ',') + '%</b>' + far;
+  const sg = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2).replace('.', ',') + '°';
+  if (d) d.innerHTML = 'Wiek <b>' + st.age.toFixed(1).replace('.', ',') + ' dnia</b> · Odległość <b>' + Math.round(st.dist).toLocaleString('pl-PL') +
+    ' km</b><br>Libracja <b>' + sg(st.libL) + '</b> dł. · <b>' + sg(st.libB) + '</b> szer.';
 }
 
 // ═════════════════════════════════════════════════════════════
@@ -9650,12 +9104,14 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 </div>
 <script src="js/liquid-glass.js?v=3"></script>
 <script src="js/sylwester.js?v=2"></script>
-<script src="js/chronos-3d.js?v=5"></script>
+<script src="js/chronos-3d.js?v=6"></script>
 <script src="js/kosmos.js?v=1"></script>
 <script src="js/licz.js?v=1"></script>
 <script src="js/pory.js?v=1"></script>
+<script src="js/sejsm.js?v=1"></script>
+<script src="js/powietrze.js?v=1"></script>
 <script src="js/symulacja.js?v=2"></script>
-<script src="js/iss.js?v=2"></script>
+<script src="js/iss.js?v=3"></script>
 <script src="js/podroz-dzwiek.js?v=1"></script>
 <script src="js/podroz.js?v=3"></script>
 <script>document.getElementById('jrGo').onclick = () => ChronosPodroz.open(document.getElementById('jrSnd').checked);</script>

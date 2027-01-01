@@ -236,7 +236,7 @@ function build(box) {
     setText($('issHSun'), ev.l0 ? '☀️ w pełnym słońcu' : '🌑 w cieniu Ziemi'); setText($('issHNextL'), ev.l0 ? 'Zachód Słońca za' : 'Wschód Słońca za'); setText($('issHNext'), ev.t ? mm + ' min ' + sx + ' s' : 'dziś brak');
     const d = new Date(ms), h = ((d.getUTCHours() + d.getUTCMinutes() / 60 + lo2 / 15) % 24 + 24) % 24; setText($('issHLoc'), (st.U.dot(L) > 0 ? 'dzień' : 'noc') + ', ' + String(Math.floor(h)).padStart(2, '0') + ':' + String(Math.floor(h % 1 * 60)).padStart(2, '0'));
     const live = off < .02 && !fast; setText($('issWhen'), live ? 'Na żywo' : hm(ms)); setText($('issWhenS'), live ? 'położenie w tej chwili' : 'za ' + Math.round(off) + ' min'); $('issDock').classList.toggle('live', live); $('issLive').classList.toggle('on', live);
-    setText($('fxGLoc'), hasLoc() ? '📍 TWOJA LOKALIZACJA: ' + Math.abs(sunLat).toFixed(2) + '°' + (sunLat >= 0 ? 'N' : 'S') + ' · ' + Math.abs(sunLon).toFixed(2) + '°' + (sunLon >= 0 ? 'E' : 'W') : '📍 TWOJA LOKALIZACJA: nie ustawiona');
+    setText($('fxGLoc'), hasLoc() ? '📍 Twoja lokalizacja: ' + Math.abs(sunLat).toFixed(2) + '°' + (sunLat >= 0 ? 'N' : 'S') + ' · ' + Math.abs(sunLon).toFixed(2) + '°' + (sunLon >= 0 ? 'E' : 'W') : '📍 Twoja lokalizacja: nie ustawiona');
     strip();
   }
   // pasek pod suwakiem: kiedy stacja będzie w słońcu, a kiedy w cieniu
