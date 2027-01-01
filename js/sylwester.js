@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
    CHRONOSFERA — licznik na Nowy Rok
-   Od 1 grudnia odlicza do północy (czas lokalny odwiedzającego, z milisekundami), 1 i 2 stycznia składa życzenia.
+   Od 29 grudnia odlicza do północy (czas lokalny odwiedzającego, z milisekundami), od 1 do 5 stycznia składa życzenia.
    Rok liczy się sam, więc za rok nic nie trzeba zmieniać. Poza tym okresem licznika nie ma.
    · scena: WebGL2, fajerwerki liczone w całości na karcie graficznej (tor lotu = wzór, bez pamięci cząstek)
    · ostatnie 10 sekund przejmuje cały ekran, o północy rusza pokaz
@@ -21,7 +21,7 @@ const cell = (id, n) => { const e = $(id); e.innerHTML = '<i>0</i>'.repeat(n); r
 const put = (a, v) => { const t = pad(v, a.length); for (let i = 0; i < a.length; i++) if (a[i].nodeValue !== t[t.length - a.length + i]) a[i].nodeValue = t[t.length - a.length + i]; };
 let lastA = 0; function digits(ms) {
   const a = Math.abs(ms), d = Math.floor(a / 864e5), h = Math.floor(a / 36e5) % 24, m = Math.floor(a / 6e4) % 60, s = Math.floor(a / 1e3) % 60;
-  box.classList.toggle('dni', d > 0); put(D.d, Math.min(d, 99)); put(D.h, h); put(D.m, m); put(D.s, s); put(D.z, Math.floor(a % 1e3));
+  box.classList.toggle('dni', d > 0); put(D.d, Math.min(d, 99)); box.classList.toggle('d1', d < 10); $('nyDL').textContent = d === 1 ? 'dzień' : 'dni'; put(D.h, h); put(D.m, m); put(D.s, s); put(D.z, Math.floor(a % 1e3));
   const t = performance.now(); if (t - lastA > 30000) { lastA = t; $('nyClock').setAttribute('aria-label', (d ? d + ' dni, ' : '') + h + ' godzin i ' + m + ' minut'); }
 }
 

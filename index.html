@@ -264,70 +264,9 @@ footer{text-align:center;padding:40px 24px 60px;font-family:var(--mono);font-siz
   .moon-row{flex-direction:column;align-items:flex-start;}
 }
 
-/* ═══════════════════════════════════════════════════
-   LIVE COSMIC STATS
-═══════════════════════════════════════════════════ */
-.cosmic-live{position:relative;z-index:1;margin-bottom:56px;}
-.cosmic-live-box{
-  background:linear-gradient(135deg,rgba(10,15,35,0.97),rgba(8,10,20,0.99));
-  border:1px solid rgba(76,123,201,0.25);border-radius:24px;overflow:hidden;position:relative;
-}
-.cosmic-live-box::before{content:'';position:absolute;inset:0;border-radius:24px;
-  background:radial-gradient(ellipse 70% 60% at 20% 50%,rgba(76,123,201,0.07) 0%,transparent 60%),
-             radial-gradient(ellipse 50% 80% at 80% 30%,rgba(138,108,201,0.05) 0%,transparent 60%);
-  pointer-events:none;z-index:0;}
-.cosmic-live-box>*{position:relative;z-index:1;}
-.cosmic-live-top{padding:28px 36px 20px;display:flex;align-items:center;gap:16px;border-bottom:1px solid rgba(255,255,255,0.05);flex-wrap:wrap;}
-.cosmic-live-title{font-family:var(--serif);font-size:1.8rem;font-weight:300;}
-.cosmic-live-sub{font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:.2em;text-transform:uppercase;margin-top:2px;}
-.cosmic-live-uptime{margin-left:auto;text-align:right;}
-.cosmic-live-uptime-val{font-family:var(--mono);font-size:1rem;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.05em;}
-.cosmic-live-uptime-lbl{font-family:var(--mono);font-size:9.5px;color:var(--text-dim);letter-spacing:.15em;text-transform:uppercase;margin-top:2px;}
-.cosmic-hero-counter{padding:32px 36px 28px;display:flex;flex-direction:column;align-items:center;gap:4px;
-  border-bottom:1px solid rgba(255,255,255,0.05);
-  background:radial-gradient(ellipse 80% 100% at 50% 0%,rgba(76,123,201,0.06),transparent);}
-.cosmic-hero-label{font-family:var(--mono);font-size:10px;letter-spacing:.35em;color:var(--accent);text-transform:uppercase;opacity:.8;}
-.cosmic-hero-num{font-family:var(--mono);font-size:clamp(2rem,6vw,3.8rem);font-weight:700;font-variant-numeric:tabular-nums;
-  background:linear-gradient(135deg,#a0c8ff,var(--text),#6d9ee8);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  letter-spacing:.04em;line-height:1;}
-.cosmic-hero-unit{font-family:var(--mono);font-size:12px;color:var(--text-dim);letter-spacing:.2em;margin-top:4px;}
-.cosmic-hero-equiv{font-family:var(--sans);font-size:12px;color:rgba(160,200,255,0.45);margin-top:8px;font-style:italic;text-align:center;}
-.cosmic-stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));}
-.cls-stat{padding:22px 24px;border-right:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);
-  position:relative;overflow:hidden;transition:background .3s;}
-.cls-stat:hover{background:rgba(255,255,255,0.025);}
-.cls-stat-icon{font-size:20px;margin-bottom:8px;display:block;}
-.cls-stat-val{font-family:var(--mono);font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:4px;font-variant-numeric:tabular-nums;}
-/* flash removed — no more stutter */
-.cls-stat-label{font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:.12em;text-transform:uppercase;line-height:1.5;}
-.cls-stat-sub{font-family:var(--mono);font-size:9.5px;color:rgba(201,168,76,0.4);letter-spacing:.08em;margin-top:3px;}
-.cls-stat-bar{height:2px;background:rgba(255,255,255,0.05);border-radius:99px;margin-top:10px;overflow:hidden;}
-.cls-bar-fill{height:100%;border-radius:99px;transition:width 0.05s linear;}
 .live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;
   animation:livepulse 1.4s ease-in-out infinite;margin-right:6px;vertical-align:middle;flex-shrink:0;}
 @keyframes livepulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(76,201,122,0.5);}50%{opacity:.7;box-shadow:0 0 0 5px rgba(76,201,122,0);}}
-.speed-section{padding:24px 36px;border-top:1px solid rgba(255,255,255,0.05);
-  display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:start;}
-.speed-gauges{display:flex;flex-direction:column;gap:14px;min-width:180px;}
-.sgauge{display:flex;flex-direction:column;gap:4px;}
-.sgauge-top{display:flex;justify-content:space-between;align-items:baseline;}
-.sgauge-name{font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:.12em;text-transform:uppercase;}
-.sgauge-val{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--text);}
-.sgauge-bar{height:4px;background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden;}
-.sgauge-fill{height:100%;border-radius:99px;transition:width .4s ease;}
-.speed-facts{display:flex;flex-direction:column;gap:10px;}
-.sfact{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;background:rgba(255,255,255,0.02);
-  border-radius:10px;border-left:2px solid rgba(76,123,201,0.3);}
-.sfact-icon{font-size:15px;flex-shrink:0;margin-top:1px;}
-.sfact-text{font-size:12px;color:var(--text-dim);line-height:1.6;}
-.sfact-text strong{color:var(--text);}
-@media(max-width:680px){
-  .cosmic-live-top{padding:18px 18px 14px;}
-  .cosmic-hero-counter{padding:24px 18px;}
-  .cls-stat{padding:16px 16px;}
-  .speed-section{grid-template-columns:1fr;padding:18px;}
-}
 
 /* ─── BIO CLOCK ─────────────────────────────────── */
 .bio-clock-section{margin-bottom:80px;position:relative;z-index:1;}
@@ -1378,7 +1317,7 @@ html.is-mobile .wc-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
 /* telefon: zegary, zegar biologiczny i statystyki w dwóch kolumnach zamiast jednej długiej */
 html.is-mobile .clocks-scroll { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
 html.is-mobile .clock-card { padding: 14px; min-width: 0; }
-html.is-mobile .bio-grid, html.is-mobile .cosmic-stats-grid, html.is-mobile .moon-info-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+html.is-mobile .bio-grid, html.is-mobile .moon-info-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
 html.is-mobile .bio-grid { padding: 8px 12px 16px; }
 html.is-mobile .bio-tile { padding: 14px 10px; }
 html.is-mobile .moon-info-tile { padding: 12px; }
@@ -2395,8 +2334,9 @@ button:hover>.ball,button.active>.ball,.ball.on{animation-play-state:running;}
 <link rel="stylesheet" href="css/podroz.css?v=3">
 <link rel="stylesheet" href="css/iss.css?v=1">
 <link rel="stylesheet" href="css/niebo.css?v=1">
-<link rel="stylesheet" href="css/sylwester.css?v=1">
-<script>(d=>{if(d.getMonth()===11||(d.getMonth()===0&&d.getDate()<3))document.documentElement.classList.add("sylwester")})(new Date())</script>
+<link rel="stylesheet" href="css/sylwester.css?v=2">
+<link rel="stylesheet" href="css/kosmos.css?v=1">
+<script>(d=>{if((d.getMonth()===11&&d.getDate()>=29)||(d.getMonth()===0&&d.getDate()<=5))document.documentElement.classList.add("sylwester")})(new Date())</script>
 <link rel="preload" as="fetch" href="img/tlo/gwiazdy.bin" crossorigin>
 <link rel="preload" as="image" href="img/tlo/miasta.webp">
 <style id="chronos-roll-css">
@@ -2424,7 +2364,6 @@ rl-d::before{content:attr(data-o);position:absolute;left:.45em;right:.45em;top:0
 @keyframes rl-in{from{top:-1.05em;opacity:0}55%{opacity:1}to{top:0;opacity:1}}
 @keyframes rl-out{from{transform:none;opacity:1}to{transform:translateY(1.05em);opacity:0}}
 /* tekst z gradientem (background-clip:text) — cyfra w ruchu dostaje pełny kolor */
-.cosmic-hero-num rl-d{-webkit-text-fill-color:#cfe1ff;}
 /* sekundnik w kartach: zamiast powiększenia jest przewijanie, zostaje błysk koloru */
 html.rl-on .digit-val.tick{transform:none;}
 @media (prefers-reduced-motion:reduce){rl-n,rl-d::before{animation:none}rl-d::before{display:none}}
@@ -2593,7 +2532,7 @@ html.rl-on .digit-val.tick{transform:none;}
   <div class="tab-pane active" id="pane_general">
 
 
-  <!-- LICZNIK NA NOWY ROK: 1 grudnia – 2 stycznia, potem znika sam (js/sylwester.js) -->
+  <!-- LICZNIK NA NOWY ROK: co roku sam od 29 grudnia do 5 stycznia (daty w skrypcie na górze strony, kod: js/sylwester.js) -->
   <section class="ny-box no-roll" id="nyBox" data-s="przed" aria-label="Odliczanie do Nowego Roku">
     <canvas id="nyCanvas" data-nohd aria-hidden="true"></canvas>
     <div class="ny-ten" id="nyTen" aria-hidden="true"></div>
@@ -2601,7 +2540,7 @@ html.rl-on .digit-val.tick{transform:none;}
       <h2 class="ny-head" id="nyHead">Do Nowego Roku <b id="nyYear">2027</b></h2>
       <h2 class="ny-wish" id="nyWish" hidden>Szczęśliwego Nowego Roku <span class="ny-y">2027</span>!</h2>
       <div class="ny-clock" id="nyClock" role="timer">
-        <div class="ny-u ny-days"><span id="nyD">--</span><small>dni</small></div>
+        <div class="ny-u ny-days"><span id="nyD">--</span><small id="nyDL">dni</small></div>
         <div class="ny-u"><span id="nyH">--</span><small>godziny</small></div><div class="ny-sep" aria-hidden="true">:</div>
         <div class="ny-u"><span id="nyM">--</span><small>minuty</small></div><div class="ny-sep" aria-hidden="true">:</div>
         <div class="ny-u"><span id="nyS">--</span><small>sekundy</small></div>
@@ -2702,120 +2641,42 @@ html.rl-on .digit-val.tick{transform:none;}
   <!-- ═══════════════════════════════════════════
        LIVE COSMIC STATS
   ═══════════════════════════════════════════ -->
-  <section class="cosmic-live">
+  <section class="kp-wrap no-roll" id="kpWrap">
     <div class="section-head">
-      <h2 class="section-title">Kosmiczne statystyki na żywo</h2>
-      <p class="section-sub">// Liczniki od chwili otwarcia tej strony</p>
+      <h2 class="section-title">Twoja kosmiczna podróż</h2>
+      <p class="section-sub">// Nawet gdy siedzisz nieruchomo, lecisz przez kosmos. Liczymy od otwarcia strony</p>
     </div>
-    <div class="cosmic-live-box">
-
-      <!-- TOP BAR -->
-      <div class="cosmic-live-top">
-        <span style="font-size:26px">🌌</span>
-        <div>
-          <div class="cosmic-live-title">Twoja kosmiczna podróż <span class="live-dot"></span></div>
-          <div class="cosmic-live-sub">Dane aktualizowane co 50 ms — od momentu załadowania strony</div>
-        </div>
-        <div class="cosmic-live-uptime">
-          <div class="cosmic-live-uptime-val" id="cls_uptime">00:00:00</div>
-          <div class="cosmic-live-uptime-lbl">Czas od otwarcia</div>
-        </div>
+    <div class="c3-view kp-view" id="kpView">
+      <canvas id="kpCanvas" data-nohd tabindex="0" aria-label="Układ Słoneczny lecący przez Galaktykę, widok trójwymiarowy"></canvas>
+      <div class="c3-labels" id="kpLabels"></div>
+      <div class="kp-top">
+        <p class="kp-lead">Od otwarcia strony masz za sobą</p>
+        <div class="kp-num" id="kpNum" role="img" aria-label="Licznik przebytych kilometrów"></div><small>kilometrów</small>
+        <p class="kp-sp" id="kpSpeed">—</p><p id="kpSpeedH"></p>
+        <p class="kp-why" id="kpWhy"></p>
       </div>
-
-      <!-- HERO: total distance -->
-      <div class="cosmic-hero-counter">
-        <div class="cosmic-hero-label">🚀 Łączna odległość od otwarcia strony</div>
-        <div class="cosmic-hero-num" id="cls_total">0</div>
-        <div class="cosmic-hero-unit">KILOMETRÓW W KOSMOSIE</div>
-        <div class="cosmic-hero-equiv" id="cls_equiv">Obliczam...</div>
+      <div class="lg kp-refs"><span class="lg-fx"></span><div class="gl-seg" id="kpRef" role="group" aria-label="Względem czego liczyć">
+        <button type="button" data-r="slonce" aria-pressed="false">Słońce</button><button type="button" data-r="galaktyka" class="on" aria-pressed="true">Galaktyka</button><button type="button" data-r="kosmos" aria-pressed="false">Wszechświat</button></div></div>
+      <p class="kp-hint" id="kpHint">Przeciągnij, żeby obrócić. Odległości i tempo są skrócone</p>
+      <div class="lg kp-stop"><span class="lg-fx"></span>
+        <div class="kp-row"><div><small>Następny przystanek</small><b id="kpNext">—</b></div><div><small>Dotrzesz za</small><b id="kpLeft">—</b></div></div>
+        <div class="kp-bar"><div id="kpFill"></div></div>
+        <div class="kp-cap"><span>Za Tobą: <span id="kpPrev">start</span></span><span>Lecisz już <span id="kpUp">00:00:00</span></span></div>
       </div>
-
-      <!-- STAT GRID -->
-      <div class="cosmic-stats-grid">
-
-        <div class="cls-stat">
-          <span class="cls-stat-icon">☀️</span>
-          <div class="cls-stat-val" id="cls_sun">0</div>
-          <div class="cls-stat-label">Z Ziemią wokół Słońca</div>
-          <div class="cls-stat-sub">29,78 km/s — 107 280 km/h</div>
-          <div class="cls-stat-bar"><div class="cls-bar-fill" id="cls_sun_bar" style="width:0%;background:linear-gradient(90deg,#ffcc40,#ff8810)"></div></div>
-        </div>
-
-        <div class="cls-stat">
-          <span class="cls-stat-icon">🌌</span>
-          <div class="cls-stat-val" id="cls_galaxy">0</div>
-          <div class="cls-stat-label">Ze Słońcem przez Drogę Mleczną</div>
-          <div class="cls-stat-sub">230 km/s — 828 000 km/h</div>
-          <div class="cls-stat-bar"><div class="cls-bar-fill" id="cls_galaxy_bar" style="width:0%;background:linear-gradient(90deg,#8a6cc9,#4c7bc9)"></div></div>
-        </div>
-
-        <div class="cls-stat">
-          <span class="cls-stat-icon">🌍</span>
-          <div class="cls-stat-val" id="cls_rot">0</div>
-          <div class="cls-stat-label">Rotacja Ziemi (równik)</div>
-          <div class="cls-stat-sub">0,4651 km/s — 1 674 km/h</div>
-          <div class="cls-stat-bar"><div class="cls-bar-fill" id="cls_rot_bar" style="width:0%;background:linear-gradient(90deg,#4890f0,#4cc97a)"></div></div>
-        </div>
-
-        <div class="cls-stat">
-          <span class="cls-stat-icon">🔭</span>
-          <div class="cls-stat-val" id="cls_hubble">0</div>
-          <div class="cls-stat-label">Ekspansja Wszechświata</div>
-          <div class="cls-stat-sub">Hubble: ~70 km/s/Mpc</div>
-          <div class="cls-stat-bar"><div class="cls-bar-fill" id="cls_hubble_bar" style="width:0%;background:linear-gradient(90deg,#c94c7a,#8a6cc9)"></div></div>
-        </div>
-
-        <div class="cls-stat">
-          <span class="cls-stat-icon">💫</span>
-          <div class="cls-stat-val" id="cls_light">0</div>
-          <div class="cls-stat-label">Tyle przeleciało światło</div>
-          <div class="cls-stat-sub">299 792 km/s — prędkość graniczna</div>
-          <div class="cls-stat-bar"><div class="cls-bar-fill" id="cls_light_bar" style="width:0%;background:linear-gradient(90deg,#e8e4dc,#c9a84c)"></div></div>
-        </div>
-
-        <div class="cls-stat">
-          <span class="cls-stat-icon">🛰️</span>
-          <div class="cls-stat-val" id="cls_iss">0</div>
-          <div class="cls-stat-label">ISS przeleci od teraz</div>
-          <div class="cls-stat-sub">7,66 km/s — orbita 408 km</div>
-          <div class="cls-stat-bar"><div class="cls-bar-fill" id="cls_iss_bar" style="width:0%;background:linear-gradient(90deg,#4cc97a,#4cc9c9)"></div></div>
-        </div>
-
-        <div class="cls-stat">
-          <span class="cls-stat-icon">🚀</span>
-          <div class="cls-stat-val" id="cls_voyager">0</div>
-          <div class="cls-stat-label">Voyager 1 od Ziemi (przyrost)</div>
-          <div class="cls-stat-sub">17,0 km/s — poza Układem Słonecznym</div>
-          <div class="cls-stat-bar"><div class="cls-bar-fill" id="cls_voyager_bar" style="width:0%;background:linear-gradient(90deg,#c9774c,#c9a84c)"></div></div>
-        </div>
-
-        <div class="cls-stat">
-          <span class="cls-stat-icon">☄️</span>
-          <div class="cls-stat-val" id="cls_photon">0</div>
-          <div class="cls-stat-label">Fotony słoneczne dotarły tu za</div>
-          <div class="cls-stat-sub">8 min 20 s = 149,6 mln km</div>
-          <div class="cls-stat-bar"><div class="cls-bar-fill" id="cls_photon_bar" style="width:0%;background:linear-gradient(90deg,#ffcc40,#e8c96d)"></div></div>
-        </div>
-
-      </div>
-
-      <!-- SPEED SECTION -->
-      <div class="speed-section">
-        <div class="speed-gauges">
-          <div style="font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--text-dim);text-transform:uppercase;margin-bottom:6px;">Prędkości względem...</div>
-          <div class="sgauge"><div class="sgauge-top"><span class="sgauge-name">🌍 Słońca</span><span class="sgauge-val">29,78 km/s</span></div><div class="sgauge-bar"><div class="sgauge-fill" style="width:3%;background:#ffcc40"></div></div></div>
-          <div class="sgauge"><div class="sgauge-top"><span class="sgauge-name">🌌 Centrum Galaktyki</span><span class="sgauge-val">230 km/s</span></div><div class="sgauge-bar"><div class="sgauge-fill" style="width:23%;background:#8a6cc9"></div></div></div>
-          <div class="sgauge"><div class="sgauge-top"><span class="sgauge-name">🌐 CMB (tło mikrofal.)</span><span class="sgauge-val">370 km/s</span></div><div class="sgauge-bar"><div class="sgauge-fill" style="width:37%;background:#4c7bc9"></div></div></div>
-          <div class="sgauge"><div class="sgauge-top"><span class="sgauge-name">💫 Światło (c)</span><span class="sgauge-val">299 792 km/s</span></div><div class="sgauge-bar"><div class="sgauge-fill" style="width:100%;background:linear-gradient(90deg,#e8e4dc,#c9a84c)"></div></div></div>
-        </div>
-        <div class="speed-facts">
-          <div class="sfact"><span class="sfact-icon">🌍</span><div class="sfact-text">Ziemia porusza się wokół Słońca z prędkością <strong>107 280 km/h</strong> — szybciej niż jakakolwiek kula wystrzelona z broni.</div></div>
-          <div class="sfact"><span class="sfact-icon">🌌</span><div class="sfact-text">Układ Słoneczny okrąża Drogę Mleczną z prędkością <strong>828 000 km/h</strong>. Pełny obrót zajmuje ok. <strong>225 milionów lat</strong> — to rok galaktyczny.</div></div>
-          <div class="sfact"><span class="sfact-icon">💡</span><div class="sfact-text">Mimo tych prędkości, żadne ciało materialne nie może osiągnąć prędkości światła — <strong>1 079 251 848 km/h</strong> — zgodnie z teorią Einsteina.</div></div>
-          <div class="sfact"><span class="sfact-icon">🚀</span><div class="sfact-text">Voyager 1, wystrzelony w 1977 r., jest <strong>najdalszym obiektem stworzonym przez człowieka</strong>. Jego sygnał radiowy leci do Ziemi prawie dobę.</div></div>
-        </div>
-      </div>
-
+      <div class="c3-msg" id="kpMsg"></div>
+    </div>
+    <div class="kp-grid">
+      <article class="kp-tile"><img src="img/kosmos/slonce.webp" alt="" loading="lazy" decoding="async" width="520" height="325"><h3>Z Ziemią dookoła Słońca</h3><strong><span id="kpV_ziemia">0</span><small>km</small></strong><p id="kpE_ziemia"></p><div class="kp-v" id="kpS_ziemia"></div></article>
+      <article class="kp-tile"><img src="img/kosmos/ziemia.webp" alt="" loading="lazy" decoding="async" width="520" height="325"><h3>Z obracającą się Ziemią</h3><strong><span id="kpV_obrot">0</span><small>km</small></strong><p id="kpE_obrot"></p><div class="kp-v" id="kpS_obrot"></div></article>
+      <article class="kp-tile"><img src="img/kosmos/galaktyka.webp" alt="" loading="lazy" decoding="async" width="520" height="325"><h3>Ze Słońcem dookoła Galaktyki</h3><strong><span id="kpV_galaktyka">0</span><small>km</small></strong><p id="kpE_galaktyka"></p><div class="kp-v" id="kpS_galaktyka"></div></article>
+      <article class="kp-tile"><img src="img/kosmos/iss.webp" alt="" loading="lazy" decoding="async" width="520" height="325"><h3>Tyle przeleciała stacja ISS</h3><strong><span id="kpV_iss">0</span><small>km</small></strong><p id="kpE_iss"></p><div class="kp-v" id="kpS_iss"></div></article>
+      <article class="kp-tile"><img src="img/kosmos/voyager.webp" alt="" loading="lazy" decoding="async" width="520" height="325"><h3>Tyle przeleciał Voyager&nbsp;1</h3><strong><span id="kpV_voyager">0</span><small>km</small></strong><p id="kpE_voyager"></p><div class="kp-v" id="kpS_voyager"></div></article>
+      <article class="kp-tile"><img src="img/kosmos/swiatlo.webp" alt="" loading="lazy" decoding="async" width="520" height="325"><h3>Tyle przeleciało światło</h3><strong><span id="kpV_swiatlo">0</span><small>km</small></strong><p id="kpE_swiatlo"></p><div class="kp-v" id="kpS_swiatlo"></div></article>
+    </div>
+    <div class="kp-facts">
+      <div><h3 id="kpYear">W tym roku</h3><p>Liczone od północy 1 stycznia, w wybranym wyżej układzie odniesienia.</p></div>
+      <div><h3>Rok galaktyczny</h3><p>Jedno okrążenie Galaktyki trwa ponad 200 milionów lat. Gdy Słońce było tu ostatnio, na Ziemi żyły pierwsze dinozaury.</p></div>
+      <div><h3>Dzień świetlny</h3><p>18 listopada 2026 Voyager 1 jako pierwszy pojazd oddalił się od Ziemi o 25,9 mld km. Światło leci tam całą dobę.</p></div>
     </div>
   </section>
 
@@ -5704,169 +5565,6 @@ function showToast(msg){
   const t=document.getElementById('toast');document.getElementById('toastTxt').textContent=msg;t.classList.add('show');
   clearTimeout(showToast.t);showToast.t=setTimeout(()=>t.classList.remove('show'),2800);
 }
-
-
-// ═══════════════════════════════════════════════════════════
-//  LIVE COSMIC STATS ENGINE  (smooth, no-flicker)
-// ═══════════════════════════════════════════════════════════
-(function(){
-  // Use performance.now() for sub-ms precision, no Date.now() drift
-  const T0 = performance.now();
-
-  const SPD = {
-    earth_sun:  29.78,       // km/s — Earth around Sun
-    sun_galaxy: 230.0,       // km/s — Sun around Milky Way
-    earth_rot:  0.4651,      // km/s — equatorial rotation
-    hubble_ref: 2.2,         // km/s — reference recession
-    light:      299792.458,  // km/s — speed of light
-    iss:        7.66,        // km/s — ISS
-    voyager1:   17.0,        // km/s — Voyager 1
-  };
-
-  // ── FORMATTING ─────────────────────────────────────────
-  // Each stat has a FIXED unit so the text never jumps format mid-run.
-  // We pick the unit based on the speed (what range will it reach in ~1 hour?)
-  // and always render with consistent decimal places.
-
-  // Returns { value, unit, decimals } for a given km total
-  // Unit is FIXED per counter — chosen at construction time.
-  function makeFormatter(speed_km_s) {
-    const km_per_hour = speed_km_s * 3600;
-    // Pick a stable unit that stays relevant for the first hour
-    if (km_per_hour >= 1e9)       return { div: 1e6, unit: 'mln km', dec: 3 };
-    if (km_per_hour >= 1e6)       return { div: 1e3, unit: 'tys. km', dec: 2 };
-    if (km_per_hour >= 1e4)       return { div: 1,   unit: 'km',      dec: 1 };
-    return                               { div: 1,   unit: 'km',      dec: 3 };
-  }
-
-  // Render a number with fixed decimals, no locale (fast, no stutter)
-  function renderNum(km, fmt) {
-    const val = km / fmt.div;
-    return val.toFixed(fmt.dec).replace('.',',') + ' ' + fmt.unit;
-  }
-
-  // Hero: always show consistent precision, unit shifts at clean milestones
-  function heroText(km) {
-    if (km < 100)            return km.toFixed(2).replace('.',',')                       + ' km';
-    if (km < 100000)         return km.toFixed(1).replace('.',',')                       + ' km';
-    if (km < 1e8)            return (km/1000).toFixed(2).replace('.',',')                + ' tys. km';
-    if (km < 1e11)           return (km/1e6).toFixed(4).replace('.',',')                 + ' mln km';
-    return                          (km/1e9).toFixed(6).replace('.',',')                 + ' mld km';
-  }
-
-  // Uptime: HH:MM:SS.d  (tenths of second for smoothness)
-  function uptimeText(ms) {
-    const total_s = ms / 1000;
-    const h   = Math.floor(total_s / 3600);
-    const m   = Math.floor((total_s % 3600) / 60);
-    const s   = Math.floor(total_s % 60);
-    const d   = Math.floor((total_s % 1) * 10); // tenths
-    return String(h).padStart(2,'0') + ':' +
-           String(m).padStart(2,'0') + ':' +
-           String(s).padStart(2,'0') + '.' + d;
-  }
-
-  function equivText(km) {
-    if (km < 1)          return 'Startujemy... 🚀';
-    if (km < 12742)      return (km/12742*100).toFixed(3).replace('.',',') + '% średnicy Ziemi';
-    if (km < 384400)     return (km/384400*100).toFixed(2).replace('.',',') + '% drogi do Księżyca';
-    if (km < 149597870)  return (km/149597870*100).toFixed(4).replace('.',',') + '% drogi do Słońca';
-    const au = km / 149597870;
-    if (au < 1.5)        return au.toFixed(5).replace('.',',')  + ' AU — za orbitą Ziemi';
-    if (au < 5.2)        return au.toFixed(4).replace('.',',')  + ' AU — między Marsem a Jowiszem';
-    if (au < 30)         return au.toFixed(3).replace('.',',')  + ' AU — zewnętrzny Układ Słoneczny';
-    if (au < 122)        return au.toFixed(2).replace('.',',')  + ' AU — jak Voyager 1 🚀';
-    return (km/9.461e12).toFixed(5).replace('.',',') + ' lat świetlnych od Ziemi 🌌';
-  }
-
-  // ── DOM REFS ───────────────────────────────────────────
-  const $ = id => document.getElementById(id);
-  const els = {
-    uptime: $('cls_uptime'), total: $('cls_total'), equiv: $('cls_equiv'),
-    sun:    $('cls_sun'),    sun_bar:    $('cls_sun_bar'),
-    galaxy: $('cls_galaxy'), galaxy_bar: $('cls_galaxy_bar'),
-    rot:    $('cls_rot'),    rot_bar:    $('cls_rot_bar'),
-    hubble: $('cls_hubble'), hubble_bar: $('cls_hubble_bar'),
-    light:  $('cls_light'),  light_bar:  $('cls_light_bar'),
-    iss:    $('cls_iss'),    iss_bar:    $('cls_iss_bar'),
-    voyager:$('cls_voyager'),voyager_bar:$('cls_voyager_bar'),
-    photon: $('cls_photon'), photon_bar: $('cls_photon_bar'),
-  };
-
-  // Pre-build formatters (fixed per stat)
-  const FMT = {
-    sun:     makeFormatter(SPD.earth_sun),
-    galaxy:  makeFormatter(SPD.sun_galaxy),
-    rot:     makeFormatter(SPD.earth_rot),
-    hubble:  makeFormatter(SPD.hubble_ref),
-    light:   makeFormatter(SPD.light),
-    iss:     makeFormatter(SPD.iss),
-    voyager: makeFormatter(SPD.voyager1),
-  };
-
-  // Bar: grows 0→100% over 60 seconds for visual feel
-  function barPct(km, spd) {
-    return Math.min(99.5, (km / (spd * 60)) * 100).toFixed(2) + '%';
-  }
-
-  // ── RENDER LOOP ────────────────────────────────────────
-  // rAF handles timing (smooth), DOM writes throttled to ~20fps
-  let lastDom = 0;
-  const DOM_INTERVAL = 50; // ms between DOM writes (20fps) — smooth but not stutter
-
-  // Displayed values — we interpolate these toward real values
-  let displayTotal = 0;
-
-  function tick(now) {
-    const elapsed_s = (now - T0) / 1000;
-
-    // Compute true values
-    const km_sun     = SPD.earth_sun    * elapsed_s;
-    const km_galaxy  = SPD.sun_galaxy   * elapsed_s;
-    const km_rot     = SPD.earth_rot    * elapsed_s;
-    const km_hubble  = SPD.hubble_ref   * elapsed_s;
-    const km_light   = SPD.light        * elapsed_s;
-    const km_iss     = SPD.iss          * elapsed_s;
-    const km_voyager = SPD.voyager1     * elapsed_s;
-    const km_total   = km_sun + km_galaxy + km_rot;
-
-    // Throttle DOM writes — this is the key fix for stutter
-    if (now - lastDom >= DOM_INTERVAL) {
-      lastDom = now;
-
-      // Uptime (always update — only HH:MM:SS.d, fast string)
-      if (els.uptime) els.uptime.textContent = uptimeText(elapsed_s * 1000);
-
-      // Hero total
-      if (els.total) els.total.textContent = heroText(km_total);
-      if (els.equiv) els.equiv.textContent = equivText(km_total);
-
-      // Individual stats — no class toggling, pure textContent
-      if (els.sun)     els.sun.textContent     = renderNum(km_sun,    FMT.sun);
-      if (els.galaxy)  els.galaxy.textContent  = renderNum(km_galaxy, FMT.galaxy);
-      if (els.rot)     els.rot.textContent     = renderNum(km_rot,    FMT.rot);
-      if (els.hubble)  els.hubble.textContent  = renderNum(km_hubble, FMT.hubble);
-      if (els.light)   els.light.textContent   = renderNum(km_light,  FMT.light);
-      if (els.iss)     els.iss.textContent     = renderNum(km_iss,    FMT.iss);
-      if (els.voyager) els.voyager.textContent = renderNum(km_voyager,FMT.voyager);
-      if (els.photon)  els.photon.textContent  = renderNum(km_light,  FMT.light);
-
-      // Bars — CSS transitions handle the visual smoothness
-      if (els.sun_bar)     els.sun_bar.style.width     = barPct(km_sun,     SPD.earth_sun);
-      if (els.galaxy_bar)  els.galaxy_bar.style.width  = barPct(km_galaxy,  SPD.sun_galaxy);
-      if (els.rot_bar)     els.rot_bar.style.width     = barPct(km_rot,     SPD.earth_rot);
-      if (els.hubble_bar)  els.hubble_bar.style.width  = barPct(km_hubble,  SPD.hubble_ref);
-      if (els.light_bar)   els.light_bar.style.width   = barPct(km_light,   SPD.light);
-      if (els.iss_bar)     els.iss_bar.style.width     = barPct(km_iss,     SPD.iss);
-      if (els.voyager_bar) els.voyager_bar.style.width = barPct(km_voyager, SPD.voyager1);
-      if (els.photon_bar)  els.photon_bar.style.width  = barPct(km_light,   SPD.light);
-    }
-
-    requestAnimationFrame(tick);
-  }
-
-  requestAnimationFrame(tick);
-})();
 
 
 // ═══════════════════════════════════════════════════════════
@@ -9953,7 +9651,7 @@ function spawnMeteor(big) {
 window.chronosMeteor = () => spawnMeteor(true);
 function startSky() { if (!sky.running) { sky.running = true; sky.last = performance.now(); requestAnimationFrame(skyLoop); } }
 function skyLoop(ts) {
-  const ctx = sky.ctx, dt = Math.min(0.05, (ts - sky.last) / 1000); sky.last = ts;
+  const ctx = sky.ctx, dt = Math.max(0, Math.min(0.05, (ts - sky.last) / 1000)); sky.last = ts;
   ctx.clearRect(0, 0, sky.W, sky.H);
   for (let i = sky.meteors.length - 1; i >= 0; i--) {
     const m = sky.meteors[i];
@@ -10681,8 +10379,9 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   <div class="pd-load no-roll"><i></i><p id="pdLoadT"></p><div class="pd-prog"><span><b id="pdProg"></b></span><em id="pdLoadP">0%</em></div><button type="button" id="pdSkip">Wróć na stronę</button></div>
 </div>
 <script src="js/liquid-glass.js?v=3"></script>
-<script src="js/sylwester.js?v=1"></script>
+<script src="js/sylwester.js?v=2"></script>
 <script src="js/chronos-3d.js?v=5"></script>
+<script src="js/kosmos.js?v=1"></script>
 <script src="js/symulacja.js?v=2"></script>
 <script src="js/iss.js?v=2"></script>
 <script src="js/podroz-dzwiek.js?v=1"></script>
