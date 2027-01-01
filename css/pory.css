@@ -1,0 +1,34 @@
+/* CHRONOSFERA — „Kalendarz natury” (js/pory.js) */
+.pr-wrap{--pc:#8fd0f5;--pc2:#dff2ff;position:relative;z-index:1;margin-bottom:56px;font-family:var(--sans);}
+.c3-view.pr-view{height:660px;border-radius:26px;background:#0a1226;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 70px rgba(0,0,0,.5);}
+.pr-view .c3-msg{background:transparent;padding-bottom:180px;}
+.pr-view::after{content:'';position:absolute;inset:0 0 auto;height:210px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(6,16,46,.34),rgba(6,16,46,0));}
+.pr-h{position:absolute;top:24px;z-index:2;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.6),0 0 3px rgba(0,0,0,.45);} .pr-h p{margin:0;font-size:15px;line-height:1.4;color:rgba(255,255,255,.94);} .pr-h .b{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,60px);line-height:1;color:#fff;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1;}
+.pr-h.l{left:30px;} .pr-h.r{right:30px;text-align:right;} .pr-h .b+p{margin-top:8px;}
+.pr-dock.lg{position:absolute;left:18px;right:18px;bottom:18px;z-index:3;padding:10px 16px 14px;border-radius:28px;} .pr-dock>.lg-fx{background-color:rgba(8,12,26,.40);} .pr-dock>*:not(.lg-fx){position:relative;z-index:1;}
+.pr-dock .gls-fill{background:linear-gradient(90deg,var(--pc),var(--pc2));transition:background .6s;} .pr-months{display:flex;margin:-3px 23px 0;font-size:12.5px;color:rgba(255,255,255,.76);} .pr-months span{flex:1;text-align:center;}
+.pr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;} .pr-row>div{display:flex;gap:8px;align-items:center;} .pr-row>.gl-seg{gap:0;align-items:stretch;}
+#prLive i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);} #prLive.on{color:#fff;background:rgba(255,255,255,.2);} #prLive.on i{background:#4be08a;box-shadow:0 0 8px #4be08a;}
+.pr-hint{position:absolute;left:50%;top:34px;transform:translateX(-50%);z-index:2;margin:0;font-size:13px;color:rgba(255,255,255,.9);text-shadow:0 1px 6px #000,0 0 2px #000;pointer-events:none;transition:opacity .6s;white-space:nowrap;}
+
+/* odliczanie do następnej pory roku */
+.pr-now{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px 56px;align-items:start;margin:34px 8px 0;}
+.pr-now h3{margin:0;font-family:var(--sans);font-size:16px;font-weight:500;color:rgba(240,236,228,.86);}
+.pr-cd{display:flex;gap:clamp(14px,2.6vw,30px);margin-top:8px;} .pr-cd[hidden],.pr-bar[hidden]{display:none;} .pr-cd b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.4vw,78px);line-height:1;color:var(--pc2);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;transition:color .6s;} .pr-cd span{font-size:13.5px;color:rgba(240,236,228,.70);}
+.pr-bar{margin-top:18px;} .pr-bar>div{height:7px;border-radius:7px;background:rgba(255,255,255,.13);overflow:hidden;} .pr-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--pc),var(--pc2));transform-origin:0 50%;} .pr-bar p{display:flex;justify-content:space-between;margin:8px 0 0;font-size:13.5px;color:rgba(240,236,228,.74);font-variant-numeric:tabular-nums;}
+.pr-tx p{margin:0;font-size:16px;line-height:1.6;color:rgba(240,236,228,.86);} .pr-tx p+p{margin-top:12px;font-size:14px;line-height:1.55;color:rgba(240,236,228,.66);}
+.pr-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:0 34px;margin:30px 8px 0;} .pr-nums div{padding:16px 0 0;border-top:1px solid rgba(255,255,255,.14);} .pr-nums b{display:block;font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.1;color:#fff;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1;} .pr-nums span{display:block;font-size:14px;line-height:1.5;color:rgba(240,236,228,.76);} .pr-nums small{font-size:12.5px;color:rgba(240,236,228,.56);}
+
+/* dzień i noc przez cały rok */
+.pr-ch{margin:44px 8px 0;} .pr-ch h3,.pr-li h3{margin:0;font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.15;color:var(--text);} .pr-ch p{margin:6px 0 14px;max-width:760px;font-size:14.5px;line-height:1.55;color:rgba(240,236,228,.76);} #prChart{display:block;width:100%;height:270px;cursor:ew-resize;touch-action:pan-y;}
+
+/* co się dzieje w tym miesiącu */
+.pr-li{margin:44px 8px 0;} .pr-li h3 span{color:var(--pc2);transition:color .6s;} .pr-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 34px;margin-top:20px;} .pr-g h4{margin:0;padding:14px 0 4px;border-top:2px solid var(--pc);font-family:var(--sans);font-size:15px;font-weight:600;color:#fff;transition:border-color .6s;}
+.pr-g ul{list-style:none;margin:0;padding:0;} .pr-g li{padding:10px 0;font-size:14.5px;line-height:1.5;color:rgba(240,236,228,.78);} .pr-g li b{display:block;font-weight:600;color:#fff;} .pr-g a{color:var(--gold2);text-underline-offset:3px;} .pr-src{margin:22px 8px 0;font-size:12.5px;line-height:1.5;color:rgba(240,236,228,.56);}
+
+@media(max-width:1000px){.pr-g{grid-template-columns:repeat(2,minmax(0,1fr));} .pr-row{flex-wrap:wrap;justify-content:center;} .pr-hint{display:none;}}
+@media(max-width:680px){
+  .c3-view.pr-view{height:720px;border-radius:22px;} .pr-h{top:18px;} .pr-h.l{left:18px;} .pr-h.r{right:18px;} .pr-h p{font-size:13.5px;} .pr-h .b{font-size:25px;white-space:nowrap;}
+  .pr-dock.lg{left:8px;right:8px;bottom:8px;padding:8px 10px 10px;border-radius:26px;} .pr-months{margin:-3px 18px 0;font-size:12px;} .pr-months span:nth-child(even){visibility:hidden;} .pr-row{gap:8px;} .pr-row>div{width:100%;} .pr-row .gl-seg{flex:1;} .pr-row .gl-seg button{flex:1;padding:0 4px;} .pr-row .gl-btn{flex:1;padding:0 10px;min-width:0;}
+  .pr-now{grid-template-columns:1fr;margin-top:26px;} .pr-nums{grid-template-columns:1fr;gap:0;} .pr-nums div{padding:13px 0;} .pr-g{grid-template-columns:1fr;} .pr-g ul{padding-bottom:14px;} #prChart{height:230px;}
+}

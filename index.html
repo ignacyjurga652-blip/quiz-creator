@@ -525,102 +525,7 @@ footer{text-align:center;padding:40px 24px 60px;font-family:var(--mono);font-siz
 .wc-bar { height: 2px; background: rgba(255,255,255,0.05); border-radius: 99px; margin-top: 10px; overflow: hidden; }
 .wc-bar-fill { height: 100%; border-radius: 99px; background: var(--wc-color, var(--green)); transition: width .4s ease; }
 
-/* ═══════════════════════════════════════════════════
-   NATURE CALENDAR
-═══════════════════════════════════════════════════ */
-.nature-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 56px; }
-.nature-card {
-  background: var(--card); border: 1px solid var(--card-border);
-  border-radius: 18px; overflow: hidden; position: relative;
-}
-.nature-card::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-  background: var(--nc-color, #4cc97a);
-}
-.nature-card-header {
-  padding: 22px 24px 16px;
-  border-bottom: 1px solid rgba(255,255,255,0.05);
-  display: flex; align-items: center; gap: 12px;
-}
-.nature-card-icon { font-size: 24px; }
-.nature-card-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 300; }
-.nature-card-sub { font-family: var(--mono); font-size: 10px; color: var(--text-dim); letter-spacing: .15em; margin-top: 2px; }
-.nature-card-body { padding: 18px 24px 22px; }
-.nature-item {
-  display: flex; align-items: flex-start; gap: 10px;
-  padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
-}
-.nature-item:last-child { border-bottom: none; }
-.nature-item-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
-.nature-item-text { font-size: 13px; color: var(--text-dim); line-height: 1.5; }
-.nature-item-text strong { color: var(--text); }
-.nature-season-card {
-  background: linear-gradient(135deg, rgba(76,201,122,0.08), rgba(76,201,201,0.05));
-  border: 1px solid rgba(var(--sc-rgb,76,201,122),0.25); border-radius: 18px;
-  padding: 28px; margin-bottom: 24px; position: relative; overflow: hidden;
-  transition: border-color .4s, background .4s;
-}
-.nature-season-card::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-  background: linear-gradient(90deg, var(--sc-color,#4cc97a), var(--sc-color2,#4cc9c9));
-  transition: background .4s;
-}
-/* Navigation arrows */
-.season-nav {
-  display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 16px;
-}
-.season-nav-btn {
-  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
-  color: var(--text-dim); width: 36px; height: 36px; border-radius: 50%;
-  cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center;
-  transition: all .2s; flex-shrink: 0;
-}
-.season-nav-btn:hover { background: rgba(255,255,255,0.12); color: var(--text); border-color: rgba(255,255,255,0.25); }
-.season-dots { display: flex; gap: 6px; }
-.season-dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: rgba(255,255,255,0.2); cursor: pointer;
-  transition: background .25s, transform .25s;
-}
-.season-dot.active { background: var(--sc-color,#4cc97a); transform: scale(1.4); }
-/* Current badge */
-.season-current-badge {
-  display: inline-flex; align-items: center; gap: 5px;
-  background: rgba(76,201,122,0.12); border: 1px solid rgba(76,201,122,0.3);
-  border-radius: 99px; padding: 3px 10px; margin-bottom: 10px;
-  font-family: var(--mono); font-size:9.5px; letter-spacing: .18em; color: #4cc97a;
-  text-transform: uppercase; transition: opacity .3s;
-}
-.season-current-badge.hidden { opacity: 0; pointer-events: none; }
-.season-big { font-size: 64px; display: block; text-align: center; margin-bottom: 8px;
-  transition: transform .3s ease; }
-.season-big.entering { transform: scale(0.7); opacity: 0; }
-@keyframes seasonfloat { 0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);} }
-.season-big.floating { animation: seasonfloat 4s ease-in-out infinite; }
-.season-name { font-family: var(--serif); font-size: 2rem; font-weight: 300; text-align: center; margin-bottom: 4px; transition: opacity .3s; }
-.season-dates { font-family: var(--mono); font-size: 10px; color: var(--text-dim); letter-spacing: .2em; text-align: center; margin-bottom: 20px; }
-.season-progress-wrap { max-width: 400px; margin: 0 auto; }
-.season-progress-label { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: var(--text-dim); margin-bottom: 6px; }
-.season-progress-label span { color: var(--sc-color,#4cc97a); font-weight: 700; transition: color .3s; }
-.season-bar-bg { height: 4px; background: rgba(255,255,255,0.07); border-radius: 99px; overflow: hidden; }
-.season-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--sc-color,#4cc97a), var(--sc-color2,#4cc9c9)); box-shadow: 0 0 8px rgba(76,201,122,0.4); transition: width .6s ease, background .4s; }
-.season-extras { max-width: 560px; margin: 20px auto 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-.season-extra-item { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 8px 14px; font-family: var(--mono); font-size: 10px; color: var(--text-dim); letter-spacing: .08em; }
-.season-extra-item strong { color: var(--text); display: block; margin-bottom: 2px; font-size: 11px; }
-.day-length-bar {
-  background: var(--card); border: 1px solid var(--card-border);
-  border-radius: 14px; padding: 20px 24px; margin-bottom: 20px;
-}
-.dlb-title { font-family: var(--mono); font-size: 10px; color: var(--text-dim); letter-spacing: .18em; text-transform: uppercase; margin-bottom: 14px; }
-.dlb-track { height: 24px; background: rgba(0,0,0,0.3); border-radius: 99px; overflow: hidden; position: relative; }
-.dlb-night-l { position: absolute; left: 0; top: 0; bottom: 0; background: #0a0d1e; border-radius: 99px 0 0 99px; }
-.dlb-day    { position: absolute; top: 0; bottom: 0; background: linear-gradient(90deg, #ff9020, #ffdd40, #ff9020); border-radius: 0; display: flex; align-items: center; justify-content: center; }
-.dlb-day span { font-family: var(--mono); font-size: 10px; font-weight: 700; color: #080a10; letter-spacing: .1em; }
-.dlb-night-r { position: absolute; right: 0; top: 0; bottom: 0; background: #0a0d1e; border-radius: 0 99px 99px 0; }
-.dlb-labels { display: flex; justify-content: space-between; margin-top: 8px; font-family: var(--mono); font-size: 10px; color: var(--text-dim); letter-spacing: .1em; }
-
 @media(max-width:680px) {
-  .nature-layout { grid-template-columns: 1fr; }
   .wc-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
   .earth-hero-grid { grid-template-columns: repeat(2, 1fr); }
 }
@@ -1344,7 +1249,6 @@ html.is-mobile .iss-crew-grid { grid-template-columns: repeat(2, 1fr); }
 html.is-mobile .iss-facts-grid { grid-template-columns: 1fr; }
 html.is-mobile .iss-pass-grid { grid-template-columns: repeat(2, 1fr); }
 
-html.is-mobile .nature-layout { grid-template-columns: 1fr; }
 html.is-mobile .volcano-grid { grid-template-columns: 1fr; }
 
 html.is-mobile .quake-list .quake-item { padding: 8px 14px; }
@@ -1952,7 +1856,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 
 /* ── Karty: szkło, fazowana krawędź, światło podążające za kursorem ── */
 .card,.year-hero,.add-form,.life-box,.clock-card,.bio-clock-box,.sun-box,.fact-card,.time-machine-card,
-.wc-card,.nature-card,.day-length-bar,.featured-box,.record-card,.threat-card,.wonders-wrap,.moon-big-box,.volcano-card,
+.wc-card,.featured-box,.record-card,.threat-card,.wonders-wrap,.moon-big-box,.volcano-card,
 .quake-box,.aqi-box,.dna-box,.med-card,.body-card,.disc-wrap,.sci-live-card,.ss-hero-card,.ss-planet-card,.ss-fact-card,
 .iss-hero-card,.iss-pass-box,.iss-crew-card,.iss-fact,.about-stat-card,.about-feature,.sim-info-card,.hist-card{
   position:relative;--mx:-999px;--my:-999px;
@@ -1974,7 +1878,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 }
 /* fazowana krawędź (1 px pierścień, maska): światło z góry + błysk pod kursorem */
 .card::after,.year-hero::after,.add-form::after,.life-box::after,.clock-card::after,.bio-clock-box::after,
-.sun-box::after,.fact-card::after,.time-machine-card::after,.wc-card::after,.nature-card::after,.day-length-bar::after,
+.sun-box::after,.fact-card::after,.time-machine-card::after,.wc-card::after,
 .featured-box::after,.record-card::after,.threat-card::after,.wonders-wrap::after,.moon-big-box::after,.volcano-card::after,
 .quake-box::after,.aqi-box::after,.dna-box::after,.med-card::after,.body-card::after,.disc-wrap::after,.sci-live-card::after,
 .ss-hero-card::after,.ss-planet-card::after,.ss-fact-card::after,.iss-hero-card::after,.iss-pass-box::after,.iss-crew-card::after,
@@ -1993,7 +1897,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 }
 /* kolorowe paski akcentu świecą do wnętrza karty jak listwa LED */
 .card::before,.year-hero::before,.life-box::before,.clock-card::before,.bio-clock-box::before,.sun-box::before,
-.fact-card::before,.time-machine-card::before,.wc-card::before,.nature-card::before,.featured-box::before,.record-card::before,
+.fact-card::before,.time-machine-card::before,.wc-card::before,.featured-box::before,.record-card::before,
 .threat-card::before,.wonders-wrap::before,.moon-big-box::before,.volcano-card::before,.quake-box::before,.aqi-box::before,
 .dna-box::before,.med-card::before,.body-card::before,.disc-wrap::before,.sci-live-card::before,.ss-hero-card::before,
 .ss-planet-card::before,.iss-hero-card::before,.iss-pass-box::before,.iss-crew-card::before,.about-stat-card::before{
@@ -2339,6 +2243,7 @@ button:hover>.ball,button.active>.ball,.ball.on{animation-play-state:running;}
 <link rel="stylesheet" href="css/niebo.css?v=1">
 <link rel="stylesheet" href="css/sylwester.css?v=2">
 <link rel="stylesheet" href="css/kosmos.css?v=1">
+<link rel="stylesheet" href="css/pory.css?v=1">
 <script>(d=>{if((d.getMonth()===11&&d.getDate()>=29)||(d.getMonth()===0&&d.getDate()<=5))document.documentElement.classList.add("sylwester")})(new Date())</script>
 <link rel="preload" as="fetch" href="img/tlo/gwiazdy.bin" crossorigin>
 <link rel="preload" as="image" href="img/tlo/miasta.webp">
@@ -3178,106 +3083,47 @@ html.rl-on .digit-val.tick{transform:none;}
       </div>
     </div>
 
-    <!-- NATURE CALENDAR -->
+    <!-- KALENDARZ NATURY (js/pory.js, css/pory.css) -->
     <div class="section-head">
       <h2 class="section-title">Kalendarz natury</h2>
       <p class="section-sub">// Co dzieje się teraz w przyrodzie</p>
     </div>
-
-    <!-- Season card -->
-    <div class="nature-season-card" id="seasonCard">
-      <div class="season-nav">
-        <button class="season-nav-btn" onclick="navSeason(-1)" title="Poprzednia pora roku">‹</button>
-        <div class="season-dots" id="seasonDots"></div>
-        <button class="season-nav-btn" onclick="navSeason(1)" title="Następna pora roku">›</button>
-      </div>
-      <div style="display:flex;justify-content:center;">
-        <div class="season-current-badge" id="seasonCurBadge">
-          <span class="live-dot" style="width:5px;height:5px;"></span> Teraz
-        </div>
-      </div>
-      <span class="season-big floating" id="seasonEmoji">🌿</span>
-      <div class="season-name" id="seasonName">—</div>
-      <div class="season-dates" id="seasonDates">—</div>
-      <div class="season-progress-wrap">
-        <div class="season-progress-label">
-          <span id="seasonBarLabel">Postęp pory roku</span>
-          <span id="seasonPct">0%</span>
-        </div>
-        <div class="season-bar-bg"><div class="season-bar-fill" id="seasonBar" style="width:0%"></div></div>
-      </div>
-      <!-- Season countdown -->
-      <div id="seasonCountdownWrap" style="margin:14px 0 6px;display:flex;flex-direction:column;align-items:center;">
-        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--text-dim);text-transform:uppercase;margin-bottom:8px;text-align:center;width:100%;" id="seasonCdLabel">Do końca</div>
-        <div style="display:flex;gap:8px;justify-content:center;" id="seasonCdDigits">
-          <div style="text-align:center;"><span class="digit-val" id="scd_d" style="font-size:1.3rem;">—</span><div style="font-family:var(--mono);font-size:9.5px;color:var(--text-dim);margin-top:2px;">DNI</div></div>
-          <span class="digit-sep" style="font-size:1.2rem;">:</span>
-          <div style="text-align:center;"><span class="digit-val" id="scd_h" style="font-size:1.3rem;">—</span><div style="font-family:var(--mono);font-size:9.5px;color:var(--text-dim);margin-top:2px;">GODZ</div></div>
-          <span class="digit-sep" style="font-size:1.2rem;">:</span>
-          <div style="text-align:center;"><span class="digit-val" id="scd_m" style="font-size:1.3rem;">—</span><div style="font-family:var(--mono);font-size:9.5px;color:var(--text-dim);margin-top:2px;">MIN</div></div>
-          <span class="digit-sep" style="font-size:1.2rem;">:</span>
-          <div style="text-align:center;"><span class="digit-val" id="scd_s" style="font-size:1.3rem;">—</span><div style="font-family:var(--mono);font-size:9.5px;color:var(--text-dim);margin-top:2px;">SEK</div></div>
-        </div>
-      </div>
-      <div class="season-extras" id="seasonExtras"></div>
-    </div>
-
-    <!-- Day length bar -->
-    <div class="day-length-bar" id="dayLenBar">
-      <div class="dlb-title">📏 Długość dnia astronomicznego</div>
-      <div class="dlb-track">
-        <div class="dlb-night-l" id="dlb_nl" style="width:20%"></div>
-        <div class="dlb-day"     id="dlb_day" style="left:20%;width:60%"><span id="dlb_txt">—</span></div>
-        <div class="dlb-night-r" id="dlb_nr" style="width:20%"></div>
-      </div>
-      <div class="dlb-labels">
-        <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span>
-      </div>
-    </div>
-
-    <!-- Nature grids -->
-    <div class="nature-layout">
-      <div class="nature-card" style="--nc-color:#4cc97a">
-        <div class="nature-card-header">
-          <span class="nature-card-icon">🌸</span>
-          <div>
-            <div class="nature-card-title">Roślinność</div>
-            <div class="nature-card-sub">Co teraz rozkwita</div>
+    <section class="pr-wrap no-roll" id="prWrap">
+      <div class="c3-view pr-view" id="prView">
+        <canvas id="prCanvas" data-nohd tabindex="0" aria-label="Jabłoń na łące, która zmienia się razem z porami roku, widok trójwymiarowy"></canvas>
+        <div class="c3-labels" id="prLabels"></div>
+        <div class="pr-h l"><p class="b" id="prDay">—</p><p id="prSe"></p></div>
+        <div class="pr-h r"><p class="b" id="prLen">—</p><p>dnia, <span id="prRs"></span></p></div>
+        <p class="pr-hint" id="prHint">Przesuń suwak i zobacz ten sam krajobraz w innej porze roku</p>
+        <div class="lg pr-dock"><span class="lg-fx"></span>
+          <div id="prSl"></div>
+          <div class="pr-months" aria-hidden="true"><span>sty</span><span>lut</span><span>mar</span><span>kwi</span><span>maj</span><span>cze</span><span>lip</span><span>sie</span><span>wrz</span><span>paź</span><span>lis</span><span>gru</span></div>
+          <div class="pr-row">
+            <div><button class="gl-btn on" id="prLive" aria-pressed="true"><i></i>Na żywo</button><button class="gl-btn" id="prPlay">Odtwórz rok</button></div>
+            <div class="gl-seg" id="prSeg" role="group" aria-label="Pora roku"><button data-s="0">Wiosna</button><button data-s="1">Lato</button><button data-s="2">Jesień</button><button data-s="3">Zima</button></div>
+            <div class="gl-seg" id="prLight" role="group" aria-label="Pora dnia"><button data-l="dzien">Dzień</button><button data-l="zachod">Zachód</button><button data-l="noc">Noc</button></div>
           </div>
         </div>
-        <div class="nature-card-body" id="natureFlora"></div>
+        <div class="c3-msg" id="prMsg"></div>
       </div>
-      <div class="nature-card" style="--nc-color:#4c7bc9">
-        <div class="nature-card-header">
-          <span class="nature-card-icon">🐦</span>
-          <div>
-            <div class="nature-card-title">Fauna & Migracje</div>
-            <div class="nature-card-sub">Zwierzęta i ptaki</div>
-          </div>
+      <div class="pr-now">
+        <div><h3 id="prCdH">—</h3>
+          <div class="pr-cd" id="prCd"><div><b id="prC0">—</b><span id="prC0l">dni</span></div><div><b id="prC1">—</b><span>godz.</span></div><div><b id="prC2">—</b><span>min</span></div><div><b id="prC3">—</b><span>s</span></div></div>
+          <div class="pr-bar" id="prBar"><div><i id="prFill"></i></div><p><span>Tyle tej pory roku już minęło</span><span id="prPct">—</span></p></div>
         </div>
-        <div class="nature-card-body" id="natureFauna"></div>
+        <div class="pr-tx"><p id="prT"></p><p id="prWhen"></p></div>
       </div>
-      <div class="nature-card" style="--nc-color:#c9a84c">
-        <div class="nature-card-header">
-          <span class="nature-card-icon">🌾</span>
-          <div>
-            <div class="nature-card-title">Rolnictwo & Zbiory</div>
-            <div class="nature-card-sub">Co rośnie na polach</div>
-          </div>
-        </div>
-        <div class="nature-card-body" id="natureAgri"></div>
+      <div class="pr-nums">
+        <div><b id="prTemp">—</b><span id="prTempN"></span><small id="prTempM"></small></div>
+        <div><b id="prNoon">—</b><span id="prShadow"></span><small>dla osoby o wzroście 175 cm</small></div>
+        <div><b id="prLen2">—</b><span id="prDelta"></span><small>długość dnia</small></div>
       </div>
-      <div class="nature-card" style="--nc-color:#8a6cc9">
-        <div class="nature-card-header">
-          <span class="nature-card-icon">🔭</span>
-          <div>
-            <div class="nature-card-title">Astronomia tego miesiąca</div>
-            <div class="nature-card-sub">Zjawiska i ciekawostki</div>
-          </div>
-        </div>
-        <div class="nature-card-body" id="natureAstro"></div>
+      <div class="pr-ch"><h3>Dzień i noc przez cały rok</h3><p id="prChT"></p><canvas id="prChart" data-nohd role="img" aria-label="Wykres godzin dnia i nocy w ciągu roku"></canvas></div>
+      <div class="pr-li"><h3>Co dzieje się w przyrodzie: <span id="prLm"></span></h3>
+        <div class="pr-g"><div><h4>Rośliny</h4><ul id="prL_r"></ul></div><div><h4>Zwierzęta</h4><ul id="prL_z"></ul></div><div><h4>Pola i sady</h4><ul id="prL_p"></ul></div><div><h4>Niebo</h4><ul id="prL_n"></ul></div></div>
       </div>
-    </div>
+      <p class="pr-src">Krajobraz pokazuje typowy rok w Polsce, a nie dzisiejszą pogodę. Słońce stoi tak, jak naprawdę. Średnie temperatury z lat 1991–2020: IMGW, Warszawa.</p>
+    </section>
 
     <!-- ══════════════════════════════════════
          REKORDY ZIEMI
@@ -4420,7 +4266,7 @@ html.rl-on .digit-val.tick{transform:none;}
 
     <!-- COPYRIGHT -->
     <div class="about-copyright">
-      <strong>© 2026 CHRONOSFERA</strong><br>
+      <strong>© 2026<script>{const y=new Date().getFullYear();if(y>2026)document.write('–'+y)}</script> CHRONOSFERA</strong><br>
       Zbudowana z pasji do czasu, kosmosu i danych na żywo.<br>
       Wszystkie dane astronomiczne mają charakter edukacyjny i rozrywkowy.<br>
       Hosting: GitHub Pages · Silnik: vanilla HTML/CSS/JS + three.js · Zero trackerów · Zero reklam
@@ -6503,572 +6349,11 @@ function wcTick(now) {
   wcRafId = requestAnimationFrame(wcTick);
 }
 
-// ═══════════════════════════════════════════════════════════
-//  NATURE CALENDAR DATA
-// ═══════════════════════════════════════════════════════════
-const NATURE_DATA = {
-  // [month 1-12]
-  flora: [
-    // Jan
-    ['❄️ <strong>Bluszcz pospolity</strong> — jedyna zielona pnącza zimą w polskich lasach',
-     '🌿 <strong>Mech i porosty</strong> — aktywne nawet przy ujemnych temperaturach',
-     '🌰 <strong>Pąki drzew</strong> — spoczynek zimowy, gotowe do eksplozji na wiosnę',
-     '🎋 <strong>Oczeret jeziorny</strong> — nasiona rozsiewane przez wiatr przez całą zimę'],
-    // Feb
-    ['🌱 <strong>Przebiśnieg</strong> — pierwszy sygnał wiosny, kwitnie już przy 5°C',
-     '🌿 <strong>Lepiężnik różowy</strong> — kwitnie zanim pojawią się liście',
-     '🌲 <strong>Leszczyna pospolita</strong> — koci pyli, pierwsze pyłki sezonu',
-     '❄️ <strong>Krokus śnieżny</strong> — przebija się przez śnieg'],
-    // Mar
-    ['🌸 <strong>Zawilce gajowe</strong> — dywany w bukowych lasach',
-     '💛 <strong>Forsycja</strong> — złote kwiaty przed liśćmi, symbol wiosny',
-     '🌷 <strong>Pierwsze tulipany</strong> — szczyty parków zalewają kolory',
-     '🌿 <strong>Kopytnik pospolity</strong> — zawsze zielony, kwitnie blisko ziemi'],
-    // Apr
-    ['🌸 <strong>Wiśnia japońska</strong> — sakura! Krótki, intensywny pokwit',
-     '🌼 <strong>Mniszek lekarski</strong> — „chwast" który jest jednym z 1. pokarmów pszczół',
-     '💜 <strong>Fiołek trójbarwny</strong> — bratki dziko rosnące na łąkach',
-     '🌿 <strong>Pokrzywa</strong> — młode pędy jadalne, zbieranie zaczyna się w kwietniu'],
-    // May
-    ['🌺 <strong>Bez lilak</strong> — intensywny zapach, coroczny symbol maja',
-     '⬜ <strong>Głóg jednoszyjkowy</strong> — białe kwiaty, lecznicze owoce jesienią',
-     '🌸 <strong>Kasztanowiec biały</strong> — „świeczniki" kwitną przez 2 tygodnie',
-     '🟡 <strong>Rzepak ozimy</strong> — złote pola, szczyt kwitnienia'],
-    // Jun
-    ['🌹 <strong>Róże dzikie (dzika róża)</strong> — różowe kwiaty, czerwone owoce jesienią',
-     '🌻 <strong>Pierwsze słoneczniki</strong> — wschód sezonu letnich kwiatów',
-     '💜 <strong>Lawenda</strong> — Provence Europy w szczytowej formie',
-     '🌿 <strong>Mięta polna</strong> — intensywny zapach na łąkach i brzegach rzek'],
-    // Jul
-    ['🌻 <strong>Słonecznik</strong> — obraca głowę za słońcem (heliotropizm)',
-     '💙 <strong>Cykoria podróżnik</strong> — błękitne kwiaty przy drogach',
-     '🍓 <strong>Dzika truskawka leśna</strong> — szczyt owocowania',
-     '🌾 <strong>Zboża</strong> — pszenica i żyto złocą pola przed żniwami'],
-    // Aug
-    ['💜 <strong>Wrzos zwyczajny</strong> — wrzosy barwią wrzosowiska na fioletowo',
-     '🌸 <strong>Naparstnica purpurowa</strong> — ostatnie kwiaty lata',
-     '🍎 <strong>Jabłoń</strong> — pierwsze odmiany dojrzewają i opadają',
-     '🌾 <strong>Żniwa</strong> — pszenica i rzepak zbierane do końca miesiąca'],
-    // Sep
-    ['🍁 <strong>Pierwsze przebarwienia</strong> — klony i lipy czerwienieją jako pierwsze',
-     '🍇 <strong>Winogrona</strong> — winobranie w europejskich regionach',
-     '🍄 <strong>Prawdziwki i kurki</strong> — szczyt sezonu grzybowego',
-     '🌸 <strong>Jesiennik bezlistny</strong> — różowy kwiat bez liści, piękny i trujący'],
-    // Oct
-    ['🍂 <strong>Szczyt złotej jesieni</strong> — buki, dęby i klony w pełnej chwale',
-     '🍄 <strong>Opieńka miodowa</strong> — rośnie w ogromnych gronach na pniach',
-     '🌰 <strong>Kasztany jadalne</strong> — zbiór w Polsce południe',
-     '🍁 <strong>Żółknięcie brzóz</strong> — czysto żółte liście wyróżniają się w krajobrazie'],
-    // Nov
-    ['🍂 <strong>Opadanie liści</strong> — dęby trzymają liście najdłużej',
-     '🌿 <strong>Żurawina błotna</strong> — czerwone owoce na torfowiskach gotowe do zbioru',
-     '🍄 <strong>Boczniaki</strong> — rosną po jesiennych mrozach na martwych drzewach',
-     '🌱 <strong>Ozime zboża</strong> — świeże pędy wschodzą po październikowych zasiewach'],
-    // Dec
-    ['🎄 <strong>Świerk pospolity</strong> — symbol świąt, nosi szyszki cały rok',
-     '❤️ <strong>Jemioła</strong> — zielona na bezlistnych gałęziach, jadowite owoce',
-     '🌿 <strong>Ostrokrzew</strong> — czerwone jagody przyciągają ptaki zimą',
-     '❄️ <strong>Uśpienie przyrody</strong> — drzewa chronią zasoby, mykorryza aktywna'],
-  ],
-  fauna: [
-    // Jan
-    ['🦢 <strong>Łabędzie krzykliwe</strong> — zimują na niezamarzniętych jeziorach',
-     '🦌 <strong>Jelenie</strong> — trą poroże o drzewa, widoczne na skrajach lasu',
-     '🐺 <strong>Wilki</strong> — aktywne zimą, ślady w śniegu łatwo wyśledzić',
-     '🦉 <strong>Puszczyk</strong> — tokowanie zimą, głos słyszany mroźnymi nocami'],
-    // Feb
-    ['🐻 <strong>Niedźwiedź</strong> — samice rodzą w gawrze! Młode są w lutym',
-     '🐦 <strong>Sikorki i kowaliki</strong> — śpiewają pierwsze wiosenne pieśni',
-     '🦊 <strong>Lisy</strong> — szczyt rui, piszczące głosy nocą to lisy',
-     '🦅 <strong>Orzeł bielik</strong> — lęgi zaczynają się już w lutym'],
-    // Mar
-    ['🐸 <strong>Żaby i ropuchy</strong> — masowe wędrówki do stawów na tarło',
-     '🦅 <strong>Bociany</strong> — pierwsze wracają z Afryki ok. 25 marca',
-     '🐝 <strong>Pszczoły</strong> — pierwsze wyloty po zimowym klastrze',
-     '🦔 <strong>Jeże</strong> — budzą się z hibernacji, wychudzone i głodne'],
-    // Apr
-    ['🐟 <strong>Pstrąg potokowy</strong> — tarło w górskich potokach',
-     '🦅 <strong>Jaskółki</strong> — przylatują z Afryki Subsaharyjskiej',
-     '🦋 <strong>Pierwsze motyle</strong> — rusałka pokrzywnik po hibernacji',
-     '🐸 <strong>Traszka grzebieniasta</strong> — zaloty w stawach, samiec z grzebieniem'],
-    // May
-    ['🐦 <strong>Słowik</strong> — śpiewa intensywnie, szczególnie nocą',
-     '🦁 <strong>Żubr</strong> — cielęta rodzą się w maju w Puszczy Białowieskiej',
-     '🦋 <strong>Paź królowej</strong> — największy motyl Polski pojawia się',
-     '🐟 <strong>Sandacz</strong> — tarło w płytkich wodach, ochrona wiosną'],
-    // Jun
-    ['🦟 <strong>Świetliki</strong> — mżą w ciepłe czerwcowe noce nad łąkami',
-     '🦌 <strong>Sarna</strong> — ruja, samce zacierają ślady w trawie',
-     '🐦 <strong>Jerzyk</strong> — piszcząca manewrowy lot, przybywa z Afryki',
-     '🦋 <strong>Modraszek ikar</strong> — niebieskie motyle na łąkach'],
-    // Jul
-    ['🐝 <strong>Pszczoła miodna</strong> — szczyt aktywności, zbiór nektaru 24/7',
-     '🐬 <strong>Morświny w Bałtyku</strong> — widywane przy polskim wybrzeżu',
-     '🦌 <strong>Sarna</strong> — szczyt rui, głosy samców słyszane o świcie',
-     '🦎 <strong>Jaszczurka zwinka</strong> — najaktywniejsza w upalny lipiec'],
-    // Aug
-    ['🦢 <strong>Bociany</strong> — zbierają się w stada przed odlotem do Afryki',
-     '🦋 <strong>Rusałka admirał</strong> — migruje przez Polskę na południe',
-     '🐦 <strong>Pliszki i jaskółki</strong> — pierwsze odloty na południe',
-     '🦔 <strong>Jeże</strong> — intensywne jedzenie przed hibernacją, waga x2'],
-    // Sep
-    ['🦅 <strong>Migracja raptorów</strong> — tysiące jastrzębi nad Bałtykiem',
-     '🦢 <strong>Żurawie</strong> — klucze zlatują się na noclegowiska',
-     '🐦 <strong>Rudzik</strong> — śpiewa na nowo po letnim milczeniu',
-     '🦭 <strong>Foki szare</strong> — szczenięta na Ławicy Słupskiej'],
-    // Oct
-    ['🦆 <strong>Kaczki i gęsi</strong> — przelot jesiennych gatunków nordyckich',
-     '🦊 <strong>Lisy</strong> — intensywne polowania, zanim mrozy przykryją norniki',
-     '🦩 <strong>Czapla siwa</strong> — zbiera się przy wodach przed zimą',
-     '🐿️ <strong>Wiewiórka</strong> — intensywne zbieranie zapasów orzechów'],
-    // Nov
-    ['🦢 <strong>Łabędzie niemowe</strong> — przelot ze Skandynawii przez Polskę',
-     '🦉 <strong>Sowa śnieżna</strong> — inwazyjne przeloty co kilka lat z tundry',
-     '🐻 <strong>Niedźwiedzie</strong> — wchodzą w gawrę w połowie listopada',
-     '🦆 <strong>Nurogęś i uhla</strong> — zimują na otwartych wodach Bałtyku'],
-    // Dec
-    ['🦢 <strong>Łabędzie</strong> — zimowisko na Wiśle, niezamarzniętych miejscach',
-     '🐦 <strong>Jemiołuszka</strong> — przylatuje z Syberii, zjada jemioły',
-     '🦅 <strong>Myszołów</strong> — widoczny na czatowniach, poluje w dzień',
-     '🐺 <strong>Wilki</strong> — szczyt aktywności, wataha trzyma terytorium'],
-  ],
-  agri: [
-    // Jan
-    ['🌱 <strong>Oziminy</strong> — pszenica i żyto pod śniegiem spokojnie rosną',
-     '🍎 <strong>Przechowywanie</strong> — jabłka w chłodniach, ziemniaki w piwnicach',
-     '✂️ <strong>Cięcie drzewek owocowych</strong> — zimowe cięcia w sadzie',
-     '📋 <strong>Planowanie</strong> — rolnicy zamawiają nasiona na nowy sezon'],
-    // Feb
-    ['🌱 <strong>Rozsady</strong> — pierwsze pomidory i papryki w szklarniach',
-     '🧄 <strong>Czosnek ozimy</strong> — pierwsze zielone pędy przebijają się przez glebę',
-     '🌿 <strong>Szpinak ozimi</strong> — zbierany spod folii w ciepłe dni',
-     '✂️ <strong>Winogrona</strong> — cięcie zimowe zakończone przed sokowzrostem'],
-    // Mar
-    ['🥔 <strong>Ziemniaki</strong> — przygotowanie sadzeniaków, kiełkowanie',
-     '🌿 <strong>Szparagi</strong> — pierwsze asparagus w ciepłych regionach',
-     '🐝 <strong>Pasieki</strong> — przegląd rodzin, pierwsze zimowe straty widoczne',
-     '🌱 <strong>Siew buraków cukrowych</strong> — ruszają w marcu—kwietniu'],
-    // Apr
-    ['🥗 <strong>Sałata i rzodkiewki</strong> — pierwsze plony z tuneli foliowych',
-     '🌱 <strong>Kukurydza</strong> — siew w połowie—końcu kwietnia',
-     '🍓 <strong>Truskawki</strong> — przykrywanie agrowłókniną, przyspieszenie',
-     '🌿 <strong>Szpinak</strong> — zbierany w pełnej sile po zimie'],
-    // May
-    ['🍓 <strong>Truskawki</strong> — szczyt sezonu, zbiory zaczynają się na południu',
-     '🥦 <strong>Kapusta brokuł</strong> — wysadzanie rozsad na pole',
-     '🌽 <strong>Kukurydza</strong> — wschodząca, ochrona przed chwastami',
-     '🍅 <strong>Pomidory</strong> — wysadzanie rozsad po lodowych świętach (12—15 V)'],
-    // Jun
-    ['🍓 <strong>Truskawki</strong> — pełny sezon zbiorów w całym kraju',
-     '🫐 <strong>Borówka amerykańska</strong> — pierwsze owoce, zbiory do końca VIII',
-     '🥒 <strong>Ogórki</strong> — kwitną na polach, pierwsze zbierane w szklarniach',
-     '🌾 <strong>Rzepak</strong> — żniwa! Combine harvesters na polach'],
-    // Jul
-    ['🌾 <strong>Pszenica i żyto</strong> — żniwa w pełni! Gorący czas dla rolników',
-     '🍒 <strong>Czereśnie i wiśnie</strong> — zbiory i przetwory, krótki sezon',
-     '🥒 <strong>Ogórki</strong> — szczyt zbiorów i kiszenia',
-     '🍅 <strong>Pomidory</strong> — dojrzewają, pierwsze zbiory polowe'],
-    // Aug
-    ['🍅 <strong>Pomidory</strong> — pełny sezon, przetwory na zimę',
-     '🌽 <strong>Kukurydza cukrowa</strong> — zbierana do jedzenia, pysznie słodka',
-     '🍎 <strong>Jabłka i śliwki</strong> — pierwsze odmiany letnie dojrzałe',
-     '🌻 <strong>Słoneczniki</strong> — zbiór nasion, tłoczenie oleju'],
-    // Sep
-    ['🍎 <strong>Jabłka</strong> — pełny sezon! Wszystkie odmiany dojrzałe',
-     '🥕 <strong>Marchew i buraki</strong> — zbiór korzeniowych warzyw',
-     '🍇 <strong>Winorośl</strong> — winobranie, polskie wina są coraz lepsze',
-     '🥔 <strong>Ziemniaki</strong> — kopanie, przechowywanie w kopcach'],
-    // Oct
-    ['🎃 <strong>Dynie</strong> — zbiór, sprzedaż przy drogach',
-     '🍎 <strong>Jabłka zimowe</strong> — Jonagold, Golden, Gloster do chłodni',
-     '🥜 <strong>Orzechy włoskie</strong> — zbiór w październiku',
-     '🌱 <strong>Siew ozimin</strong> — pszenica i żyto na przyszły rok'],
-    // Nov
-    ['🧅 <strong>Cebula i czosnek ozimy</strong> — sadzenie czosnku na zimę',
-     '🍎 <strong>Chłodnie jabłkowe</strong> — 90% zbiorów trafia do przechowania',
-     '✂️ <strong>Cięcie winorośli</strong> — po przymrozkach, zimowe cięcie',
-     '🌱 <strong>Oziminy wschodzą</strong> — zielone łany żyta widoczne na polach'],
-    // Dec
-    ['🎄 <strong>Choinki</strong> — zbiór i sprzedaż świerków i jodeł',
-     '🍎 <strong>Jabłka w chłodniach</strong> — środek przechowywania, jakość spada',
-     '📋 <strong>Plany na nowy sezon</strong> — zamówienia nasion i środków',
-     '🏚️ <strong>Maszyny</strong> — przeglądy i naprawy sprzętu rolniczego'],
-  ],
-  astro: [
-    // Jan
-    ['⭐ <strong>Orion</strong> — najpiękniejszy gwiazdozbiór zimy, widoczny przez całą noc',
-     '🌟 <strong>Syriusz</strong> — najjaśniejsza gwiazda nieba, wysoko na południu',
-     '☄️ <strong>Kwadrantydy</strong> — rój meteorów (3—4 stycznia), do 120/h',
-     '🪐 <strong>Jowisz i Saturn</strong> — widoczne po zachodzie słońca na zachodzie'],
-    // Feb
-    ['⭐ <strong>Byk z Aldebaranem</strong> — czerwona gwiazda wśród Plejad',
-     '🔭 <strong>Mgławica Oriona M42</strong> — widoczna przez lornetkę jako mgiełka',
-     '🌟 <strong>Kasjopea</strong> — w kształcie W, stale nad horyzontem w Polsce',
-     '🌙 <strong>Księżyc w perygeum</strong> — najbliższy Ziemi, do 10% większy'],
-    // Mar
-    ['⭐ <strong>Lew</strong> — wschodzi wieczorem, Regulus jako jasna gwiazda',
-     '🌒 <strong>Równonoc wiosenna</strong> — 20/21 marca, dzień = noc dokładnie',
-     '🪐 <strong>Wenus</strong> — „gwiazda wieczorna" najjaśniejsza na zachodzie',
-     '☄️ <strong>Gamma Virginidów</strong> — mały rój meteorów (14—21 III)'],
-    // Apr
-    ['☄️ <strong>Lirydów</strong> — rój meteorów (22 kwietnia), do 18/h',
-     '🌟 <strong>Arktur</strong> — najjaśniejsza gwiazda Byka, pomarańczowy olbrzym',
-     '🔭 <strong>Galaktyki Panny</strong> — gromada galaktyk Virgo Cluster przez teleskop',
-     '🪐 <strong>Mars</strong> — zbliżający się do widoczności wieczornej'],
-    // May
-    ['☄️ <strong>Eta Akwarydy</strong> — rój z komety Halleya (6 maja), do 50/h',
-     '⭐ <strong>Waga i Skorpion</strong> — wschodzą, Antares czerwienieje na południu',
-     '🌟 <strong>Spika</strong> — niebiesko-biały olbrzym w Pannie, jasny i gorący',
-     '🌌 <strong>Droga Mleczna</strong> — zaczynam być widoczna po północy'],
-    // Jun
-    ['⭐ <strong>Trójkąt letni</strong> — Wega, Deneb i Atair tworzą trójkąt na wschodzie',
-     '🌌 <strong>Droga Mleczna</strong> — pięknie widoczna w ciemnych miejscach',
-     '☀️ <strong>Przesilenie letnie</strong> — 21 czerwca, najkrótsza noc roku',
-     '☄️ <strong>Czerwcowe Booty</strong> — rój meteorów (27 VI), zmienny do 100/h'],
-    // Jul
-    ['🌌 <strong>Centrum Drogi Mlecznej</strong> — najlepszy czas obserwacji w Strzelcu',
-     '☄️ <strong>Delta Akwarydy</strong> — rój z końca lipca, poprzedza Perseidy',
-     '🔭 <strong>Mgławica Laguna M8</strong> — widoczna przez lornetkę w Strzelcu',
-     '🪐 <strong>Saturn w opozycji</strong> — pierścienie doskonale widoczne (co roku ~ lip/sie)'],
-    // Aug
-    ['☄️ <strong>Perseidy</strong> — NAJLEPSZY rój roku! 12—13 VIII, do 100/h',
-     '🪐 <strong>Saturn</strong> — pierścienie widoczne przez mały teleskop',
-     '⭐ <strong>Pegaz</strong> — wielki kwadrat Pegaza wschodzi po zmroku',
-     '🔭 <strong>Mgławica Andromedae M31</strong> — najbliższa galaktyka, widoczna gołym okiem'],
-    // Sep
-    ['🌌 <strong>Andromeda M31</strong> — galaktyka 2,5 mln ly, najdalszy obiekt widoczny gołym okiem',
-     '☄️ <strong>Epsilon Perseidów</strong> — mały rój wrzesień, skojarzone z Perseidami',
-     '🪐 <strong>Jowisz zbliża się do opozycji</strong> — najjaśniejszy planet na niebie',
-     '🌙 <strong>Równonoc jesienna</strong> — 22/23 września, noc znów = dzień'],
-    // Oct
-    ['☄️ <strong>Drakonidy</strong> — rój 8 października, zmienny burst możliwy',
-     '☄️ <strong>Orionidy</strong> — rój z komety Halleya (21 X), do 25/h',
-     '🪐 <strong>Jowisz</strong> — w opozycji! Najlepszy czas obserwacji tarczy i księżyców',
-     '⭐ <strong>Plejady</strong> — gromada otwarta byka, „siedem sióstr" świeci jasno'],
-    // Nov
-    ['☄️ <strong>Leonidy</strong> — rój 17 listopada, historyczne sztormy (1833, 1966)',
-     '☄️ <strong>Taurydy</strong> — powolne, jasne meteory przez cały listopad',
-     '⭐ <strong>Orion wschodzi</strong> — zimowy myśliwy pojawia się po zmroku',
-     '🌟 <strong>Aldebaran w Byku</strong> — czerwona olbrzymka, oko byka'],
-    // Dec
-    ['☄️ <strong>Geminidy</strong> — NAJLEPSZY rój roku zimą! 13—14 XII do 120/h',
-     '☄️ <strong>Ursydy</strong> — rój 22 XII, zbiegający się z przesileniem',
-     '☀️ <strong>Przesilenie zimowe</strong> — 21/22 grudnia, najkrótsza noc roku',
-     '⭐ <strong>Orion, Byk, Bliźnięta</strong> — zimowe gwiazdozbiory w pełnej chwale'],
-  ],
-};
-
-function renderNatureItems(containerId, items) {
-  const el = document.getElementById(containerId);
-  if (!el) return;
-  el.innerHTML = items.map(text => `
-    <div class="nature-item">
-      <div class="nature-item-text">${text}</div>
-    </div>`).join('');
-}
-
-// ── SEASON CARD DATA ──────────────────────────────────────
-const SEASONS_DEF = [
-  {
-    idx: 0, name: 'Wiosna', emoji: '🌸',
-    color: '#4cc97a', color2: '#a0e080', rgb: '76,201,122',
-    dates: '20 III – 20 VI',
-    startM: 2, startD: 20, endM: 5, endD: 20,
-    desc: 'Równonoc wiosenna 20/21 marca. Długość dnia rośnie szybciej niż w każdej innej porze roku.',
-    extras: [
-      { label: 'Temperatura', val: '5–18°C' },
-      { label: 'Dni słoneczne', val: '~8–15 h' },
-      { label: 'Opady', val: 'umiarkowane' },
-      { label: 'Ważny dzień', val: '20 III — równonoc' },
-    ]
-  },
-  {
-    idx: 1, name: 'Lato', emoji: '☀️',
-    color: '#c9a84c', color2: '#e8c96d', rgb: '201,168,76',
-    dates: '21 VI – 22 IX',
-    startM: 5, startD: 21, endM: 8, endD: 22,
-    desc: 'Przesilenie letnie 21 czerwca — najdłuższy dzień roku. W Warszawie ponad 16 h 45 min światła.',
-    extras: [
-      { label: 'Temperatura', val: '18–35°C' },
-      { label: 'Dni słoneczne', val: '15–17 h' },
-      { label: 'Opady', val: 'burze, susze' },
-      { label: 'Ważny dzień', val: '21 VI — przesilenie' },
-    ]
-  },
-  {
-    idx: 2, name: 'Jesień', emoji: '🍂',
-    color: '#c9774c', color2: '#e8a06d', rgb: '201,119,76',
-    dates: '23 IX – 20 XII',
-    startM: 8, startD: 23, endM: 11, endD: 20,
-    desc: 'Równonoc jesienna 22/23 września. Dzień skraca się o ~4 min każdej doby aż do przesilenia zimowego.',
-    extras: [
-      { label: 'Temperatura', val: '5–20°C' },
-      { label: 'Dni słoneczne', val: '9–12 h' },
-      { label: 'Opady', val: 'częste' },
-      { label: 'Ważny dzień', val: '23 IX — równonoc' },
-    ]
-  },
-  {
-    idx: 3, name: 'Zima', emoji: '❄️',
-    color: '#4cc9c9', color2: '#80e0e8', rgb: '76,201,201',
-    dates: '21 XII – 19 III',
-    startM: 11, startD: 21, endM: 2, endD: 19,
-    desc: 'Przesilenie zimowe 21/22 grudnia — najkrótsza noc roku. W Warszawie zaledwie 7 h 42 min światła.',
-    extras: [
-      { label: 'Temperatura', val: '-15 – +5°C' },
-      { label: 'Dni słoneczne', val: '7–9 h' },
-      { label: 'Opady', val: 'śnieg, mróz' },
-      { label: 'Ważny dzień', val: '21 XII — przesilenie' },
-    ]
-  },
-];
-
-// Determine current season index
-function getCurrentSeasonIdx() {
-  const now = new Date(), m = now.getMonth(), d = now.getDate();
-  if ((m === 2 && d >= 20) || m === 3 || m === 4 || (m === 5 && d <= 20)) return 0; // Wiosna
-  if ((m === 5 && d >= 21) || m === 6 || m === 7 || (m === 8 && d <= 22)) return 1; // Lato
-  if ((m === 8 && d >= 23) || m === 9 || m === 10 || (m === 11 && d <= 20)) return 2; // Jesień
-  return 3; // Zima
-}
-
-// Dokładne daty (ms UTC) granic astronomicznych pór roku 2025–2028
-// Źródło: USNO / Astronomical Almanac
-const SEASON_BOUNDS_MS = {
-  2025: [
-    new Date('2025-03-20T09:01:00Z').getTime(),  // wiosna
-    new Date('2025-06-21T02:42:00Z').getTime(),  // lato
-    new Date('2025-09-22T18:19:00Z').getTime(),  // jesień
-    new Date('2025-12-21T15:03:00Z').getTime(),  // zima
-    new Date('2026-03-20T14:46:00Z').getTime(),  // koniec zimy = start wiosny 2026
-  ],
-  2026: [
-    new Date('2026-03-20T14:46:00Z').getTime(),
-    new Date('2026-06-21T09:24:00Z').getTime(),
-    new Date('2026-09-22T21:05:00Z').getTime(),
-    new Date('2026-12-21T17:50:00Z').getTime(),
-    new Date('2027-03-20T20:25:00Z').getTime(),
-  ],
-  2027: [
-    new Date('2027-03-20T20:25:00Z').getTime(),
-    new Date('2027-06-21T15:11:00Z').getTime(),
-    new Date('2027-09-23T02:52:00Z').getTime(),
-    new Date('2027-12-22T00:43:00Z').getTime(),
-    new Date('2028-03-20T02:17:00Z').getTime(),
-  ],
-  2028: [
-    new Date('2028-03-20T02:17:00Z').getTime(),
-    new Date('2028-06-20T20:57:00Z').getTime(),
-    new Date('2028-09-22T08:45:00Z').getTime(),
-    new Date('2028-12-21T06:20:00Z').getTime(),
-    new Date('2029-03-20T08:00:00Z').getTime(),
-  ],
-};
-
-function getSeasonBounds(seasonIdx) {
-  const year = new Date().getFullYear();
-  const bounds = SEASON_BOUNDS_MS[year] || SEASON_BOUNDS_MS[2026];
-  const start = bounds[seasonIdx];
-  // End = start of next season (or next year's season 0 for winter)
-  let end;
-  if (seasonIdx === 3) {
-    end = (SEASON_BOUNDS_MS[year + 1] || SEASON_BOUNDS_MS[2027])[0];
-  } else {
-    end = bounds[seasonIdx + 1];
-  }
-  return { start, end };
-}
-
-function calcSeasonPct(s) {
-  const now = Date.now();
-  const { start, end } = getSeasonBounds(s.idx);
-  if (!start || !end) return 0;
-  const elapsed = now - start;
-  const total   = end - start;
-  return Math.max(0, Math.min(100, (elapsed / total) * 100));
-}
-
-let shownSeasonIdx = getCurrentSeasonIdx();
-const currentSeasonIdx = shownSeasonIdx;
-
-function renderSeasonCard(idx, animate) {
-  const s   = SEASONS_DEF[idx];
-  const cur = currentSeasonIdx;
-  const isCurrent = (idx === cur);
-
-  const card  = document.getElementById('seasonCard');
-  const emoji = document.getElementById('seasonEmoji');
-  const name  = document.getElementById('seasonName');
-  const dates = document.getElementById('seasonDates');
-  const bar   = document.getElementById('seasonBar');
-  const pct   = document.getElementById('seasonPct');
-  const badge = document.getElementById('seasonCurBadge');
-  const lbl   = document.getElementById('seasonBarLabel');
-  const extras= document.getElementById('seasonExtras');
-  const dots  = document.getElementById('seasonDots');
-
-  if (!card) return;
-
-  // Animate swap
-  if (animate && emoji) {
-    emoji.style.transition = 'transform .15s ease, opacity .15s ease';
-    emoji.style.transform  = 'scale(0.5)';
-    emoji.style.opacity    = '0';
-    setTimeout(() => {
-      applySeasonContent(s, isCurrent, emoji, name, dates, bar, pct, badge, lbl, extras, card);
-      emoji.style.transform = 'scale(1)';
-      emoji.style.opacity   = '1';
-    }, 160);
-  } else {
-    applySeasonContent(s, isCurrent, emoji, name, dates, bar, pct, badge, lbl, extras, card);
-  }
-
-  // Dots
-  if (dots) {
-    dots.innerHTML = '';
-    SEASONS_DEF.forEach((sd, i) => {
-      const dot = document.createElement('div');
-      dot.className = 'season-dot' + (i === idx ? ' active' : '');
-      dot.onclick = () => { shownSeasonIdx = i; renderSeasonCard(i, true); };
-      dot.title = sd.name;
-      dots.appendChild(dot);
-    });
-  }
-}
-
-function applySeasonContent(s, isCurrent, emoji, name, dates, bar, pct, badge, lbl, extras, card) {
-  if (emoji) emoji.textContent = s.emoji;
-  if (name)  name.textContent  = s.name + ' astronomiczna';
-  if (dates) dates.textContent = s.dates;
-  if (badge) badge.classList.toggle('hidden', !isCurrent);
-
-  // Progress
-  const p = isCurrent ? calcSeasonPct(s) : 0;
-  if (bar) { bar.style.width = p.toFixed(1) + '%'; }
-  if (pct) { pct.textContent = isCurrent ? p.toFixed(4).replace('.',',') + '%' : '—'; }
-  if (lbl) { lbl.textContent = isCurrent ? 'Postęp bieżącej pory roku' : 'Podgląd pory roku'; }
-
-  // Colors
-  if (card) {
-    card.style.setProperty('--sc-color',  s.color);
-    card.style.setProperty('--sc-color2', s.color2);
-    card.style.setProperty('--sc-rgb',    s.rgb);
-    card.style.background = `linear-gradient(135deg, rgba(${s.rgb},0.08), rgba(${s.rgb},0.03))`;
-    card.style.borderColor = `rgba(${s.rgb},0.25)`;
-  }
-  if (bar) bar.style.background = `linear-gradient(90deg, ${s.color}, ${s.color2})`;
-
-  // Extras
-  if (extras) {
-    let html = `<div style="width:100%;font-family:var(--sans);font-size:12px;color:var(--text-dim);text-align:center;margin-bottom:6px;font-style:italic;">${s.desc}</div>`;
-    html += s.extras.map(e =>
-      `<div class="season-extra-item"><strong>${e.label}</strong>${e.val}</div>`
-    ).join('');
-    extras.innerHTML = html;
-  }
-
-  // Store current shown season for countdown
-  window._shownSeasonDef = s;
-  window._shownSeasonIsCurrent = isCurrent;
-  updateSeasonCountdown();
-}
-
-function getSeasonEndDate(s) {
-  const { end } = getSeasonBounds(s.idx);
-  return end ? new Date(end) : new Date();
-}
-
-function updateSeasonCountdown() {
-  const s = window._shownSeasonDef;
-  const isCurrent = window._shownSeasonIsCurrent;
-  const lbl  = document.getElementById('seasonCdLabel');
-  const pad  = n => String(Math.floor(n)).padStart(2,'0');
-  function sv(id, v) { const e = document.getElementById(id); if(e) e.textContent = v; }
-
-  if (!s || !isCurrent) {
-    // Preview mode — show dashes
-    if (lbl) lbl.textContent = 'Do końca';
-    sv('scd_d','—'); sv('scd_h','—'); sv('scd_m','—'); sv('scd_s','—');
-    return;
-  }
-
-  const end  = getSeasonEndDate(s);
-  const diff = end.getTime() - Date.now();
-  if (diff <= 0) { sv('scd_d','00'); sv('scd_h','00'); sv('scd_m','00'); sv('scd_s','00'); return; }
-
-  const d = Math.floor(diff / 86400000);
-  const h = Math.floor(diff % 86400000 / 3600000);
-  const m = Math.floor(diff % 3600000 / 60000);
-  const sc= Math.floor(diff % 60000 / 1000);
-
-  if (lbl) lbl.textContent = 'Do końca';
-  sv('scd_d', pad(d)); sv('scd_h', pad(h)); sv('scd_m', pad(m)); sv('scd_s', pad(sc));
-}
-
-function navSeason(dir) {
-  shownSeasonIdx = (shownSeasonIdx + dir + 4) % 4;
-  renderSeasonCard(shownSeasonIdx, true);
-}
-
-// Tick season countdown + pct every second (live update)
-setInterval(() => {
-  updateSeasonCountdown();
-  // Live pct update
-  const s = window._shownSeasonDef;
-  const isCurrent = window._shownSeasonIsCurrent;
-  const pctEl = document.getElementById('seasonPct');
-  const barEl = document.getElementById('seasonBar');
-  if (pctEl && s) {
-    if (isCurrent) {
-      const p = calcSeasonPct(s);
-      pctEl.textContent = p.toFixed(4).replace('.',',') + '%';
-      if (barEl) barEl.style.width = p.toFixed(6) + '%';
-    }
-  }
-}, 1000);
-
-function initSeasonCard() {
-  shownSeasonIdx = getCurrentSeasonIdx();
-  renderSeasonCard(shownSeasonIdx, false);
-
-  // Day length bar
-  const m = new Date().getMonth();
-  const dlb_nl  = document.getElementById('dlb_nl');
-  const dlb_day = document.getElementById('dlb_day');
-  const dlb_nr  = document.getElementById('dlb_nr');
-  const dlb_txt = document.getElementById('dlb_txt');
-
-  if (sunData) {
-    const riseH = sunData.rise.getHours() + sunData.rise.getMinutes()/60;
-    const setH  = sunData.set.getHours()  + sunData.set.getMinutes()/60;
-    const nlL   = riseH / 24 * 100;
-    const dayW  = (setH - riseH) / 24 * 100;
-    if (dlb_nl)  dlb_nl.style.width  = nlL.toFixed(1) + '%';
-    if (dlb_day) { dlb_day.style.left = nlL.toFixed(1)+'%'; dlb_day.style.width = dayW.toFixed(1)+'%'; }
-    if (dlb_nr)  dlb_nr.style.width  = (100-nlL-dayW).toFixed(1) + '%';
-    if (dlb_txt) dlb_txt.textContent = sunData.dayLen;
-  } else {
-    const h = [8,9,11,13,15,16.5,16,15,13,11,9,8][m];
-    const nlL = (12-h/2)/24*100, dayW = h/24*100;
-    if (dlb_nl)  dlb_nl.style.width  = nlL.toFixed(1)+'%';
-    if (dlb_day) { dlb_day.style.left = nlL.toFixed(1)+'%'; dlb_day.style.width = dayW.toFixed(1)+'%'; }
-    if (dlb_nr)  dlb_nr.style.width  = (100-nlL-dayW).toFixed(1)+'%';
-    if (dlb_txt) dlb_txt.textContent = Math.floor(h)+'h '+Math.round((h%1)*60)+'min';
-  }
-}
-
 function initEarthTab() {
   if (wcInited) return; // run only once
   wcInited = true;
   wcRafId  = requestAnimationFrame(wcTick);
 
-  // Nature calendar
-  const m = new Date().getMonth(); // 0-11
-  renderNatureItems('natureFlora', NATURE_DATA.flora[m]);
-  renderNatureItems('natureFauna', NATURE_DATA.fauna[m]);
-  renderNatureItems('natureAgri',  NATURE_DATA.agri[m]);
-  renderNatureItems('natureAstro', NATURE_DATA.astro[m]);
-  initSeasonCard();
 }
 
 
@@ -8687,26 +7972,6 @@ function discNever() {
     const bar = document.getElementById('moonCycleBar');
     if (bar) setTimeout(() => { bar.style.width = pct+'%'; }, 150);
 
-    // Day length bar
-    const m = new Date().getMonth();
-    const nl=document.getElementById('dlb_nl'), dy=document.getElementById('dlb_day'),
-          nr=document.getElementById('dlb_nr'), tx=document.getElementById('dlb_txt');
-    if (nl) {
-      const h = (typeof sunData!=='undefined'&&sunData)
-        ? (sunData.set.getHours()+sunData.set.getMinutes()/60)
-          - (sunData.rise.getHours()+sunData.rise.getMinutes()/60)
-        : [8,9,11,13,15,16.5,16,15,13,11,9,8][m];
-      const rH = (typeof sunData!=='undefined'&&sunData)
-        ? sunData.rise.getHours()+sunData.rise.getMinutes()/60
-        : 12-h/2;
-      const nlL=rH/24*100, dayW=h/24*100;
-      nl.style.width=nlL.toFixed(1)+'%';
-      if(dy){dy.style.left=nlL.toFixed(1)+'%';dy.style.width=dayW.toFixed(1)+'%';}
-      if(nr) nr.style.width=(100-nlL-dayW).toFixed(1)+'%';
-      if(tx) tx.textContent = (typeof sunData!=='undefined'&&sunData&&sunData.dayLen)
-        ? sunData.dayLen
-        : Math.floor(h)+'h '+Math.round((h%1)*60)+'min';
-    }
   }
 
   update();
@@ -8966,6 +8231,7 @@ function initAboutTab() {
 // ═══════════════════════════════════════════════════════════
 //  HISTORIA TAB
 // ═══════════════════════════════════════════════════════════
+const ileLat = r => { const n = new Date().getFullYear() - r; return n + (n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? ' lata temu (' : ' lat temu (') + r + ')'; };
 const HIST_EVENTS = [
   // ── KOSMOS ───────────────────────────────────────────────
   { cat:'kosmos', side:'left',  time:'13 800 000 000 lat temu', color:'#8a6cc9', rgb:'138,108,201',
@@ -9055,20 +8321,20 @@ const HIST_EVENTS = [
   { cat:'human', side:'left',  time:'250 lat temu', color:'#4c7bc9', rgb:'76,123,201',
     title:'Rewolucja Przemysłowa',
     body:'Para wodna, węgiel, maszyny. Produkcja przemysłowa zastąpiła rzemiosło. Świat zmienił się bardziej w 200 lat niż przez poprzednie 10 000.' },
-  { cat:'human', side:'right', time:'120 lat temu (1903)', color:'#4c7bc9', rgb:'76,123,201',
+  { cat:'human', side:'right', time:ileLat(1903), color:'#4c7bc9', rgb:'76,123,201',
     title:'Pierwszy lot — Bracia Wright',
     body:'12 sekund, 37 metrów. 66 lat później człowiek stał na Księżycu. Tempo ewolucji technologicznej zadziwia.' },
-  { cat:'human', side:'left',  time:'57 lat temu (1969)', color:'#4c7bc9', rgb:'76,123,201',
+  { cat:'human', side:'left',  time:ileLat(1969), color:'#4c7bc9', rgb:'76,123,201',
     title:'Człowiek na Księżycu',
     body:'Apollo 11. Neil Armstrong i Buzz Aldrin. Transmisja oglądana przez 600 milionów ludzi. Jeden mały krok…' },
-  { cat:'human', side:'right', time:'35 lat temu (1991)', color:'#4c7bc9', rgb:'76,123,201',
+  { cat:'human', side:'right', time:ileLat(1991), color:'#4c7bc9', rgb:'76,123,201',
     title:'Internet — Sieć Połączyła Świat',
     body:'Tim Berners-Lee stworzył World Wide Web. Dziś 5 miliardów ludzi jest online. Wiedza ludzkości dostępna w kieszeni.' },
 
   // ── TERAZ ────────────────────────────────────────────────
-  { cat:'human', side:'left', now:true, time:'TERAZ — 2026', color:'#4cc97a', rgb:'76,201,122',
+  { cat:'human', side:'left', now:true, time:'TERAZ — '+new Date().getFullYear(), color:'#4cc97a', rgb:'76,201,122',
     title:'Jesteś tutaj · Epoka Antropocenu',
-    body:'8 miliardy ludzi. AI. Zmiana klimatu. Pierwsze kroki powrotu na Księżyc (Artemis). Sonda Voyager 1 jest dalej niż kiedykolwiek wcześniej — 24 miliardy km od Ziemi.' },
+    body:'8 miliardów ludzi. AI. Zmiana klimatu. Pierwsze kroki powrotu na Księżyc (Artemis). Sonda Voyager 1 jest dalej niż kiedykolwiek wcześniej, prawie 26 miliardów km od Ziemi.' },
 
   // ── PRZYSZŁOŚĆ ───────────────────────────────────────────
   { cat:'future', side:'right', time:'~2030–2040', color:'#6d9ee8', rgb:'109,158,232',
@@ -9570,7 +8836,7 @@ function countUp(el) {
 // ═════════════════════════════════════════════════════════════
 function initTilt() {
   if (!FINE || REDUCED) return;
-  const SEL = '.card,.year-hero,.add-form,.life-box,.clock-card,.bio-clock-box,.sun-box,.fact-card,.time-machine-card,.wc-card,.nature-card,.day-length-bar,.featured-box,.record-card,.threat-card,.wonders-wrap,.moon-big-box,.volcano-card,.quake-box,.aqi-box,.dna-box,.med-card,.body-card,.disc-wrap,.sci-live-card,.ss-hero-card,.ss-planet-card,.ss-fact-card,.iss-hero-card,.iss-pass-box,.iss-crew-card,.iss-fact,.about-stat-card,.about-feature,.sim-info-card,.hist-card,.iss-map-box';
+  const SEL = '.card,.year-hero,.add-form,.life-box,.clock-card,.bio-clock-box,.sun-box,.fact-card,.time-machine-card,.wc-card,.featured-box,.record-card,.threat-card,.wonders-wrap,.moon-big-box,.volcano-card,.quake-box,.aqi-box,.dna-box,.med-card,.body-card,.disc-wrap,.sci-live-card,.ss-hero-card,.ss-planet-card,.ss-fact-card,.iss-hero-card,.iss-pass-box,.iss-crew-card,.iss-fact,.about-stat-card,.about-feature,.sim-info-card,.hist-card,.iss-map-box';
   let cur = null, raf = 0, lx = 0, ly = 0;
   function reset(el) { el.style.transform = ''; el.style.removeProperty('--mx'); el.style.removeProperty('--my'); el.classList.remove('fx-hot'); }
   function apply() {
@@ -10386,6 +9652,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 <script src="js/sylwester.js?v=2"></script>
 <script src="js/chronos-3d.js?v=5"></script>
 <script src="js/kosmos.js?v=1"></script>
+<script src="js/licz.js?v=1"></script>
+<script src="js/pory.js?v=1"></script>
 <script src="js/symulacja.js?v=2"></script>
 <script src="js/iss.js?v=2"></script>
 <script src="js/podroz-dzwiek.js?v=1"></script>
