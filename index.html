@@ -17,6 +17,8 @@
 <meta property="og:image" content="https://chronosfera.com.pl/img/podglad-chronosfera.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="Chronosfera">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://chronosfera.com.pl/#strona","name":"Chronosfera","alternateName":"chronosfera.com.pl","url":"https://chronosfera.com.pl/","inLanguage":"pl-PL","description":"Odliczania, Układ Słoneczny w 3D, stacja ISS na żywo i Ziemia w liczbach."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -4428,7 +4430,8 @@ html.rl-on .digit-val.tick{transform:none;}
   </div><!-- /pane_about -->
 
 </main>
-<footer><div class="container">CHRONOSFERA — KAŻDA SEKUNDA SIĘ LICZY &nbsp;|&nbsp; <span id="footerSecs">—</span> SEKUND OD EPOKI UNIX</div></footer>
+<style>.stopka-l{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 26px;} .stopka-l a{text-decoration:none;height:44px;padding:0 18px;}</style>
+<footer><nav class="container stopka-l" aria-label="Pozostałe strony"><a class="gl-btn" href="/zacmienie-slonca-2027/">Zaćmienie Słońca 2027</a><a class="gl-btn" href="/iss-nad-polska/">Kiedy widać ISS nad Polską</a><a class="gl-btn" href="/faza-ksiezyca/">Kalendarz pełni 2027</a><a class="gl-btn" href="/ile-dni-do-wakacji/">Ile dni do wakacji</a></nav><div class="container">CHRONOSFERA — KAŻDA SEKUNDA SIĘ LICZY &nbsp;|&nbsp; <span id="footerSecs">—</span> SEKUND OD EPOKI UNIX</div></footer>
 <div class="toast lg" id="toast" role="status"><span class="lg-fx"></span><span class="toast-txt" id="toastTxt"></span></div>
 
 <script>
@@ -4499,7 +4502,7 @@ const EVENTS_POOL=[
   {emoji:'❤️',title:'Walentynki 2027',date:'2027-02-14T00:00:00',start:'2027-01-01T00:00:00',color:'#c94c7a',
     fact:'<strong>Fakt:</strong> 14 lutego wysyłanych jest ok. 1 miliarda kart walentynkowych i 250 milionów różanych na całym świecie.'},
   {emoji:'🌑',title:'Wielkie Zaćmienie Słońca — 2 VIII 2027',date:'2027-08-02T12:07:00',start:'2027-01-01T00:00:00',color:'#8a6cc9',
-    fact:'<strong>Fakt:</strong> Faza totalna trwa aż 6 min 23 s — jedno z najdłuższych w XXI wieku! Widoczne z Maroka, Egiptu, Arabii.'},
+    fact:'<strong>Fakt:</strong> Faza totalna trwa aż 6 min 23 s — jedno z najdłuższych w XXI wieku! Widoczne z Maroka, Egiptu, Arabii. <a href="/zacmienie-slonca-2027/" style="color:var(--gold2)">Zobacz symulację dla swojego miasta</a>.'},
   {emoji:'🚀',tbd:true,title:'Artemis IV — Człowiek na Księżycu',date:'2028-03-01T00:00:00',start:'2022-11-16T00:00:00',color:'#c9774c',
     fact:'<strong>Fakt:</strong> Pierwsza kobieta i kolejny mężczyzna na Księżycu — ponad 55 lat po Apollo 17 z 1972 roku.'},
   {emoji:'☀️',title:'Przesilenie Letnie 2027',date:'2027-06-21T16:11:00',start:'2027-01-01T00:00:00',color:'#c9a84c',
@@ -10387,5 +10390,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 <script src="js/podroz-dzwiek.js?v=1"></script>
 <script src="js/podroz.js?v=3"></script>
 <script>document.getElementById('jrGo').onclick = () => ChronosPodroz.open(document.getElementById('jrSnd').checked);</script>
+<script>/* adres z # otwiera zakładkę, np. chronosfera.com.pl/#iss */
+(()=>{const go=()=>{const t=location.hash.slice(1);if(!/^[a-z]+$/.test(t)||!document.getElementById('pane_'+t))return;switchTab(t);const n=document.querySelector('.tab-nav');scrollTo({top:n.getBoundingClientRect().top+scrollY-10,behavior:'instant'});};if(location.hash)addEventListener('load',()=>setTimeout(go,60));addEventListener('hashchange',go);})();</script>
 </body>
 </html>

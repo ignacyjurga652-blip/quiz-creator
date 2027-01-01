@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISS nad Polską: kiedy i gdzie widać stację kosmiczną dziś</title>
+<meta name="description" content="Kiedy Międzynarodowa Stacja Kosmiczna przeleci nad Twoim miastem. Widoczne przeloty na 7 dni, kierunek, wysokość i położenie ISS na żywo w 3D.">
+<meta name="theme-color" content="#02030a">
+<link rel="icon" href="/img/ikona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/ikona-180.png">
+<link rel="canonical" href="https://chronosfera.com.pl/iss-nad-polska/">
+<meta property="og:type" content="article"><meta property="og:locale" content="pl_PL"><meta property="og:site_name" content="Chronosfera">
+<meta property="og:title" content="ISS nad Polską: kiedy i gdzie widać stację kosmiczną dziś"><meta property="og:description" content="Kiedy Międzynarodowa Stacja Kosmiczna przeleci nad Twoim miastem. Widoczne przeloty na 7 dni, kierunek, wysokość i położenie ISS na żywo w 3D."><meta property="og:url" content="https://chronosfera.com.pl/iss-nad-polska/">
+<meta property="og:image" content="https://chronosfera.com.pl/img/podglad/iss.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/strony.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://chronosfera.com.pl/iss-nad-polska/","url":"https://chronosfera.com.pl/iss-nad-polska/","name":"ISS nad Polską: kiedy i gdzie widać stację kosmiczną dziś","description":"Kiedy Międzynarodowa Stacja Kosmiczna przeleci nad Twoim miastem. Widoczne przeloty na 7 dni, kierunek, wysokość i położenie ISS na żywo w 3D.","inLanguage":"pl-PL","isPartOf":{"@id":"https://chronosfera.com.pl/#strona"},"primaryImageOfPage":"https://chronosfera.com.pl/img/podglad/iss.jpg","dateModified":"2027-01-01"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Chronosfera","item":"https://chronosfera.com.pl/"},{"@type":"ListItem","position":2,"name":"ISS nad Polską","item":"https://chronosfera.com.pl/iss-nad-polska/"}]}]}</script>
+</head>
+<body data-s="iss">
+<div class="top lg"><span class="lg-fx"></span><nav aria-label="Strony"><a class="home" href="/">Chronosfera</a><a href="/zacmienie-slonca-2027/">Zaćmienie 2027</a><a href="/iss-nad-polska/" aria-current="page">ISS nad Polską</a><a href="/faza-ksiezyca/">Faza Księżyca</a><a href="/ile-dni-do-wakacji/">Dni do wakacji</a></nav></div>
+<main class="w">
+<header class="hd"><h1>Kiedy zobaczysz ISS nad Polską</h1><p>Stacja kosmiczna to jeden z najjaśniejszych punktów na niebie. Wybierz miasto i sprawdź, kiedy wyjść na balkon.</p><div class="cnt" id="cnt"><div><b>–</b><span>dni</span></div><div><b>–</b><span>godzin</span></div><div><b>–</b><span>minut</span></div><div><b>–</b><span>sekund</span></div></div><p class="cnt-t" id="cntT" aria-live="polite">Pobieram aktualną orbitę stacji.</p></header>
+<div class="sc" id="sc"><canvas id="cv" role="img" aria-label="Ziemia i położenie stacji ISS w tej chwili"></canvas><canvas id="cv2"></canvas>
+<div class="sc-t"><b id="tKm">–</b><span id="tS">od wybranego miasta</span></div><div class="sc-t r"><b id="tAlt">–</b><span>nad powierzchnią Ziemi</span></div>
+<div class="dk lg" style="max-width:600px"><span class="lg-fx"></span><div class="dk-in"><div class="dk-r" style="margin:0"><label class="gl-field"><span>Miasto</span><select id="city"><option data-p="53.1325,23.1688">Białystok</option><option data-p="53.1235,18.0084">Bydgoszcz</option><option data-p="54.352,18.6466">Gdańsk</option><option data-p="50.2649,19.0238">Katowice</option><option data-p="50.8661,20.6286">Kielce</option><option data-p="50.0614,19.9366">Kraków</option><option data-p="51.2465,22.5684">Lublin</option><option data-p="51.7592,19.456">Łódź</option><option data-p="53.7784,20.4801">Olsztyn</option><option data-p="50.6751,17.9213">Opole</option><option data-p="52.4064,16.9252">Poznań</option><option data-p="50.0412,21.9991">Rzeszów</option><option data-p="54.1118,22.9309">Suwałki</option><option data-p="53.4285,14.5528">Szczecin</option><option data-p="52.2297,21.0122" selected>Warszawa</option><option data-p="51.1079,17.0385">Wrocław</option><option data-p="49.2992,19.9496">Zakopane</option><option data-p="51.9356,15.5062">Zielona Góra</option></select></label><div class="gl-seg" id="md"><button data-m="st" class="on" aria-pressed="true">Pokaż stację</button><button data-m="pl" aria-pressed="false">Pokaż Polskę</button></div></div></div></div></div>
+<p class="note">Złota linia to droga stacji przez najbliższe trzy kwadranse. Jasna i ciemna strona Ziemi są takie jak teraz.</p>
+
+<section class="wt sz"><h2>Widoczne przeloty na 7 dni</h2><p>Lista pokazuje tylko te przeloty, które da się zobaczyć gołym okiem: na ziemi jest już ciemno, a stację nadal oświetla Słońce.</p>
+<div class="tb"><table><thead><tr><th>Dzień</th><th>Od</th><th>Pojawi się</th><th class="n">Najwyżej</th><th>Kierunek</th><th>Do</th></tr></thead><tbody id="pass"><tr><td colspan="6" class="wr">Pobieram aktualną orbitę stacji.</td></tr></tbody></table></div>
+<p class="note">Godziny w czasie polskim, dokładność do około minuty. Gdy stacja podniesie orbitę, lista przelotów się zmieni.</p></section>
+<section class="wt"><h2>Jak rozpoznać stację</h2><p>Szukaj bardzo jasnego, białego punktu, który równo sunie po niebie i nie mruga. Samolot ma migające światła, a stacja nie. Cały przelot trwa najwyżej kilka minut.</p>
+<ul><li>Zacznij patrzeć minutę wcześniej w stronę z kolumny „Pojawi się”.</li><li>90° to punkt dokładnie nad głową, a wyciągnięta pięść zasłania około 10°.</li><li>Jeśli stacja nagle gaśnie, wleciała w cień Ziemi.</li></ul>
+<h3>Dlaczego czasem nie widać jej wcale?</h3><p>Stacja okrąża Ziemię ponad 15 razy na dobę, ale świeci tylko odbitym światłem Słońca. Widać ją przed świtem albo po zmierzchu. Gdy przez kilka dni przelatuje w południe lub w środku nocy, trzeba poczekać na następną serię.</p>
+<h3>Czy przelatuje dokładnie nad Polską?</h3><p>Tak. Jej orbita sięga 51,6° szerokości geograficznej, więc na południu i w centrum kraju potrafi przejść niemal nad głową. Nad Bałtykiem zawsze mija Cię trochę od południa.</p></section>
+<a class="go-in" href="/#iss"><img src="/img/podroz/okladka.webp" alt="" loading="lazy" width="1920" height="1080"><div><h2>Podleć do stacji</h2><p>Obejrzyj ISS z bliska w 3D i wyjrzyj przez okno Kopuły na miejsca, nad którymi właśnie leci.</p><span class="gl-btn">Zobacz stację z bliska</span></div></a>
+</main>
+<footer><div class="w"><span>Orbita: dane TLE z CelesTrak przez tle.ivanstanojevic.me. Zdjęcia Ziemi: NASA.</span><a href="/zacmienie-slonca-2027/">Zaćmienie 2027</a><a href="/faza-ksiezyca/">Faza Księżyca</a><a href="/ile-dni-do-wakacji/">Dni do wakacji</a><a href="/">Strona główna</a></div></footer>
+<script src="/js/liquid-glass.js?v=3"></script>
+<script src="/js/licz.js?v=1"></script>
+<script src="/js/strony.js?v=1"></script>
+</body>
+</html>
