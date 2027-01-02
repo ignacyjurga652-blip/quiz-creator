@@ -53,7 +53,7 @@ speeds(); kick();
 if (!K) return;
 K.lazy('kpView', 'kpMsg', () => {
   const T = window.THREE, { View, sunBody, planetBody, glowTexture, mix, smooth, REDUCED } = K, lo = Math.min(innerWidth, innerHeight) < 620, V3 = (x, y, z) => new T.Vector3(x, y, z), DAY = 5.2;       // tyle dni mija w scenie w jedną sekundę
-  const W = new View(box, $('kpCanvas'), $('kpLabels'), { fov: 38, th: .30, ph: .26, phMin: -1.2, phMax: 1.3, far: 900, minDist: () => 9, maxDist: () => 60, idleFps: 60, onResize: shift, update, onDrag: () => { const h = $('kpHint'); if (h) h.style.opacity = 0; } });
+  const W = new View(box, $('kpCanvas'), $('kpLabels'), { fov: 38, th: .30, ph: .26, phMin: -1.2, phMax: 1.3, far: 900, minDist: () => 9, maxDist: () => 60, idleFps: () => 60, onResize: shift, update, onDrag: () => { const h = $('kpHint'); if (h) h.style.opacity = 0; } });
   const S = W.scene, G = new T.Group(); S.add(G); const light = new T.PointLight('#fff1dc', 3.1, 0, 0), amb = new T.AmbientLight('#9fb4e6', .35), fill = new T.DirectionalLight('#bcd0ff', .95); S.add(light, amb, fill, fill.target); W.dist = W.distT = W.W < 700 ? 31 : 23.5;
   function shift() { const c = W && W.cam; if (!c) return; const w = W.W, h = W.H, d = w < 700 ? [w * .015, -h * .11] : [-w * .15, h * .02]; c.setViewOffset(w, h, d[0], d[1], w, h); }
   // tło: prawdziwa Droga Mleczna, obrócona razem z kierunkiem lotu
